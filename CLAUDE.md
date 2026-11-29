@@ -416,6 +416,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   cierre del día **muestren** lo escrito antes de preguntar (hecho en la revisión semanal; falta el
   cierre del día).
 - Recordatorios a la mañana y a la noche (clave para que la gente vuelva; argumento para App Store).
+  Plan completo paso a paso (Web Push + Supabase: VAPID, tablas, service worker, Edge Function,
+  pg_cron, reglas por usuario, anti-molestia e ideas priorizadas) en `docs/notificaciones-push.md`.
 - Hecho: la app abre y se usa sin conexión (ver «Sin conexión» en Datos).
 - Datos del usuario (nombre): tabla `profiles` nueva con un `sql/02-…sql` aditivo; no reejecutar
   `01-schema.sql`.
