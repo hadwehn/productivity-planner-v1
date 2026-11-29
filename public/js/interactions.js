@@ -32,6 +32,8 @@ export function drawSettings() {
     `<label class="toggle-row"><span>${label}</span><span class="switch"><input type="checkbox" data-a="todaypref" data-k="${k}"${showToday(k) ? ' checked' : ''}><i></i></span></label>`).join('');
   const pref = storedAppearance();
   $$('[data-a=appearance]').forEach(b => { const on = b.dataset.k === pref; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+  const ty = ['editorial', 'geometric', 'modern', 'classic'].includes(S.cfg.typeStyle) ? S.cfg.typeStyle : 'current';
+  $$('[data-a=typestyle]').forEach(b => { const on = b.dataset.k === ty; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   const bn = ['bottom', 'dock'].includes(S.cfg.backNow) ? S.cfg.backNow : 'date';
   $$('[data-a=backnowstyle]').forEach(b => { const on = b.dataset.k === bn; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   const style = S.cfg.taskStyle === 'cards' ? 'cards' : 'list';
@@ -355,6 +357,11 @@ const ACTIONS = {
   textsize: d => {
     if (d.k === 'large') S.cfg.textSize = 'large'; else delete S.cfg.textSize;
     save(); applyTextSize(); drawSettings(); render();
+  },
+  // Tipografía (ver «Tipografía» en styles.css): se guarda en la cuenta y se ve al instante.
+  typestyle: d => {
+    if (['editorial', 'geometric', 'modern', 'classic'].includes(d.k)) S.cfg.typeStyle = d.k; else delete S.cfg.typeStyle;
+    save(); drawSettings(); render();
   },
   // Dónde va el botón para volver al presente (ver drawBackNow en render.js); se guarda en la cuenta.
   backnowstyle: d => {

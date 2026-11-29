@@ -139,6 +139,7 @@ export function render(toTop = false) {
   const caret = active?.selectionStart;
   const view = $('#v');
   document.documentElement.dataset.tasks = S?.cfg?.taskStyle === 'cards' ? 'cards' : 'list'; // ver «Tareas como tarjetas» en styles.css
+  document.documentElement.dataset.type = ['editorial', 'geometric', 'modern', 'classic'].includes(S?.cfg?.typeStyle) ? S.cfg.typeStyle : 'current'; // ver «Tipografía» en styles.css
   view.innerHTML = VIEWS[U.tab]();
   if (!toTop) view.firstElementChild?.classList.remove('view');
   $$('#nav button[data-k]').forEach(b => {

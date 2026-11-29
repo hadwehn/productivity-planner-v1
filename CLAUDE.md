@@ -367,6 +367,15 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Plan, las letras de los días). Vale para Hoy y Plan y se guarda en la cuenta (`cfg.taskStyle =
   'cards'`; `data-tasks` en `<html>`). Primero se hizo «Píldoras» (cápsulas como los hábitos) y los
   fundadores la cambiaron por «Tarjetas»; el valor antiguo `'pills'` se acepta y pasa a `'cards'`.
+- Ajustes › Tipografía (`cfg.typeStyle`; `data-type` en `<html>`; bloque «Tipografía» en `styles.css`):
+  cinco estilos para probar, que solo cambian tres papeles (`--display` títulos/tarjetas/cifras,
+  `--sans` interfaz, `--serif` frase y lo escrito); «FOCUS» siempre en Outfit. **Actual** (Outfit +
+  sistema + serif del sistema; por defecto), **Editorial** (Newsreader + Inter; recomendada: serif de
+  lectura como el logo para la voz, sin serifa clara para la acción), **Geométrica** (Outfit en todo,
+  Newsreader en lo escrito), **Contemporánea** (Instrument Serif en títulos y frase, Inter, Newsreader
+  en lo escrito) y **Clásica estoica** (Cormorant SC en versalitas, Cormorant cursiva, Inter). Fuentes
+  incluidas en `public/fonts/` (OFL); el navegador descarga solo las del estilo en uso. El problema de
+  la actual: Outfit y la del sistema son dos sin serifa muy parecidas y se ve desordenado.
 - Tareas (del día y de la semana) y hábitos en MAYÚSCULAS del mismo tamaño que las etiquetas
   («TAREAS», 12 px), sin negrita y en color de tinta, para que todo se vea uniforme (decisión de los
   fundadores tras probar versalitas, mayúsculas más grandes y minúsculas). Se guardan tal como se
