@@ -18,7 +18,7 @@ import {
   forgotHTML, keypad, lockEnabled, lockMode, pressDelete, pressDigit, relock, sendForgotCode, startFlow, verifyForgotCode,
 } from './lock.js';
 import { journalEntries } from './views/journal.js';
-import { FOCUS_CARDS, autosize, focusEnd, focusRitual, rememberScroll, render, renderNav, restoreScroll, revealCard, savedScroll } from './render.js';
+import { FOCUS_CARDS, autosize, focusEnd, focusRitual, rememberScroll, render, renderNav, restoreScroll, revealCard, savedScroll, renderMoving } from './render.js';
 import { canEditIntent, canEditReview, canEditRitual, finishIntent, finishMonth, finishReview, finishRitual, hasContent, hasIntent, hasMonthText, hasReview, monthDone, reopenIntent, reopenMonth, reopenReview, reopenRitual, reviewState, isLockedDay, isLockedWeek } from './rituals.js';
 import { getLang, setLang, tr } from './i18n.js';
 import { $, $$, shiftDate, shiftMonth, today, iso, monday, parseDate, weekLanding } from './util.js';
@@ -160,7 +160,8 @@ const ACTIONS = {
   taskdone: update(d => {
     const row = getTask(U.date, +d.k);
     if (!row) return;
-    setDone(U.date, +d.k, !row.c); // queda en su lugar hasta volver a la sección (ver tasksSection)
+    setDone(U.date, +d.k, !row.c);
+    if (row.c) settle(`d:${d.k}`); // se tacha, espera ~1 s y baja al final de su grupo (ver tasksSection)
     const { focus } = dayTasks(U.date);
     if (row.c && focus.some(t => t.key === +d.k) && focus.every(t => t.row.c)) {
       toast(tr('Foco del día completo. Bien hecho.', 'Today’s focus is done. Well done.'));
@@ -329,7 +330,7 @@ const ACTIONS = {
   planmode: navigate(d => { U.weekMode = d.k; }),
   shiftplan: update(d => { U.week = shiftDate(U.week, 7 * d.n); }),
   thisweek: update(() => { U.week = iso(monday(new Date())); }),
-  weekdone: update(d => { const row = S.w[U.week]?.[d.list]?.[d.i]; if (row) setWeekDone(U.week, d.list, +d.i, !row.c); }),
+  weekdone: update(d => { const row = S.w[U.week]?.[d.list]?.[d.i]; if (!row) return; setWeekDone(U.week, d.list, +d.i, !row.c); if (row.c) settle(`w:${d.list}.${d.i}`); }),
   weekday: update(d => { const r = toggleWeekDay(U.week, d.list, +d.i, d.k); if (r.error) toast(r.error); }),
   weekmenu: d => weekMenu(d.list, +d.i),
   weekmove: d => weekAction('move', d.list, +d.i),
@@ -830,6 +831,15 @@ function tabSlide() {
   document.addEventListener('click', e => {
     if (suppress && e.target.closest?.('#nav')) { e.preventDefault(); e.stopImmediatePropagation(); suppress = false; }
   }, true);
+}
+
+// Una tarea recién marcada queda ~1 s en su lugar (se ve el ✓ y se puede desmarcar) y después baja
+// al final de su grupo con una animación. Si se marca otra antes, la anterior baja en ese momento.
+let settleTimer = 0;
+function settle(id) {
+  clearTimeout(settleTimer);
+  U.settling = id;
+  settleTimer = setTimeout(() => { U.settling = null; if (U.tab === 'today' || U.tab === 'week') renderMoving(); }, 1000);
 }
 
 export function initInteractions(isReady) {

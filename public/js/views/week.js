@@ -24,15 +24,11 @@ function overview(week, side = false) {
   }).join('')}</div>`;
 }
 
-// Las tareas hechas se juntan al final de su lista, pero no al instante (como en Hoy): al marcarla
-// queda donde estaba mientras se mira Plan, y se reordena al volver desde otra sección, al cambiar de
-// semana, al volver a la app o si cambia qué tareas hay (U.weekSort, por lista).
+// Las tareas hechas bajan al final de su lista, igual que en Hoy: ~1 s después de marcarlas y con
+// una animación (U.settling y renderMoving en render.js).
 function settledWeek(week, list, items) {
-  const sig = items.map(t => t.i).join(',');
-  const sort = U.weekSort?.week === week ? U.weekSort : (U.weekSort = { week, lists: {} });
-  if (sort.lists[list]?.sig !== sig) sort.lists[list] = { sig, done: new Set(items.filter(t => t.row.c).map(t => t.i)) };
-  const done = sort.lists[list].done;
-  return [...items.filter(t => !done.has(t.i)), ...items.filter(t => done.has(t.i))];
+  const isDoneHere = t => t.row.c && U.settling !== `w:${list}.${t.i}`;
+  return [...items.filter(t => !isDoneHere(t)), ...items.filter(isDoneHere)];
 }
 
 function weekList(week, list, title, hint, lettersHint = false) {
@@ -55,7 +51,7 @@ function weekList(week, list, title, hint, lettersHint = false) {
     const ids = `data-list="${list}" data-i="${i}" tabindex="-1"`, past = isPastWeek(week);
     const move = row.c ? '' : locked ? `<button type="button" class="swipe-move" data-a="weekthis" ${ids}>${icon('arrowRight')}<span>${tr('Esta semana', 'This week')}</span></button>` : `<button type="button" class="swipe-move" data-a="${past ? 'weekthis' : 'weeknext'}" ${ids}>${icon('arrowRight')}<span>${past ? tr('Esta semana', 'This week') : tr('Próxima', 'Next week')}</span></button>`;
     const swipe = locked && row.c ? '' : `<div class="swipe-actions" aria-hidden="true">${move}${locked ? '' : `<button type="button" class="swipe-delete" data-a="weekdelete" ${ids}>${icon('trash')}<span>${tr('Eliminar', 'Delete')}</span></button>`}</div>`;
-    return `<div class="wtask"><div class="task${list === 'a' ? ' focus' : ''}${row.c ? ' done' : ''}" data-swipe-row>
+    return `<div class="wtask" data-move="w${list}${i}"><div class="task${list === 'a' ? ' focus' : ''}${row.c ? ' done' : ''}" data-swipe-row>
       ${locked ? `<span class="check still${row.c ? ' on' : ''}">${icon('check')}</span>` : checkButton(row.c, `data-a="weekdone" data-list="${list}" data-i="${i}"`, tr('Marcar como hecha', 'Mark as done'))}
       <div class="task-main">${text}</div>
       ${locked && row.c ? '' : `<button class="task-btn" data-a="weekmenu" data-list="${list}" data-i="${i}" aria-label="${tr('Más opciones', 'More options')}">${icon('more')}</button>`}

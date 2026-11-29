@@ -78,7 +78,7 @@ function taskItem(date, { key, row }, focus, locked = false) {
     : `<textarea data-task-text="${key}" rows="1" enterkeyhint="done" autocapitalize="none" aria-label="${tr('Tarea', 'Task')}">${esc(row.t)}</textarea>`;
   // Hecha: si era del foco, la estrella se puede tocar para sacarla del foco; si no, no hay estrella.
   const starBtn = locked || (row.c && !focus) ? (focus ? `<span class="task-btn star on still" title="${tr('Era del foco', 'Was in focus')}">${icon('star')}</span>` : '') : `<button class="task-btn star${focus ? ' on' : ''}" data-a="taskfocus" data-k="${key}" aria-pressed="${focus}" aria-label="${star}" title="${star}">${icon('star')}</button>`;
-  return `<div class="task${focus ? ' focus' : ''}${row.c ? ' done' : ''}" data-task="${key}" data-sort data-swipe-row>
+  return `<div class="task${focus ? ' focus' : ''}${row.c ? ' done' : ''}" data-task="${key}" data-move="d${key}" data-sort data-swipe-row>
     ${locked ? `<span class="check still${row.c ? ' on' : ''}" aria-label="${row.c ? tr('Hecha', 'Done') : tr('Pendiente', 'Pending')}">${icon('check')}</span>` : checkButton(row.c, `data-a="taskdone" data-k="${key}"`, tr('Marcar como hecha', 'Mark as done'))}
     <div class="task-main">${text}${linked}</div>
     ${starBtn}
@@ -91,17 +91,14 @@ function taskItem(date, { key, row }, focus, locked = false) {
 // una tarea vuelve a su lugar (ver tasksSection).
 const done = t => !!t.row.c;
 
-// Las tareas hechas bajan al final de su grupo, pero no al instante (igual que los hábitos): al
-// marcar una, queda donde estaba mientras se mira la sección, para que no se corra bajo el dedo.
-// Se reordena al volver a Hoy desde otra sección, al cambiar de día o al volver a la app
-// (U.taskSort = null), y también si cambia qué tareas hay (añadir, borrar, mover, estrella), porque
-// sus claves se reacomodan.
+// Las tareas hechas bajan al final de su grupo, como en Microsoft To Do, Google Tasks o TickTick: al
+// marcarla se tacha, espera ~1 s en su lugar (se ve el ✓ y se puede desmarcar) y baja con una animación
+// (U.settling y renderMoving). Al desmarcarla vuelve a su lugar. Se probó dejarlas quietas hasta volver
+// a la sección y no gustó: el orden cambiaba cuando ya no se estaba mirando.
 function tasksSection(date) {
-  const { focus: focusRaw, rest: restRaw } = dayTasks(date), all = [...focusRaw, ...restRaw];
-  const sig = all.map(t => t.key).join(',');
-  let sort = U.taskSort;
-  if (sort?.date !== date || sort.sig !== sig) sort = U.taskSort = { date, sig, done: new Set(all.filter(done).map(t => t.key)) };
-  const settled = list => [...list.filter(t => !sort.done.has(t.key)), ...list.filter(t => sort.done.has(t.key))];
+  const { focus: focusRaw, rest: restRaw } = dayTasks(date);
+  const isDoneHere = t => done(t) && U.settling !== `d:${t.key}`;
+  const settled = list => [...list.filter(t => !isDoneHere(t)), ...list.filter(isDoneHere)];
   const focus = settled(focusRaw), rest = settled(restRaw);
   const doneCount = [...focus, ...rest].filter(x => x.row.c).length, total = focus.length + rest.length;
   const locked = isLockedDay(date);
@@ -123,18 +120,10 @@ function agendaSection(date) {
   return `<section class="section">${sectionHead(tr('Agenda', 'Schedule'), add)}<div class="card" style="padding:6px 8px">${events.map(x => eventRow(x, date, locked)).join('')}</div></section>`;
 }
 
-// Los hábitos marcados se juntan al final (como las tareas hechas), pero no al instante: el orden
-// queda fijo mientras se mira la sección, para que la ficha no se mueva bajo el dedo. Se reordena al
-// volver a Hoy desde otra sección, al cambiar de día o al volver a la app (U.habitSort = null).
+// Los hábitos van siempre en el orden de la sección Hábitos, marcados o no: ese orden lo elige la
+// persona (p. ej., de la mañana a la noche) y es parte de su rutina, como en Streaks o Loop.
 function habitsSection(date) {
-  const due = S.h.filter(h => isDue(h, date)), title = tr('Hábitos', 'Habits');
-  let sort = U.habitSort;
-  if (sort?.date !== date) {
-    sort = U.habitSort = { date, ids: [...due.filter(h => !isDone(h, date)), ...due.filter(h => isDone(h, date))].map(h => h.id) };
-  }
-  // Un hábito nuevo (o que no estaba) se agrega al final sin reordenar los demás.
-  const rank = id => { const i = sort.ids.indexOf(id); return i < 0 ? sort.ids.length : i; };
-  const list = due.slice().sort((a, b) => rank(a.id) - rank(b.id));
+  const list = S.h.filter(h => isDue(h, date)), title = tr('Hábitos', 'Habits');
   const manage = `<button class="link" data-a="go" data-k="habits">${tr('Ver todo', 'See all')}</button>`;
   if (!S.h.length) return `<section class="section">${sectionHead(title, '')}${emptyState({
     iconName: 'habits', title: tr('Empieza con un hábito', 'Start with one habit'),

@@ -129,9 +129,6 @@ export function render(toTop = false) {
     if (seen !== undefined && seen !== key) { for (const k of FOLDS[U.tab]) U[k] = false; U.editing = null; }
     U.foldsFor[U.tab] = key;
   }
-  // Al llegar a otra sección o periodo, las tareas (de Hoy y de la semana) y los hábitos se vuelven a
-  // ordenar, con lo hecho al final.
-  if (U.tab !== shownTab || key !== shownKey) U.habitSort = U.taskSort = U.weekSort = null;
   if (otherPeriod) rememberScroll(shownTab, shownKey);
   shownKey = key;
   const top = toTop || otherPeriod, back = otherPeriod && !toTop ? savedScroll(U.tab) : 0;
@@ -277,4 +274,28 @@ export function focusEnd(el) {
   el.setSelectionRange?.(end, end);
   el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   return true;
+}
+
+/**
+ * Vuelve a dibujar animando el cambio de lugar de las tareas (técnica FLIP): se anota dónde estaba
+ * cada una, se dibuja y cada tarea se desliza desde su lugar anterior al nuevo. Se usa cuando una
+ * tarea recién marcada baja al final de su grupo.
+ */
+export function renderMoving() {
+  const rows = () => [...document.querySelectorAll('#v [data-move]')];
+  const before = new Map(rows().map(el => [el.dataset.move, el.getBoundingClientRect().top]));
+  render();
+  if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const el of rows()) {
+    const was = before.get(el.dataset.move);
+    if (was === undefined) continue;
+    const dy = was - el.getBoundingClientRect().top;
+    if (Math.abs(dy) < 1) continue;
+    el.style.transition = 'none';
+    el.style.transform = `translateY(${dy}px)`;
+    el.getBoundingClientRect();
+    el.style.transition = 'transform .38s cubic-bezier(.2, .8, .2, 1)';
+    el.style.transform = '';
+    el.addEventListener('transitionend', () => { el.style.transition = ''; }, { once: true });
+  }
 }

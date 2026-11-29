@@ -219,11 +219,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   mañana», con hora): repetía lo que ya hacen la franja de días (mañana está al lado) y el botón
   «Hoy». Los datos antiguos (`cfg.today.tomorrow`, `cfg.planHour`) se siguen aceptando.
 - Tareas hechas bajan al final de su grupo (también las del foco; se probó subirlas y se descartó),
-  pero **no al instante** (igual que los hábitos): al marcarla queda donde estaba mientras se mira
-  Hoy, y se reordena al volver desde otra sección, al cambiar de día, al volver a la app o si cambia
-  qué tareas hay (añadir, borrar, mover, estrella) (`U.taskSort`, `tasksSection`). En Plan › Semana,
-  igual: las hechas se juntan al final de su lista al volver a la sección o cambiar de semana
-  (`U.weekSort`, `settledWeek`); antes no se movían nunca.
+  como en Microsoft To Do, Google Tasks o TickTick: al marcarla se tacha, **espera ~1 s en su lugar**
+  (se ve el ✓ y se puede desmarcar) y **baja con una animación** (`U.settling`, `settle`,
+  `renderMoving`). Al desmarcarla vuelve a su lugar. Igual en Plan › Semana. Se probó dejarlas quietas
+  hasta volver a la sección y a uno de los fundadores no le gustó: el orden cambiaba cuando ya no se
+  estaba mirando, y ninguna app conocida lo hace así. No se esconden (como Todoist): lo hecho es
+  registro del día.
 - Menú de tarea: «Pasar a mañana» solo si el destino es mañana; en otro día, «Pasar al día
   siguiente» con la fecha debajo. «Pasar a otro día» (antes «Elegir cuándo», muy abstracto) abre la hoja «¿Cuándo?»: días, «Esta semana (sin día)» y
   «Próxima semana (sin día)» (siempre relativas a hoy). Al final, plegado, el enlace «Otra fecha…» (campo
@@ -345,10 +346,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   nunca): ícono suave en un círculo, título, invitación y botón (`emptyState` en `common.js`). Los
   vacíos de todos los días (Agenda, Notas, un mes sin escritos) siguen en una línea: una tarjeta
   grande que aparece a diario se vuelve ruido.
-- Hábitos en Hoy: los marcados se juntan al final (como las tareas hechas; se pensó al principio y
-  se prefirió dejar lo pendiente primero), pero **no al instante**: el orden queda fijo mientras se
-  mira la sección, para que la ficha no se mueva bajo el dedo. Se reordena al volver a Hoy desde otra
-  sección, al cambiar de día o al volver a la app (`U.habitSort`, `habitsSection`).
+- Hábitos en Hoy: siempre en el **orden de la sección Hábitos**, marcados o no (ese orden lo elige la
+  persona, p. ej., de la mañana a la noche, y es parte de su rutina; así lo hacen Streaks o Loop). Se
+  probó juntar los marcados al final y se descartó.
 - Hábitos: franja de la semana con un anillo de avance por día; tarjetas con ⋯ arriba y la racha
   abajo. El orden se cambia **solo** desde «Reordenar» (bajo la cabecera, con 2+ hábitos; ícono ≡):
   una ventana centrada (como Notas, `center-sheet`) con una fila compacta por hábito (color, nombre,

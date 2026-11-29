@@ -19,9 +19,7 @@ export const U = {
   // Periodo al que corresponden las tarjetas abiertas de cada sección: al pasar a otro día o semana,
   // se pliegan y la página se ve como siempre (ver render).
   foldsFor: {},
-  habitSort: null,       // orden de los hábitos de Hoy, fijo mientras se mira la sección (ver habitsSection)
-  taskSort: null,        // qué tareas de Hoy van al final como hechas, fijo mientras se mira (ver tasksSection)
-  weekSort: null,        // lo mismo para las tareas de la semana en Plan (ver weekList en views/week.js)
+  settling: null,        // tarea recién marcada que espera ~1 s en su lugar antes de bajar ('d:clave' o 'w:lista.i')
   review: false,
   weekIntent: false,     // «Intención de la semana» plegada por defecto, como los rituales de Hoy
   month: today().slice(0, 7),
