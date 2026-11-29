@@ -798,23 +798,6 @@ function sheetDrag() {
   document.addEventListener('pointercancel', end);
 }
 
-// Teclado sin fila de palabras sugeridas (como el de Spotify): decisión de los fundadores.
-// En el iPhone esa fila va unida al autocorrector (autocorrect), así que se apaga y se deja el
-// corrector ortográfico (spellcheck): subraya los errores y al tocarlos ofrece cómo corregirlos.
-// Se marca cada campo apenas aparece, porque el iPhone lee estos atributos al enfocarlo.
-// Quedan fuera el correo y los códigos de acceso, que usan el autocompletado del sistema.
-const TEXT_FIELDS = 'textarea, [contenteditable="true"], input:not([type]), input[type="text"], input[type="search"]';
-function quietKeyboard(root) {
-  const fields = root.matches?.(TEXT_FIELDS) ? [root] : [...(root.querySelectorAll?.(TEXT_FIELDS) || [])];
-  for (const el of fields) {
-    if (el.autocomplete === 'one-time-code' || el.dataset.quiet) continue;
-    el.dataset.quiet = '1';
-    el.setAttribute('autocorrect', 'off');
-    el.setAttribute('spellcheck', el.type === 'search' ? 'false' : 'true');
-    if (el.matches('input')) el.setAttribute('autocomplete', 'off');
-  }
-}
-
 // ——— Deslizar el pulgar por la barra de secciones (celular) ———
 // Como en Instagram o Spotify: con el pulgar apoyado en la barra, al pasar sobre otra sección se
 // abre ahí mismo, sin levantar el dedo. Un toque simple funciona como siempre; al terminar un
@@ -853,9 +836,6 @@ export function initInteractions(isReady) {
   canEdit = isReady;
   initBackSwipe();
   tabSlide();
-  quietKeyboard(document.body);
-  new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1) quietKeyboard(n); })
-    .observe(document.body, { childList: true, subtree: true });
   watchSheetClose();
   sheetDrag();
   document.addEventListener('click', onClick);

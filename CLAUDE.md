@@ -380,13 +380,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   **puede que se vuelva a la serif en títulos** (la versión anterior, `--serif`): para volver, cambiar
   `--display` a `var(--serif)` y revisar pesos y tamaños en `styles.css`. Notas con editor propio (bloques, listas con «- »/«1. », título «# »).
   Enter solo salta de línea. Las notas se guardan al escribir.
-- Teclado sin fila de palabras sugeridas (como Spotify) en todos los campos de texto. En el iPhone
-  esa fila va unida al autocorrector, que reemplaza solo la palabra: no se pueden separar desde una
-  página web. Por eso se apaga `autocorrect` y queda el corrector ortográfico (`spellcheck`), que
-  subraya los errores y al tocarlos ofrece cómo corregirlos. Se probó sin corrector y los fundadores
-  lo pidieron de vuelta. Quedan fuera el correo y los códigos de acceso (`quietKeyboard` en `interactions.js`). La barra ˄ ˅ OK
-  sobre el teclado la pone Safari y no se puede quitar en la web: quitarla al llegar a la App Store
-  (en Capacitor, `Keyboard.setAccessoryBarVisible({ isVisible: false })`).
+- Teclado: la app **no cambia nada del teclado**; cada persona usa el suyo tal como lo tiene
+  configurado en el celular (autocorrector, sugerencias, etc.). Se probó apagar las palabras
+  sugeridas y el autocorrector (como Spotify), luego dejar solo el corrector ortográfico, y los
+  fundadores prefirieron no intervenir. La barra ˄ ˅ OK sobre el teclado la pone Safari y no se puede
+  quitar en la web: quitarla al llegar a la App Store (en Capacitor,
+  `Keyboard.setAccessoryBarVisible({ isVisible: false })`).
 - Marca en la barra lateral del computador y en la pantalla de acceso: «FOCUS» grande (el nombre de la
   app) y debajo, más chico, «by estoico.» con el logo (antes el logo grande con «FOCUS» chico). «FOCUS»
   va en **Outfit liviana** (300), elegida por los fundadores entre unas 20 fuentes: sin serifa, contrasta
