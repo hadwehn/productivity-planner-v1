@@ -4,7 +4,59 @@ Guía para agregar recordatorios **personalizados por usuario** (empezar el día
 eventos de la agenda, revisión semanal…) con **Web Push** y **Supabase**, para la app tal como está
 hoy: HTML + JS sin build, publicada en Vercel y usada como app en la pantalla de inicio.
 
-> Estado: **plan, no implementado**. Seguir las fases en orden; cada una se puede probar sola.
+> Estado: **implementado** (empezar y cerrar el día, más el regreso amable). Falta la puesta en
+> marcha en Supabase (abajo). El resto de este documento es el plan original y queda como referencia;
+> donde difiere, manda lo implementado y lo que dice esta sección.
+
+## Puesta en marcha (todo desde el panel de Supabase, sin instalar nada)
+
+1. **Claves.** Abrir `https://<la-app>/herramientas/claves.html`, escribir un correo de contacto y
+   «Generar claves». Se generan en el navegador; nada se envía. Guardar la copia (.txt) en el gestor
+   de contraseñas.
+2. **Base de datos.** SQL Editor › pegar y ejecutar `sql/02-recordatorios.sql` (solo agrega tablas y
+   funciones; no toca `planner_states`).
+3. **Secretos.** Edge Functions › Secrets › pegar el bloque «Todo junto (.env)» de la página de claves
+   (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `CRON_SECRET`).
+4. **Función.** Edge Functions › Deploy a new function › Via Editor › nombre **`send-reminders`** ›
+   pegar todo `supabase/functions/send-reminders/index.ts` › Deploy. Después, en los ajustes de la
+   función, **apagar «Verify JWT»** (el reloj no manda un JWT; la protege `CRON_SECRET`).
+5. **Reloj.** Database › Extensions › activar `pg_cron` y `pg_net`. SQL Editor › ejecutar el SQL del
+   paso 4 de la página de claves (es `sql/03-recordatorios-reloj.sql` ya completo).
+6. **App.** Pegar la línea `export const VAPID_PUBLIC_KEY = '…';` en `public/config.js` y subir.
+   Mientras esté vacía, Ajustes › Recordatorios dice «aún no están configurados».
+7. **Probar.** En el iPhone, abrir Focus **desde el ícono de inicio** › Ajustes › Recordatorios ›
+   «Activar recordatorios» › «Enviar prueba». Para probar la regla sin esperar, poner como hora de
+   «Empieza tu día» la actual + 5 minutos. Vigilar con las consultas al final de `sql/03-…sql`.
+
+### Qué quedó decidido
+
+| | |
+|---|---|
+| Empieza tu día | 8:00 por defecto; solo si ese día no se terminó «Empieza tu día». |
+| Cierra tu día | 21:00 por defecto; solo si el día no se cerró. |
+| Regreso amable | Tras 3 días sin abrir la app: un solo aviso a la hora de la mañana («Tu diario te espera. Empieza por hoy, sin ponerte al día.»). No se repite antes de 14 días. **Mientras alguien lleva 3+ días sin abrir, no recibe los diarios**: no insistimos con quien se alejó. |
+| Quiénes | Todos (sin restricción de admin): hoy solo la usan los fundadores. |
+| No interrumpir | Si guardó algo hace menos de 10 minutos, no se avisa (y si en esos 30 minutos termina el ritual, ya no llega). |
+| Textos | 3 versiones por tipo, según el día; en inglés si la cuenta está en inglés. Nunca muestran lo escrito. |
+| Preferencias | `cfg.notify = { morning, evening: 'HH:MM' \| null, comeback }` y `cfg.tz` (de la cuenta). La suscripción es de cada dispositivo («Desactivar aquí»). |
+| «Abrió la app» | `push_subscriptions.last_seen_at` (se renueva al abrir o volver a la app, máx. 1 vez por hora) o el último guardado del diario, lo más reciente. |
+| Cifrado | Web Push hecho con Web Crypto dentro de la función (sin `web-push`): probado contra la implementación de referencia `http_ece` y en `tests/reminders.test.js`. |
+
+### Archivos
+
+- `supabase/functions/send-reminders/index.ts`: la función completa (reglas + cifrado + envío). Las
+  reglas están entre las marcas `NÚCLEO`; `npm test` las extrae de ahí y las prueba.
+- `public/js/push.js`: Ajustes › Recordatorios, suscripción, mantenerla viva, abrir la tarjeta al
+  tocar la notificación (`?go=morning|evening|today&d=…&n=…`) y marcarla como abierta.
+- `public/sw.js`: recibe el push y abre la app (caché subida a `focus-app-v2`).
+- `public/herramientas/claves.html`: genera las claves VAPID y el `CRON_SECRET`.
+- `sql/02-recordatorios.sql`, `sql/03-recordatorios-reloj.sql`.
+
+### Pendiente (no hecho a propósito)
+
+- Pausa automática si se ignoran 5 seguidos (fase 6.4): necesita avisar en la app que se pausó.
+- Horas de silencio (fase 6.5): hoy se respeta la hora que elija la persona.
+- Eventos, revisión semanal y lo mejor del mes (fase 7): medir aperturas primero.
 
 ---
 

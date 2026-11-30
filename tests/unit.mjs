@@ -84,6 +84,16 @@ test('se rechazan claves peligrosas, fechas inválidas, índices enormes y valor
 });
 
 // ——— Migraciones ———
+test('recordatorios: se aceptan horas y zona válidas y se rechaza lo demás', () => {
+  const base = fixture();
+  const ok1 = checkedState({ ...base, cfg: { ...base.cfg, notify: { morning: '08:00', evening: '21:00', comeback: true }, tz: 'America/Santiago' } });
+  eq(ok1.cfg.notify, { morning: '08:00', evening: '21:00', comeback: true });
+  checkedState({ ...base, cfg: { ...base.cfg, notify: { morning: null, evening: '23:55' } } });
+  for (const notify of [{ morning: '8:00' }, { evening: '24:00' }, { comeback: 'sí' }, { otro: true }, [], 'on'])
+    throws(() => checkedState({ ...base, cfg: { ...base.cfg, notify } }), 'debía rechazar ' + json(notify));
+  for (const tz of ['', 'a b', 'x'.repeat(65), 3]) throws(() => checkedState({ ...base, cfg: { ...base.cfg, tz } }), 'zona ' + json(tz));
+});
+
 test('migración: gratitud unida, tareas sin huecos y preferencias de Hoy desde las antiguas', () => {
   const data = fixture();
   Object.assign(data.d[DAY], { g: 'Uno', g2: 'Dos', g3: '', priorityCount: 2 });

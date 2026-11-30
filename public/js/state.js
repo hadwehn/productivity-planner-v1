@@ -10,7 +10,7 @@
 //              c (agenda por horas), k (tareas), priorityCount, otherCount } }
 //       En d.k las claves 0, 501 y 502 son las tres tareas en foco; 1…500 el resto.
 //       v2 agrega: d.mood (1-5), fila.drop (tarea soltada), h.perWeek (veces por semana),
-//       cfg.today (qué se muestra en Hoy), cfg.typeStyle ('editorial' | 'geometric' | 'modern' | 'classic': tipografía; sin valor, la actual), cfg.backNow ('bottom' | 'dock': dónde va el botón para volver al presente; sin valor, en la fila de la fecha; 'icon' y 'top', retirados, pasan a la fila de la fecha), cfg.taskStyle ('cards': tareas como tarjetas; 'pills', versión anterior, pasa a 'cards'), d.closed { m, e } (rituales terminados), w.closed (revisión semanal terminada), w.started (intención de la semana definida), evento.to (último día),
+//       cfg.today (qué se muestra en Hoy), cfg.typeStyle ('editorial' | 'geometric' | 'modern' | 'classic': tipografía; sin valor, la actual), cfg.backNow ('bottom' | 'dock': dónde va el botón para volver al presente; sin valor, en la fila de la fecha; 'icon' y 'top', retirados, pasan a la fila de la fecha), cfg.taskStyle ('cards': tareas como tarjetas; 'pills', versión anterior, pasa a 'cards'), d.closed { m, e } (rituales terminados), w.closed (revisión semanal terminada), w.started (intención de la semana definida), evento.to (último día), cfg.notify { morning, evening: 'HH:MM' | null, comeback } y cfg.tz (recordatorios),
 //       fila semanal.moved (parte salió de su semana sin hacerse), fila semanal.goal (objetivo sin días), h.past (frecuencias anteriores). Las versiones anteriores ignoran estos campos.
 //   nd  tareas sin fecha [{ t, from? }] (ver tasks.js)
 //   cfg preferencias
@@ -182,6 +182,14 @@ export function checkedState(raw) {
   if (o.cfg.planHour !== undefined && (!Number.isInteger(o.cfg.planHour) || o.cfg.planHour < 12 || o.cfg.planHour > 23)) fail('Hora de «organizar mañana» incorrecta.');
   if (o.cfg.journalLock !== undefined && (!plain(o.cfg.journalLock) || !/^[0-9a-f]{64}$/.test(o.cfg.journalLock.hash) || !/^[0-9a-f]{32}$/.test(o.cfg.journalLock.salt))) fail('Código del Diario incorrecto.');
   if (o.cfg.today !== undefined && (!plain(o.cfg.today) || Object.values(o.cfg.today).some(x => typeof x !== 'boolean'))) fail('Preferencias de Hoy incorrectas.');
+  // Recordatorios (son de la cuenta): hora 'HH:MM' o null (apagado) para empezar y cerrar el día, y
+  // el «regreso amable». cfg.tz es la zona horaria del dispositivo donde se activaron.
+  if (o.cfg.notify !== undefined) {
+    const n = o.cfg.notify, hour = v => v === null || (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v));
+    if (!plain(n) || Object.keys(n).some(k => !['morning', 'evening', 'comeback'].includes(k))
+      || !hour(n.morning ?? null) || !hour(n.evening ?? null) || (n.comeback !== undefined && typeof n.comeback !== 'boolean')) fail('Recordatorios incorrectos.');
+  }
+  if (o.cfg.tz !== undefined && (typeof o.cfg.tz !== 'string' || !/^[A-Za-z0-9_+\-/]{1,64}$/.test(o.cfg.tz))) fail('Zona horaria incorrecta.');
   for (const [k, v] of Object.entries(o.cfg.days)) {
     if (!/^[0-6]$/.test(k) || Object.values(v).some(x => typeof x !== 'boolean')) fail('Día personalizado incorrecto.');
   }

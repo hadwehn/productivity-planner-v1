@@ -13,6 +13,7 @@ import { setLang, storedLang, tr } from './js/i18n.js';
 import { initNotes } from './js/views/notes.js';
 import { refreshGreeting } from './js/views/today.js';
 import { $, $$, today } from './js/util.js';
+import { forgetPush, initNotify, keepPushAlive, openLink, pendingLink, readLink, setPushClient, takeLaunchLink } from './js/push.js';
 
 let cloud = null, ready = false, client = null, sessionUser = null, polling = false, authGeneration = 0;
 
@@ -273,7 +274,10 @@ function startPlanner(store, user, generation, fromCloud) {
   writeLocal();
   setTimeout(() => {
     if (generation !== authGeneration) return;
-    welcome();
+    // Si se abrió desde una notificación, se va a lo que pide; si no, la bienvenida (solo la primera vez).
+    const link = pendingLink();
+    if (link) openLink(link); else welcome();
+    void keepPushAlive();
     const notices = [];
     if (fromSomeday) notices.push(fromSomeday === 1 ? tr('Una tarea de «Algún día» pasó a hoy.', 'A “Someday” task moved to today.')
       : tr(`${fromSomeday} tareas de «Algún día» pasaron a hoy.`, `${fromSomeday} “Someday” tasks moved to today.`));
@@ -348,6 +352,7 @@ async function logout() {
     catch { if (!confirm(tr('Hay cambios sin guardar. Descárgalos primero si quieres conservarlos. ¿Cerrar sesión y descartarlos?', 'There are unsaved changes. Download them first if you want to keep them. Sign out and discard them?'))) { setReady(true); return; } }
   }
   try {
+    await forgetPush(); // este dispositivo deja de recibir los recordatorios de la cuenta
     const { error } = await client.auth.signOut({ scope: 'local' });
     if (error) throw error;
     if (sessionUser) forgetLocal(sessionUser.id); // al cerrar sesión, el diario no queda en este dispositivo
@@ -366,6 +371,7 @@ function wire() {
   // Cerrar una hoja tocando fuera de ella.
   for (const dialog of $$('dialog.sheet')) dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   initNotes();
+  initNotify();
   document.addEventListener('planner:download', downloadCurrent);
   $('#imp').onchange = importBackup;
   $('#save-now').onclick = async () => { closeDialogs(); try { await cloud?.flush(); await poll(); } catch { /* el estado ya se muestra */ } };
@@ -419,7 +425,7 @@ function wire() {
   document.addEventListener('visibilitychange', () => {
     // Al salir de la app el Diario se vuelve a proteger.
     if (document.hidden) { writeLocal(); relock(); if (U.tab === 'journal' && ready) render(); }
-    else { const rolled = ready && rollDay(); if (ready && (rolled || U.tab === 'today' || U.tab === 'week')) render(); if (ready) navDots(); poll(); }
+    else { const rolled = ready && rollDay(); if (ready && (rolled || U.tab === 'today' || U.tab === 'week')) render(); if (ready) { navDots(); void keepPushAlive(); } poll(); }
   });
   setAuth({
     email: () => sessionUser?.email,
@@ -440,6 +446,7 @@ function wire() {
 async function boot() {
   try {
     client = makeClient();
+    setPushClient(client);
     client.auth.onAuthStateChange((event, session) => {
       if (event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') return;
       setTimeout(() => { if ((session?.user?.id || null) !== (sessionUser?.id || null)) loadUser(session?.user || null); }, 0);
@@ -468,6 +475,8 @@ async function boot() {
   }
 }
 
+// Si se abrió desde una notificación, se guarda lo que pide para cuando el diario esté listo.
+takeLaunchLink();
 // Antes de tener datos: idioma y apariencia que este dispositivo usó por última vez.
 setLang(storedLang(), false);
 applyTheme(storedAppearance());
@@ -484,4 +493,8 @@ if ('serviceWorker' in navigator) {
       ...performance.getEntriesByType('resource').map(r => r.name)];
     reg.active?.postMessage({ type: 'cache', urls });
   }).catch(() => { /* sin service worker: funciona igual, solo que no abre sin conexión */ });
+  // Tocar una notificación con la app ya abierta: el service worker avisa qué abrir.
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (e.data?.type === 'open' && typeof e.data.url === 'string' && ready) openLink(readLink(e.data.url));
+  });
 }

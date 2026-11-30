@@ -30,8 +30,11 @@ export function makeClient() {
         }),
       }),
     }),
+    functions: { invoke: async () => ({ data: { devices: 0, sent: 0 } }) },
     rpc: async (name, p) => {
       if (offline()) return offline();
+      // Recordatorios: en local se aceptan sin hacer nada (no hay servidor que envíe).
+      if (['save_push_subscription', 'delete_push_subscription', 'mark_notification_opened'].includes(name)) return { data: null };
       if (name !== 'save_planner') return { error: Error('No disponible en local.') };
       const db = load();
       if (db.row?.revision === p.p_revision) return { data: { revision: p.p_revision } };

@@ -683,6 +683,16 @@ dialog.sheet .sheet-head { touch-action: none; }
 .switch input:checked + i::after { transform: translateX(20px); }
 .switch input:focus-visible + i { outline: 2px solid var(--acc); outline-offset: 2px; }
 .settings-group { background: var(--sunken); border-radius: var(--r-md); padding: 4px 14px; margin-bottom: 18px; }
+/* Ajustes › Recordatorios: hora a la izquierda del interruptor; aviso breve debajo del nombre. */
+#notify-prefs .settings-group { margin-bottom: 10px; }
+.notify-msg { margin: 0 2px 12px; font-size: calc(13px * var(--ts)); color: var(--mute); }
+.notify-row > span:first-child { flex: 1; min-width: 0; padding: 10px 0; }
+.notify-row small { display: block; margin-top: 2px; font-size: calc(12.5px * var(--ts)); color: var(--mute); }
+.notify-time { flex: none; width: auto; min-width: 84px; font: inherit; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.notify-time:disabled { opacity: .45; }
+:root[data-appearance="dark"] .notify-time { color-scheme: dark; }
+#notify-prefs > .btn { width: 100%; }
+#notify-prefs .row-actions { margin-top: 0; }
 .account { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
 .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--acc-soft); color: var(--acc); display: grid; place-items: center; font-weight: 700; flex: none; }
 .account div { min-width: 0; }

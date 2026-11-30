@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Claves de recordatorios</title>
+<style>
+ :root { --bg: #f4f2ee; --card: #fff; --ink: #22261f; --mute: #6b6f66; --line: #e2ded6; --acc: #2f5d46; --acc-ink: #fff; --code: #f1eee8; --warn: #8a5a12; --warn-bg: #fbf1de; }
+ @media (prefers-color-scheme: dark) {
+  :root { --bg: #111; --card: #1b1b1b; --ink: #ecebe6; --mute: #a3a29b; --line: #2e2e2e; --acc: #f2c94c; --acc-ink: #111; --code: #232323; --warn: #f2c94c; --warn-bg: #2a2410; }
+ }
+ * { box-sizing: border-box; }
+ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+ main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+ h1 { font: 600 30px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 8px; }
+ h2 { font-size: 17px; margin: 0 0 4px; }
+ p { margin: 0 0 12px; }
+ .muted { color: var(--mute); font-size: 14px; }
+ .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 18px 0; }
+ .warn { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+ label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+ input { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+ button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 11px 16px; cursor: pointer; background: var(--acc); color: var(--acc-ink); }
+ button.quiet { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 6px 10px; font-size: 13px; }
+ .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+ .item { margin-top: 14px; }
+ .item-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+ .item-head span { font-weight: 600; font-size: 14px; font-family: ui-monospace, Menlo, monospace; }
+ pre { margin: 0; background: var(--code); border-radius: 10px; padding: 10px 12px; font: 13px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+ ol { padding-left: 20px; margin: 0; }
+ li { margin-bottom: 6px; }
+ code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; background: var(--code); border-radius: 5px; padding: 1px 5px; }
+ [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+ <h1>Claves de los recordatorios</h1>
+ <p class="muted">Genera las claves VAPID (identifican a Focus ante Apple y Google al enviar notificaciones) y el secreto del reloj. Todo se genera <strong>en este navegador</strong>: no se envía a ningún lado. Se hace <strong>una sola vez</strong>.</p>
+
+ <div class="card">
+  <p id="existing" class="warn" hidden>Ya hay una clave pública en <code>public/config.js</code>. Si generas otras y las cambias, cada persona tendrá que volver a activar los recordatorios en sus dispositivos.</p>
+  <label for="email">Correo de contacto (lo piden Apple y Google por si hay un problema con los envíos)</label>
+  <input id="email" type="email" placeholder="contacto@tu-dominio.cl" autocomplete="email">
+  <div class="row"><button id="generate" type="button">Generar claves</button><span id="status" class="muted" role="status"></span></div>
+ </div>
+
+ <div id="result" hidden>
+  <div class="card">
+   <h2>1 · Guárdalas</h2>
+   <p class="muted">En el gestor de contraseñas de los fundadores. La clave privada no se puede recuperar: si se pierde, hay que generar otras.</p>
+   <div class="row"><button id="download" class="quiet" type="button">Descargar copia (.txt)</button></div>
+  </div>
+
+  <div class="card">
+   <h2>2 · Clave pública en la app</h2>
+   <p class="muted">Reemplaza esta línea en <code>public/config.js</code> (es pública, como la clave publishable de Supabase) y sube el cambio.</p>
+   <div class="item" data-copy="config"></div>
+  </div>
+
+  <div class="card">
+   <h2>3 · Secretos de la función</h2>
+   <p class="muted">Supabase › Edge Functions › Secrets. Puedes pegar el bloque completo (formato <code>.env</code>) o agregarlos uno por uno. <strong>Nunca</strong> los subas al repositorio.</p>
+   <div class="item" data-copy="env"></div>
+   <div class="item" data-copy="VAPID_PUBLIC_KEY"></div>
+   <div class="item" data-copy="VAPID_PRIVATE_KEY"></div>
+   <div class="item" data-copy="VAPID_SUBJECT"></div>
+   <div class="item" data-copy="CRON_SECRET"></div>
+  </div>
+
+  <div class="card">
+   <h2>4 · El reloj (pg_cron)</h2>
+   <p class="muted">Después de crear la función: activa <code>pg_cron</code> y <code>pg_net</code> (Database › Extensions) y ejecuta esto en SQL Editor. Lleva el CRON_SECRET: no lo guardes en el repositorio.</p>
+   <div class="item" data-copy="sql"></div>
+  </div>
+ </div>
+</main>
+<script type="module" src="claves.js"></script>
+</body>
+</html>

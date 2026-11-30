@@ -21,6 +21,7 @@ import { journalEntries } from './views/journal.js';
 import { FOCUS_CARDS, autosize, focusEnd, focusRitual, rememberScroll, render, renderNav, restoreScroll, revealCard, savedScroll, renderMoving } from './render.js';
 import { canEditIntent, canEditReview, canEditRitual, finishIntent, finishMonth, finishReview, finishRitual, hasContent, hasIntent, hasMonthText, hasReview, monthDone, reopenIntent, reopenMonth, reopenReview, reopenRitual, reviewState, isLockedDay, isLockedWeek } from './rituals.js';
 import { getLang, setLang, tr } from './i18n.js';
+import { drawNotify } from './push.js';
 import { $, $$, shiftDate, shiftMonth, today, iso, monday, parseDate, weekLanding } from './util.js';
 
 let canEdit = () => false;
@@ -44,6 +45,7 @@ export function drawSettings() {
   const locked = lockEnabled();
   $('#privacy-prefs').innerHTML = `<label class="toggle-row"><span>${tr('Proteger el Diario con código', 'Lock the Journal with a code')}</span><span class="switch"><input type="checkbox" data-a="journallock"${locked ? ' checked' : ''}><i></i></span></label>`
     + (locked ? `<div class="toggle-row"><button type="button" class="link" data-a="pinchange">${tr('Cambiar código', 'Change code')}</button></div>` : '');
+  void drawNotify();
 }
 function openSettings() { drawSettings(); $('#settings').showModal(); $('#settings').focus(); }
 

@@ -28,8 +28,8 @@ hoy la usan ellos y se prepara una prueba con ~15 usuarios antes de App Store y 
   a `main` (`git switch main && git pull --ff-only origin main`); el gancho de inicio de
   `.claude/settings.json` lo hace solo en las sesiones en la nube.
 - **Commits**: título en español que diga qué cambia para el usuario; en el cuerpo, el porqué.
-- **Antes de subir**: `npm test` (pruebas unitarias en `tests/unit.mjs` y de guardado en
-  `tests/store.test.js`) debe pasar completo.
+- **Antes de subir**: `npm test` (pruebas unitarias en `tests/unit.mjs`, de guardado en
+  `tests/store.test.js` y de recordatorios en `tests/reminders.test.js`) debe pasar completo.
 - **Probar en un navegador**: `npm run dev` (o `python3 tests/dev-server.py`) sirve la app en
   `http://localhost:8765/public/index.html` con un Supabase simulado que guarda en `localStorage`
   (`tests/mock-client.js`). Para ver la pantalla de acceso, poner `localStorage['planner-dev-signed-out']='1'`.
@@ -58,13 +58,17 @@ HTML + CSS + JavaScript sin framework ni compilación. Módulos ES en `public/js
 | `public/js/ui.js` | Estado de la interfaz (no se guarda), avisos, tema. |
 | `public/js/back.js` | Volver deslizando desde el borde izquierdo (camino de vuelta y gesto). |
 | `sql/01-schema.sql` | Base en Supabase: tabla `planner_states` (un JSON por usuario) y RPC `save_planner`. |
+| `public/js/push.js` | Recordatorios: Ajustes › Recordatorios, suscripción Web Push y abrir la tarjeta al tocar la notificación. |
+| `supabase/functions/send-reminders/index.ts` | Edge Function (un solo archivo): reglas, cifrado Web Push y envío; la llama pg_cron cada 5 min. |
+| `sql/02-recordatorios.sql`, `sql/03-…` | Tablas `push_subscriptions` y `notification_log`, sus RPC, y el reloj (pg_cron). |
+| `public/herramientas/claves.html` | Genera las claves VAPID y el `CRON_SECRET` en el navegador. |
 
 ### Datos (`state.js`)
 
 Un solo objeto JSON por usuario: `h` hábitos · `hl` registros de hábitos · `m` meses · `ev` eventos ·
 `w` semanas (`a` foco de la semana, máx. 5; `b` «También esta semana», sin límite práctico: 100) · `d` días (`k` tareas: claves 0, 501,
 502 = foco; 1…500 = resto; `i` intención, `g` gratitud, `r` reflexión, `mood`, `n`/`nRich` notas,
-`closed`) · `w.started`/`w.closed` intención y revisión de la semana terminadas · `nd` antigua lista «Algún día», retirada (se acepta y se pasa a hoy al abrir) · `cfg` preferencias. Cualquier campo nuevo debe validarse en
+`closed`) · `cfg.notify`/`cfg.tz` recordatorios · `w.started`/`w.closed` intención y revisión de la semana terminadas · `nd` antigua lista «Algún día», retirada (se acepta y se pasa a hoy al abrir) · `cfg` preferencias. Cualquier campo nuevo debe validarse en
 `checkedState` y tener prueba. Las preferencias de la cuenta van en `cfg`; lo que es solo del
 dispositivo, en `localStorage`.
 
@@ -415,7 +419,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   sin leer contenido; rehacer la bienvenida para vivir un primer día; que la revisión semanal y el
   cierre del día **muestren** lo escrito antes de preguntar (hecho en la revisión semanal; falta el
   cierre del día).
-- Recordatorios a la mañana y a la noche (clave para que la gente vuelva; argumento para App Store).
+- Recordatorios: **implementados** (Web Push; ver «Puesta en marcha» en `docs/notificaciones-push.md`).
+  Empieza tu día 8:00, Cierra tu día 21:00 (solo si no se hizo) y «regreso amable» tras 3 días sin
+  abrir (uno cada 14 días; mientras tanto no llegan los diarios). Para todos, sin admin. La función
+  `supabase/functions/send-reminders/index.ts` es un solo archivo para pegar en el editor de
+  Supabase; sus reglas (entre las marcas `NÚCLEO`) se prueban en `tests/reminders.test.js`.
+  Lo siguiente: medir aperturas (`notification_log`) antes de sumar eventos o la revisión semanal.
   Plan completo paso a paso (Web Push + Supabase: VAPID, tablas, service worker, Edge Function,
   pg_cron, reglas por usuario, anti-molestia e ideas priorizadas) en `docs/notificaciones-push.md`.
 - Hecho: la app abre y se usa sin conexión (ver «Sin conexión» en Datos).
