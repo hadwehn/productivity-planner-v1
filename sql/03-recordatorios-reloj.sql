@@ -12,6 +12,10 @@ declare
   v_url text := '<https://TU-PROYECTO.supabase.co>';
   v_secret text := '<CRON_SECRET>';
 begin
+  -- Si quedaron los valores de ejemplo, se detiene (si no, el reloj falla en silencio cada 5 minutos).
+  if v_url !~ '^https://[a-z0-9]+\.supabase\.co$' or v_secret like '<%' then
+    raise exception 'Reemplaza la URL del proyecto y el CRON_SECRET (los valores entre < >) antes de ejecutar.';
+  end if;
   if exists (select 1 from vault.secrets where name = 'focus_project_url')
     then perform vault.update_secret((select id from vault.secrets where name = 'focus_project_url'), v_url);
     else perform vault.create_secret(v_url, 'focus_project_url'); end if;
