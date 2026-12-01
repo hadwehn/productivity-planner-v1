@@ -478,7 +478,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   según la animación que pasaron los fundadores en video: la palabra se recoge en «f.», vuelve a
   escribirse letra por letra (el punto se corre con cada una) y aparece «by estoico.»; ya escrita, **el
   anillo de las celebraciones se cierra alrededor del punto**, con sus destellos (idea de los
-  fundadores: el día que se cierra). Ciclo de 5 s que empieza en «f.»; cada letra aparece 150 ms después
+  fundadores: el día que se cierra), pero deja abierta la esquina de arriba a la derecha, como el anillo
+  del logo. El punto va dibujado (no el carácter «.», cuya posición cambia con la fuente y el teléfono):
+  así el anillo siempre queda centrado en él. Ciclo de 5 s que empieza en «f.»; cada letra aparece 150 ms después
   de la anterior (a 4 s se veía muy rápida). Su estilo va **en línea en `index.html`** (`<style
   id="splash-css">`, con sus propios colores por tema y sus fuentes) y `styles.css` se carga **en el
   cuerpo, después del logo**: así el logo se dibuja apenas llega la página y no queda la pantalla en
