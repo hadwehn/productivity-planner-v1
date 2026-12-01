@@ -43,9 +43,9 @@ fondos oscuros). Los `-con-fondo` traen el fondo pintado.
 
 | Fondo | Fondo | Tinta (anillo, «focus», «co») | Suave («estoi», «by») | Punto |
 |---|---|---|---|---|
-| Papel | `#F4F1EB` | `#1E2321` | `#7A766C` | bronce `#8C6124` |
-| Pino | `#2F5D4E` | `#F4F1EB` | `#A9C2B5` | bronce claro `#E2B567` |
-| Noche | `#111413` | `#ECE8E1` | `#8C908A` | amarillo `#F2C94C` |
+| Papel | `#F4F1EB` | `#1E2321` | `#4A504C` | bronce `#8C6124` |
+| Pino | `#2F5D4E` | `#F4F1EB` | `#D7E3DC` | bronce claro `#E2B567` |
+| Noche | `#111413` | `#ECE8E1` | `#C3C1B9` | amarillo `#F2C94C` |
 
 Son los mismos de la app (`:root` en `public/styles.css`): verde pino para la acción, bronce para el
 foco, y negro con amarillo en oscuro.
@@ -54,7 +54,8 @@ foco, y negro con amarillo en oscuro.
 
 - «focus»: **Outfit** liviana (300), en minúsculas.
 - «estoico.»: **Cormorant Garamond** (500 y 700).
-- «by»: Outfit 300, en el color suave.
+- «by»: Outfit 400, en el color suave. El punto de «estoico.» va un 30 % más grande que el de la
+  fuente, para que se lea como punto y no como una mota.
 - Ambas con licencia OFL, incluidas en `public/fonts/`.
 
 ## En la app

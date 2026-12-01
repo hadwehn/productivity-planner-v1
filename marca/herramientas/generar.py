@@ -15,9 +15,9 @@ SALIDA = os.path.join(RAIZ, 'marca')
 
 # Paleta: papel, pino y noche (las mismas de la app, ver :root en public/styles.css).
 TEMAS = {
-    'papel':  dict(fondo='#F4F1EB', tinta='#1E2321', suave='#7A766C', punto='#8C6124'),
-    'pino':   dict(fondo='#2F5D4E', tinta='#F4F1EB', suave='#A9C2B5', punto='#E2B567'),
-    'noche':  dict(fondo='#111413', tinta='#ECE8E1', suave='#8C908A', punto='#F2C94C'),
+    'papel':  dict(fondo='#F4F1EB', tinta='#1E2321', suave='#4A504C', punto='#8C6124'),
+    'pino':   dict(fondo='#2F5D4E', tinta='#F4F1EB', suave='#D7E3DC', punto='#E2B567'),
+    'noche':  dict(fondo='#111413', tinta='#ECE8E1', suave='#C3C1B9', punto='#F2C94C'),
 }
 
 # El anillo: un día que se cierra; el punto, en la abertura, es el mismo de «estoico.».
@@ -58,11 +58,11 @@ def fuente(nombre, peso):
     return _fuentes[clave]
 
 def texto(trozos, tam, x, base):
-    """trozos: [(texto, archivo, peso, color)]. Devuelve (svg, caja de tinta, x final)."""
+    """trozos: [(texto, archivo, peso, color[, escala])]. Devuelve (svg, caja de tinta, x final)."""
     partes, caja = [], [1e9, 1e9, -1e9, -1e9]
-    for txt, archivo, peso, color in trozos:
+    for txt, archivo, peso, color, *esc in trozos:
         f, upem = fuente(archivo, peso)
-        k = tam / upem
+        k = tam * (esc[0] if esc else 1) / upem
         b = hb.Buffer(); b.add_str(txt); b.guess_segment_properties()
         hb.shape(f, b, {'kern': True, 'liga': True})
         pl = Pluma(x, base, k)
@@ -78,7 +78,7 @@ OUTFIT, CORM = 'outfit-latin.woff2', 'cormorant-garamond-latin.woff2'
 def estoico(t, tam, x, base, de_focus=True):
     # «estoi» más suave y «co.» fuerte: el énfasis va en «co.» (company). El punto, del color del producto.
     return texto([('estoi', CORM, 500, t['suave']), ('co', CORM, 700, t['tinta']),
-                  ('.', CORM, 700, t['punto'] if de_focus else t['tinta'])], tam, x, base)
+                  ('.', CORM, 700, t['punto'] if de_focus else t['tinta'], 1.3)], tam, x, base)
 
 def svg(ancho, alto, cuerpo, fondo=None, radio=0):
     bg = f'<rect width="{ancho:.2f}" height="{alto:.2f}" rx="{radio}" fill="{fondo}"/>' if fondo else ''
@@ -103,8 +103,8 @@ for nombre, t in TEMAS.items():
     # Logo completo: anillo | «focus» y debajo «by estoico.».
     S = 112  # alto del anillo
     p1, c1, _ = texto([('focus', OUTFIT, 300, t['tinta'])], 100, 0, 0)
-    by, cb, xb = texto([('by ', OUTFIT, 300, t['suave'])], 30, 0, 0)
-    p2, c2, _ = estoico(t, 40, xb, 0)
+    by, cb, xb = texto([('by ', OUTFIT, 400, t['suave'])], 32, 0, 0)
+    p2, c2, _ = estoico(t, 44, xb, 0)
     alto1, alto2 = c1[3] - c1[1], max(cb[3], c2[3]) - min(cb[1], c2[1])
     gap = 16
     col = alto1 + gap + alto2

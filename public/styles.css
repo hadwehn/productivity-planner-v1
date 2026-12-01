@@ -736,10 +736,11 @@ html:has(dialog[open]) #back-now { display: none; }
 .brand-ring path { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
 .brand-ring circle { fill: var(--gold); }
 .brand-name { font: 300 var(--brand-size)/.8 var(--brand); letter-spacing: -.01em; color: var(--ink); padding-bottom: calc(var(--brand-size) * .1); }
-.brand-by { font: 300 calc(var(--brand-size) * .34)/1 var(--brand); color: var(--mute); padding-left: calc(var(--brand-size) * 1.16); white-space: nowrap; }
-.estoico { font: 500 calc(var(--brand-size) * .46)/1 "Cormorant Garamond", Georgia, serif; color: var(--mute); letter-spacing: .005em; }
+/* «by estoi» en --ink-2 (antes --mute: poco contraste, no se leía bien). --by-scale agranda solo la firma. */
+.brand-by { font: 400 calc(var(--brand-size) * .34 * var(--by-scale, 1))/1 var(--brand); color: var(--ink-2); padding-left: calc(var(--brand-size) * 1.16); white-space: nowrap; }
+.estoico { font: 500 calc(var(--brand-size) * .46 * var(--by-scale, 1))/1 "Cormorant Garamond", Georgia, serif; color: var(--ink-2); letter-spacing: .005em; }
 .estoico b { font-weight: 700; color: var(--ink); }
-.estoico i { font-style: normal; font-weight: 700; color: var(--gold); }
+.estoico i { font-style: normal; font-weight: 700; color: var(--gold); font-size: 1.3em; line-height: 0; } /* punto más grueso */
 
 /* ===== Acceso ===== */
 .access-shell { min-height: 100svh; width: min(100%, 980px); margin: auto; padding: 56px 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
@@ -867,7 +868,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   nav.tabbar button[data-k="week"] { order: 2; }
   nav.tabbar button[data-k="habits"] { order: 3; }
   nav.tabbar button[data-k="journal"] { order: 4; }
-  .nav-brand { display: flex; order: 0; padding: 0 6px 24px; --brand-size: 34px; }
+  .nav-brand { display: flex; order: 0; padding: 0 6px 24px; --brand-size: 34px; --by-scale: 1.3; } /* «by estoico.» se veía muy chico */
   nav.tabbar .nav-help { display: flex; order: 9; font-size: calc(13px * var(--ts)); font-weight: 500; }
   nav.tabbar .nav-settings { order: 8; margin-top: auto; position: relative; }
   nav.tabbar .nav-settings .icon { stroke-linejoin: miter; stroke-miterlimit: 4; }
