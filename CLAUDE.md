@@ -170,8 +170,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Tocar la barra de secciones borra el camino de vuelta. Mientras haya a dónde volver, a la
   izquierda del título aparece una flecha «‹» en un círculo (como en Spotify) que hace lo mismo y
   sirve también con el mouse (`drawBackButton`); va dentro del título, así la cabecera no crece.
-- Celebraciones sutiles (`celebrate.js`): al completar el foco del día (en bronce, sobre la tarea
-  que lo completó), marcar el último hábito que tocaba ese día, cerrar el día y cerrar la semana:
+- Celebraciones sutiles (`celebrate.js`): al completar el foco del día o **el foco de la semana** (en
+  bronce, sobre la tarea que lo completó; antes la semana no lo tenía), marcar el último hábito que tocaba ese día, cerrar el día y cerrar la semana:
   un anillo que se cierra alrededor del ✓ de lo que se tocó y unos destellos breves (≈1 s). Sin sonido
   ni confeti; el aviso de texto de siempre se mantiene. La hoja de pendientes al cerrar el día
   espera a que termine. Se omite con «reducir movimiento» del sistema.
@@ -350,7 +350,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   en días», debajo de la opción de foco). Guarda `goal`, oculta las letras de los días y muestra
   la marca «Objetivo» como etiqueta verde en mayúsculas con bandera (estilo «EN FOCO», sin fondo para que no parezca botón); se marca a
   mano. Al convertirla se quitan sus copias pendientes de los días (las hechas quedan, sueltas) y
-  se puede deshacer. Sigue siendo objetivo al pasar a otra semana. Idea para después: mostrar los
+  se puede deshacer. Sigue siendo objetivo al pasar a otra semana. Una tarea semanal **ya hecha**
+  también se puede marcar como objetivo (o dejar de serlo) desde ⋯, además de eliminarla. Idea para después: mostrar los
   objetivos en «Empieza tu día» o en la revisión semanal para que no se olviden.
 
 **Eventos**
@@ -475,8 +476,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 - **Pantalla de carga** (`#splash` en `index.html`, «Pantalla de carga» en `styles.css`, `hideSplash` en
   `app.js`): al abrir, el fondo del tema y «focus.» al centro (punto en el acento, «by estoico.» debajo),
   según la animación que pasaron los fundadores en video: la palabra se recoge en «f.», vuelve a
-  escribirse letra por letra (el punto se corre con cada una) y aparece «by estoico.»; ciclo de 4 s que
-  empieza en «f.». Está en el HTML para verse desde el primer instante y queda al menos ~1,1 s (lo justo
+  escribirse letra por letra (el punto se corre con cada una) y aparece «by estoico.»; ya escrita, **el
+  anillo de las celebraciones se cierra alrededor del punto**, con sus destellos (idea de los
+  fundadores: el día que se cierra); ciclo de 4 s que empieza en «f.». Está en el HTML para verse desde el primer instante y queda al menos ~1,1 s (lo justo
   para que la palabra se escriba): con la copia del dispositivo la app abre tan rápido que si no sería un
   parpadeo. Luego se desvanece. Con «reducir movimiento», quieta.
 - Se probó una foto de fondo en la pantalla de inicio del celular y se descartó.

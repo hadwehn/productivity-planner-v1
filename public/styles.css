@@ -1272,7 +1272,14 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 .splash-word .sl:nth-child(3) { animation-name: splash-l2; }
 .splash-word .sl:nth-child(4) { animation-name: splash-l3; }
 .splash-word .sl:nth-child(5) { animation-name: splash-l4; }
-.splash-dot { color: var(--gold); font-weight: 600; }
+.splash-dot { position: relative; color: var(--gold); font-weight: 600; }
+/* Ya escrita la palabra, el mismo anillo de las celebraciones se cierra alrededor del punto, con sus
+   destellos: el día que se cierra (ver celebrate.js). */
+.splash-ring { position: absolute; left: var(--dot-x, 44%); top: var(--dot-y, 79%); width: .46em; height: .46em; transform: translate(-50%, -50%) rotate(-90deg); overflow: visible; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
+.splash-ring circle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: splash-ring 4s linear infinite both; }
+.splash-dot i { position: absolute; left: var(--dot-x, 44%); top: var(--dot-y, 79%); width: .07em; height: .07em; margin: -.035em; border-radius: 50%; background: currentColor; opacity: 0; animation: splash-spark 4s linear infinite both; }
+@keyframes splash-ring { 0%, 20% { stroke-dashoffset: 100; opacity: 1; } 33% { stroke-dashoffset: 0; opacity: 1; } 48% { stroke-dashoffset: 0; opacity: 1; } 56%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes splash-spark { 0%, 32% { opacity: 0; transform: rotate(var(--a)) translateY(-.36em) scale(.6); } 36% { opacity: .9; } 47%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(-.6em) scale(1); } }
 .splash-by { font: 400 calc(var(--brand-size) * .3)/1 var(--brand); color: var(--ink-2); white-space: nowrap; opacity: 0; animation: splash-by 4s linear infinite both; }
 .splash-by .estoico { font-size: calc(var(--brand-size) * .4); }
 /* Cada letra aparece 80 ms después de la anterior; al recogerse, todas a la vez. */
@@ -1287,5 +1294,6 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 }
 @media (prefers-reduced-motion: reduce) {
   .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
+  .splash-ring, .splash-dot i { display: none; }
 }
 @media (min-width: 1000px) { .splash-logo { --brand-size: 64px; } }

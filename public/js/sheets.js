@@ -441,9 +441,14 @@ export function weekMenu(list, i) {
     return;
   }
   const focusMove = `<button data-a="weekmove" data-list="${list}" data-i="${i}">${icon(list === 'a' ? 'starOff' : 'star')}${list === 'a' ? tr('Pasar a «También esta semana»', 'Move to “Also this week”') : tr('Pasar al foco de la semana', 'Move to weekly focus')}</button>`;
-  // Hecha (misma regla que en los días): solo eliminarla.
+  const goalBtn = row.goal
+    ? `<button data-a="weekgoal" data-list="${list}" data-i="${i}">${icon('calendar')}${tr('Repartir en días', 'Split into days')}</button>`
+    : `<button data-a="weekgoal" data-list="${list}" data-i="${i}" data-on="1">${icon('flag')}${tr('Convertir en objetivo', 'Turn into a goal')}</button>`;
+  // Hecha: no se renombra ni se lleva a días, pero sí puede marcarse como objetivo (o dejar de serlo)
+  // y eliminarse.
   if (row.c) {
     openSheet(`<span class="caps">${esc(row.t)}</span>`, `<div class="menu">
+      ${goalBtn}
       <button class="danger" data-a="weekdelete" data-list="${list}" data-i="${i}">${icon('trash')}${tr('Eliminar', 'Delete')}</button></div>`);
     return;
   }
@@ -454,9 +459,7 @@ export function weekMenu(list, i) {
   openSheet(`<span class="caps">${esc(row.t)}</span>`, `<div class="menu">
     ${moveOn}
     ${focusMove}
-    ${row.goal
-      ? `<button data-a="weekgoal" data-list="${list}" data-i="${i}">${icon('calendar')}${tr('Repartir en días', 'Split into days')}</button>`
-      : `<button data-a="weekgoal" data-list="${list}" data-i="${i}" data-on="1">${icon('flag')}${tr('Convertir en objetivo', 'Turn into a goal')}</button>`}
+    ${goalBtn}
     <button class="danger" data-a="weekdelete" data-list="${list}" data-i="${i}">${icon('trash')}${tr('Eliminar', 'Delete')}</button></div>
     <p class="muted small" style="margin:14px 2px 0">${tr('Eliminarla de la semana también la quita de los días donde está pendiente. Lo ya hecho queda en su día.', 'Deleting it from the week also removes it from the days where it’s pending. What’s already done stays on its day.')}</p>`);
 }

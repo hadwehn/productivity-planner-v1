@@ -5,7 +5,7 @@ import { clearBack, goBack, initBackSwipe, pushBack } from './back.js';
 import { U, applyTextSize, setAccent, setAppearance, setIcon, storedAccent, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo } from './ui.js';
 import {
   addTask, addWeekTask, dayTasks, getTask, renameTask, renameWeekTask, reorderTask, setDone, setWeekDone, toggleWeekDay,
-  removeTask, dropTask, snapshot, restore,
+  removeTask, dropTask, snapshot, restore, weekTasks,
 } from './tasks.js';
 import { isDone, isDue, toggle as toggleHabit } from './habits.js';
 import {
@@ -338,7 +338,17 @@ const ACTIONS = {
   // Semana y mes
   shiftplan: update(d => { U.week = shiftDate(U.week, 7 * d.n); }),
   thisweek: update(() => { U.week = iso(monday(new Date())); }),
-  weekdone: update(d => { const row = S.w[U.week]?.[d.list]?.[d.i]; if (!row) return; setWeekDone(U.week, d.list, +d.i, !row.c); if (row.c) settle(`w:${d.list}.${d.i}`); }),
+  weekdone: update(d => {
+    const row = S.w[U.week]?.[d.list]?.[d.i];
+    if (!row) return;
+    setWeekDone(U.week, d.list, +d.i, !row.c);
+    if (row.c) settle(`w:${d.list}.${d.i}`);
+    // Foco de la semana completo: el mismo premio que el foco del día (aviso y anillo en bronce).
+    if (row.c && d.list === 'a' && weekTasks(U.week, 'a').every(t => t.row.c)) {
+      toast(tr('Foco de la semana completo. Bien hecho.', 'This week’s focus is done. Well done.'));
+      setTimeout(() => celebrate(`[data-a="weekdone"][data-list="a"][data-i="${d.i}"]`, 'gold'), 30); // tras dibujar
+    }
+  }),
   weekday: update(d => { const r = toggleWeekDay(U.week, d.list, +d.i, d.k); if (r.error) toast(r.error); }),
   weekmenu: d => weekMenu(d.list, +d.i),
   weekmove: d => weekAction('move', d.list, +d.i),
