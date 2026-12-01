@@ -2,7 +2,7 @@
 import { S, save, setPath } from './state.js';
 import { celebrate, celebrates } from './celebrate.js';
 import { clearBack, goBack, initBackSwipe, pushBack } from './back.js';
-import { U, applyTextSize, setAccent, setAppearance, setIcon, storedAccent, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo } from './ui.js';
+import { U, applyTextSize, planHour, rememberPlan, setAccent, setAppearance, setIcon, storedAccent, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo, tomorrowCard } from './ui.js';
 import {
   addTask, addWeekTask, dayTasks, getTask, renameTask, renameWeekTask, reorderTask, setDone, setWeekDone, toggleWeekDay,
   removeTask, dropTask, snapshot, restore, weekTasks,
@@ -27,14 +27,22 @@ import { $, $$, shiftDate, shiftMonth, today, iso, monday, parseDate, weekLandin
 let canEdit = () => false;
 
 // ——— Ajustes ———
-const TODAY_PREFS = () => [['intention', tr('Intención del día', 'Daily intention')], ['gratitude', tr('Gratitud', 'Gratitude')], ['habits', tr('Hábitos', 'Habits')], ['mood', tr('Ánimo del día', 'Daily mood')], ['reflection', tr('Reflexión', 'Reflection')], ['futureQuotes', tr('Frase en días futuros', 'Quote on future days')]];
+const TODAY_PREFS = () => [['intention', tr('Intención del día', 'Daily intention')], ['gratitude', tr('Gratitud', 'Gratitude')], ['habits', tr('Hábitos', 'Habits')], ['mood', tr('Ánimo del día', 'Daily mood')], ['reflection', tr('Reflexión', 'Reflection')], ['futureQuotes', tr('Frase en días futuros', 'Quote on future days')], ['tomorrow', tr('Ofrecer organizar mañana', 'Offer to plan tomorrow')]];
+const prefOn = k => (k === 'tomorrow' ? tomorrowCard() : showToday(k));
 export function drawSettings() {
+  // Con «Ofrecer organizar mañana» encendido, debajo se elige desde qué hora aparece la tarjeta.
+  const hours = Array.from({ length: 12 }, (_, i) => i + 12);
+  const hourRow = () => `<label class="toggle-row sub-row"><span>${tr('Desde las', 'From')}</span><select id="planHour" class="hour-select" aria-label="${tr('Hora desde la que se ofrece organizar mañana', 'Time from which to offer planning tomorrow')}">${hours.map(h => `<option value="${h}"${h === planHour() ? ' selected' : ''}>${h}:00</option>`).join('')}</select></label>`;
   $('#today-prefs').innerHTML = TODAY_PREFS().map(([k, label]) =>
-    `<label class="toggle-row"><span>${label}</span><span class="switch"><input type="checkbox" data-a="todaypref" data-k="${k}"${showToday(k) ? ' checked' : ''}><i></i></span></label>`).join('');
+    `<label class="toggle-row"><span>${label}</span><span class="switch"><input type="checkbox" data-a="todaypref" data-k="${k}"${prefOn(k) ? ' checked' : ''}><i></i></span></label>`
+    + (k === 'tomorrow' && tomorrowCard() ? hourRow() : '')).join('');
+  $('#planHour')?.addEventListener('change', e => {
+    const h = +e.target.value;
+    if (h === 18) delete S.cfg.planHour; else S.cfg.planHour = h;
+    save(); render();
+  });
   const pref = storedAppearance();
   $$('[data-a=appearance]').forEach(b => { const on = b.dataset.k === pref; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-  const ty = ['editorial', 'geometric', 'modern', 'classic'].includes(S.cfg.typeStyle) ? S.cfg.typeStyle : 'current';
-  $$('[data-a=typestyle]').forEach(b => { const on = b.dataset.k === ty; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
   $$('[data-a=textsize]').forEach(b => { const on = b.dataset.k === size; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   for (const b of document.querySelectorAll('[data-a=lang]')) { const on = b.dataset.k === getLang(); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
@@ -46,8 +54,7 @@ export function drawSettings() {
   const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
   fold('fold-accent', ac === 'pino' ? tr('Pino', 'Pine') : tr('Mostaza', 'Mustard'));
   fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
-  fold('fold-type', { current: tr('Actual', 'Current'), editorial: 'Editorial', geometric: tr('Geométrica', 'Geometric'), modern: tr('Contemporánea', 'Contemporary'), classic: tr('Clásica estoica', 'Stoic classic') }[ty]);
-  const shown = TODAY_PREFS().filter(([k]) => showToday(k)).length;
+  const shown = TODAY_PREFS().filter(([k]) => prefOn(k)).length;
   fold('fold-today', tr(`${shown} de ${TODAY_PREFS().length}`, `${shown} of ${TODAY_PREFS().length}`));
   const locked = lockEnabled();
   fold('fold-privacy', locked ? tr('Con código', 'With code') : tr('Sin código', 'No code'));
@@ -376,16 +383,16 @@ const ACTIONS = {
     if (d.k === 'large') S.cfg.textSize = 'large'; else delete S.cfg.textSize;
     save(); applyTextSize(); drawSettings(); render();
   },
-  // Tipografía (ver «Tipografía» en styles.css): se guarda en la cuenta y se ve al instante.
-  typestyle: d => {
-    if (['editorial', 'geometric', 'modern', 'classic'].includes(d.k)) S.cfg.typeStyle = d.k; else delete S.cfg.typeStyle;
-    save(); drawSettings(); render();
-  },
   lang: d => { S.cfg.lang = d.k === 'en' ? 'en' : 'es'; save(); setLang(S.cfg.lang); renderNav(); drawSettings(); render(); },
   todaypref: (d, b) => {
     S.cfg.today = { ...(S.cfg.today || {}), [d.k]: b.checked };
+    if (d.k === 'tomorrow') { // al encenderla aparece la hora (ver drawSettings); al apagarla, de vuelta a hoy
+      drawSettings();
+      if (!b.checked) { rememberPlan(false); if (U.tab === 'today' && U.date === shiftDate(today(), 1)) U.date = today(); }
+    }
     save(); render();
   },
+  planday: update(d => { const tomorrow = d.k === 'tomorrow'; U.date = shiftDate(today(), tomorrow ? 1 : 0); rememberPlan(tomorrow); }),
 };
 
 // Registro cerrado (ver isLockedDay en rituals.js): estas acciones no cambian un día de hace más de

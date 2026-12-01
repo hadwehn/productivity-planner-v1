@@ -46,6 +46,29 @@ export function rollDay() {
   return true;
 }
 
+// ——— De noche: organizar hoy o mañana ———
+// Opción de Ajustes › Qué ver en «Hoy» › «Ofrecer organizar mañana» (apagada por defecto). Encendida,
+// desde la hora elegida (18:00 si no se elige otra) Hoy muestra «¿Qué día quieres organizar? Hoy |
+// Mañana». Si esa noche se eligió «Mañana», la app vuelve a abrir en mañana hasta la medianoche (se
+// recuerda en el dispositivo). Se había quitado por repetir la franja de días y los fundadores la
+// pidieron de vuelta, como opción.
+const PLAN_KEY = 'diario-organizar-manana';
+/** Hora desde la que aparece la tarjeta (Ajustes; 18:00 si no se eligió otra). */
+export const planHour = () => S.cfg.planHour ?? 18;
+/** ¿Está encendida la tarjeta? Apagada salvo que se encienda en Ajustes. */
+export const tomorrowCard = () => S.cfg.today?.tomorrow === true;
+export const planningTime = () => tomorrowCard() && new Date().getHours() >= planHour();
+export function rememberPlan(tomorrow) {
+  try { if (tomorrow) localStorage.setItem(PLAN_KEY, today()); else localStorage.removeItem(PLAN_KEY); } catch { /* almacenamiento bloqueado */ }
+}
+/** Al abrir la app de noche: si hoy se eligió organizar mañana, se abre en mañana. */
+export function openOnPlannedDay() {
+  if (!planningTime() || U.date !== today()) return;
+  let chosen = '';
+  try { chosen = localStorage.getItem(PLAN_KEY) || ''; } catch { /* almacenamiento bloqueado */ }
+  if (chosen === today()) U.date = shiftDate(today(), 1);
+}
+
 // ——— Rituales según la hora ———
 // En la mañana se abre «Empieza tu día» y en la noche «Cierra tu día», una sola vez por día
 // en cada dispositivo y solo si aún no escribiste nada. Si lo cierras, no vuelve a abrirse.

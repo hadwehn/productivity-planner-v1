@@ -137,10 +137,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   escribe con el mes completo («30 de noviembre al 6 de diciembre»).
 - Volver al presente: un solo botón (`#back-now`) y una sola acción en Hoy, Plan y Diario, solo
   cuando se mira otro periodo. Siempre en el color de acción (verde en claro, amarillo en oscuro) y
-  con «↺ Hoy» (la flecha curva, reflejada si el presente queda adelante): como en los calendarios
-  del iPhone y de Google, «Hoy» vale también para volver a esta semana o este mes; el nombre completo
-  («Volver a esta semana») va como etiqueta accesible. Se descartaron «Ir a hoy» (no gustó) y «Volver
-  a hoy» visible (largo; la flecha ya dice «volver»). **Dos lugares, sin ajuste: se cambia arrastrándolo** (como el video flotante del
+  con la flecha curva (reflejada si el presente queda adelante) y **el nombre de lo que se recupera**:
+  «Hoy» en Hoy, «Esta semana» en Semana y «Este mes» en Mes y Diario (antes decía «Hoy» en todas, como
+  en los calendarios del iPhone y de Google; los fundadores prefirieron el nombre de cada una). El
+  nombre completo («Volver a esta semana») va como etiqueta accesible. Se descartaron «Ir a hoy» (no
+  gustó) y «Volver a hoy» visible (largo; la flecha ya dice «volver»). De noche, si «¿Qué día quieres
+  organizar?» está a la vista estando en mañana, la burbuja no aparece: la tarjeta ya ofrece «Hoy». **Dos lugares, sin ajuste: se cambia arrastrándolo** (como el video flotante del
   iPhone): **arriba a la derecha**, como burbuja colgando justo bajo la cabecera fija (por defecto) o
   **abajo a la derecha**, sobre la barra de secciones. Se arrastra hacia arriba o abajo y al soltarlo
   pasa a la otra esquina si se movió unos 90 px (o se soltó en la otra mitad). Sin espera previa: el
@@ -248,9 +250,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   gustaron (`notesSheet` en `sheets.js`). Vacía, se abre lista para escribir; con texto, para leer.
   Basurero junto a «Guardar» (solo con algo escrito) para empezarla de cero: borra al instante con
   «Nota borrada · Deshacer», sin confirmación (las confirmaciones se aceptan por reflejo).
-- Se quitó la tarjeta «¿Qué día quieres organizar? Hoy | Mañana» y su ajuste («Ofrecer organizar
-  mañana», con hora): repetía lo que ya hacen la franja de días (mañana está al lado) y el botón
-  «Hoy». Los datos antiguos (`cfg.today.tomorrow`, `cfg.planHour`) se siguen aceptando.
+- «¿Qué día quieres organizar? Hoy | Mañana»: **opción de Ajustes, apagada por defecto** (Qué ver en
+  «Hoy» › «Ofrecer organizar mañana», con «Desde las» 12:00–23:00; 18:00 si no se elige). Encendida, de
+  noche aparece sobre la frase del día; si se elige «Mañana», la app vuelve a abrir en mañana hasta la
+  medianoche (en el dispositivo). `cfg.today.tomorrow === true`, `cfg.planHour`; `tomorrowCard`,
+  `planningTime`, `openOnPlannedDay` en `ui.js`; `planSwitch` en `views/today.js`. Se había quitado por
+  repetir la franja de días y el botón «Hoy»; los fundadores la pidieron de vuelta como opción.
 - Tareas hechas bajan al final de su grupo (también las del foco; se probó subirlas y se descartó),
   como en Microsoft To Do, Google Tasks o TickTick: al marcarla se tacha, **espera ~1 s en su lugar**
   (se ve el ✓ y se puede desmarcar) y **baja con una animación** (`U.settling`, `settle`,
@@ -411,7 +416,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 **Estilo**
 - Ajustes: arriba, a la vista, lo corto (Idioma, Apariencia, Tamaño del texto: selectores).
   Lo largo va en **filas plegables** que muestran lo elegido a la derecha («Tipografía · Actual ›»):
-  Tipografía, Qué ver en «Hoy» («6 de 6»), Recordatorios («8:00 · 21:00» o
+  Qué ver en «Hoy» («6 de 7»), Recordatorios («8:00 · 21:00» o
   «Apagados»), Privacidad y Tus datos (`<details class="fold">`; el valor se pone en `drawSettings` y
   en `drawNotify`). Ajustes se abre siempre con todo plegado. Antes medía unos 2.500 px en el celular.
 - Apariencia (Automática / Clara / Oscura): es **de cada dispositivo** (`localStorage`), no de la
@@ -420,15 +425,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   `<html>`, fijo en `render`). Se probaron «Píldoras» y «Tarjetas» (cada tarea su propia tarjeta), con
   una opción en Ajustes; los fundadores quitaron la opción y volvieron a la lista. Los estilos de
   tarjetas siguen en `styles.css` (`data-tasks="cards"`) por si se retoman; `cfg.taskStyle` antiguo se acepta.
-- Ajustes › Tipografía (`cfg.typeStyle`; `data-type` en `<html>`; bloque «Tipografía» en `styles.css`):
-  cinco estilos para probar, que solo cambian tres papeles (`--display` títulos/tarjetas/cifras,
-  `--sans` interfaz, `--serif` frase y lo escrito); el logo «focus» siempre en Outfit. **Actual** (Outfit +
-  sistema + serif del sistema; por defecto), **Editorial** (Newsreader + Inter; recomendada: serif de
-  lectura como el logo para la voz, sin serifa clara para la acción), **Geométrica** (Outfit en todo,
-  Newsreader en lo escrito), **Contemporánea** (Instrument Serif en títulos y frase, Inter, Newsreader
-  en lo escrito) y **Clásica estoica** (Cormorant SC en versalitas, Cormorant cursiva, Inter). Fuentes
-  incluidas en `public/fonts/` (OFL); el navegador descarga solo las del estilo en uso. El problema de
-  la actual: Outfit y la del sistema son dos sin serifa muy parecidas y se ve desordenado.
+- **Tipografía: Geométrica** (Outfit en todo, Newsreader en lo escrito; `data-type="geometric"` fijo en
+  `render`). Los fundadores la eligieron entre cinco estilos que se probaron desde Ajustes (Actual,
+  Editorial, Geométrica, Contemporánea y Clásica estoica); la opción se quitó. Los bloques de los otros
+  estilos siguen en `styles.css` (`data-type`) por si se retoman; `cfg.typeStyle` antiguo se acepta.
 - Tareas (del día y de la semana) y hábitos en MAYÚSCULAS del mismo tamaño que las etiquetas
   («TAREAS», 12 px), sin negrita y en color de tinta, para que todo se vea uniforme (decisión de los
   fundadores tras probar versalitas, mayúsculas más grandes y minúsculas). Se guardan tal como se

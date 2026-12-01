@@ -1,7 +1,7 @@
 // Dibuja la pestaña activa conservando scroll y foco.
 import { drawBackButton } from './back.js';
-import { U, dueRituals } from './ui.js';
-import { $, $$, iso, monday, today } from './util.js';
+import { U, dueRituals, planningTime } from './ui.js';
+import { $, $$, iso, monday, shiftDate, today } from './util.js';
 import { icon } from './icons.js';
 import { tr } from './i18n.js';
 import { todayView } from './views/today.js';
@@ -146,7 +146,7 @@ export function render(toTop = false) {
   const caret = active?.selectionStart;
   const view = $('#v');
   document.documentElement.dataset.tasks = 'list'; // siempre lista (filas dentro de una tarjeta); las opciones «Tarjetas» y «Píldoras» se retiraron
-  document.documentElement.dataset.type = ['editorial', 'geometric', 'modern', 'classic'].includes(S?.cfg?.typeStyle) ? S.cfg.typeStyle : 'current'; // ver «Tipografía» en styles.css
+  document.documentElement.dataset.type = 'geometric'; // tipografía elegida: Geométrica (Outfit en todo, Newsreader en lo escrito); ver «Tipografía» en styles.css
   view.innerHTML = VIEWS[U.tab]();
   if (!toTop) view.firstElementChild?.classList.remove('view');
   $$('#nav button[data-k]').forEach(b => {
@@ -242,10 +242,13 @@ const BACK_STYLES = ['bottom'];
 export const backNowStyle = () => (BACK_STYLES.includes(S?.cfg?.backNow) ? S.cfg.backNow : 'date');
 function backNow() {
   const T = today(), month = T.slice(0, 7), week = iso(monday(new Date()));
-  if (U.tab === 'today' && U.date !== T) return { a: 'date', k: T, later: U.date > T, full: tr('Volver a hoy', 'Back to today') };
-  if (U.tab === 'week' && U.week !== week) return { a: 'thisweek', later: U.week > week, full: tr('Volver a esta semana', 'Back to this week') };
-  if (U.tab === 'month' && U.month !== month) return { a: 'thismonth', later: U.month > month, full: tr('Volver a este mes', 'Back to this month') };
-  if (U.tab === 'journal' && isUnlocked() && U.journalMonth !== month) return { a: 'thisjournal', later: U.journalMonth > month, full: tr('Volver a este mes', 'Back to this month') };
+  // De noche, con «¿Qué día quieres organizar?» a la vista, esa tarjeta ya ofrece volver a hoy: la
+  // burbuja sobraría (y taparía la opción «Mañana»).
+  if (U.tab === 'today' && U.date === shiftDate(T, 1) && planningTime()) return null;
+  if (U.tab === 'today' && U.date !== T) return { a: 'date', k: T, later: U.date > T, label: tr('Hoy', 'Today'), full: tr('Volver a hoy', 'Back to today') };
+  if (U.tab === 'week' && U.week !== week) return { a: 'thisweek', later: U.week > week, label: tr('Esta semana', 'This week'), full: tr('Volver a esta semana', 'Back to this week') };
+  if (U.tab === 'month' && U.month !== month) return { a: 'thismonth', later: U.month > month, label: tr('Este mes', 'This month'), full: tr('Volver a este mes', 'Back to this month') };
+  if (U.tab === 'journal' && isUnlocked() && U.journalMonth !== month) return { a: 'thisjournal', later: U.journalMonth > month, label: tr('Este mes', 'This month'), full: tr('Volver a este mes', 'Back to this month') };
   return null;
 }
 /** Dónde va el botón: en la fila de la fecha ('date') o colgando de la cabecera fija (burbujas abajo). */
@@ -269,7 +272,7 @@ function drawBackNow() {
   btn.classList.toggle('enter', wasHidden);
   btn.dataset.a = b.a;
   if (b.k) btn.dataset.k = b.k; else delete btn.dataset.k;
-  btn.innerHTML = `${icon('back', `icon${b.later ? '' : ' flip'}`)}<span>${tr('Hoy', 'Today')}</span>`;
+  btn.innerHTML = `${icon('back', `icon${b.later ? '' : ' flip'}`)}<span>${b.label}</span>`;
   btn.setAttribute('aria-label', b.full);
   btn.title = `${b.full} · ${tr('Mantén presionado y arrastra para moverlo arriba o abajo', 'Press and hold, then drag to move it up or down')}`;
 }

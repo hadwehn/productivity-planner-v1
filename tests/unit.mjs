@@ -12,7 +12,7 @@ import { consistency, isDue, saveHabit, streak, toggle, weekCount, weekHabitRate
 import { firstDay, usedBetween, monthReminder, reviewReminder, finishMonth, hasMonthText, monthDone, reopenMonth, isLockedDay, isLockedWeek } from '../public/js/rituals.js';
 import { weekQuestions } from '../public/js/prefs.js';
 import { QUOTES, quoteFor } from '../public/js/quotes.js';
-import { U } from '../public/js/ui.js';
+import { U, tomorrowCard } from '../public/js/ui.js';
 import { todayView } from '../public/js/views/today.js';
 import { monthPage, planView } from '../public/js/views/week.js';
 import { habitsView } from '../public/js/views/habits.js';
@@ -690,6 +690,14 @@ test('cerrar el día: cada pendiente a mañana, a la próxima semana o en su dí
   eq(texts(shiftDate(T, 1)).rest, ['Mañana']);
   eq(Object.values(S.w[nextMonday(T)]?.b || {}).map(x => x.t), ['Próxima']);
   eq(Object.values(S.d[T].k).find(x => x.t === 'Queda').drop, true, 'queda en su día y no vuelve como pendiente');
+});
+test('«Ofrecer organizar mañana»: apagada por defecto y se enciende en Ajustes', () => {
+  load(fixture());
+  delete S.cfg.today?.tomorrow;
+  eq(tomorrowCard(), false, 'apagada por defecto');
+  S.cfg.today = { ...(S.cfg.today || {}), tomorrow: true }; S.cfg.planHour = 20;
+  eq(tomorrowCard(), true);
+  checkedState(JSON.parse(JSON.stringify(S)));
 });
 test('primer día: sin uso en días anteriores', () => {
   load(fixture());

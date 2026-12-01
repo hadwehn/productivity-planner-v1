@@ -4,7 +4,7 @@ import { CloudStore, isOffline } from './store.js';
 import { S, blank, checkedState, normalize, onSave, setState, summary } from './js/state.js';
 import { migrate } from './js/migrate.js';
 import { dropOldOverdue, undatedToDay } from './js/tasks.js';
-import { U, applyTextSize, applyTheme, openRitualForNow, rollDay, storedAppearance, toast } from './js/ui.js';
+import { U, applyTextSize, applyTheme, openOnPlannedDay, openRitualForNow, rollDay, storedAppearance, toast } from './js/ui.js';
 import { render, renderNav, navDots } from './js/render.js';
 import { initInteractions } from './js/interactions.js';
 import { welcome } from './js/sheets.js';
@@ -287,6 +287,7 @@ function startPlanner(store, user, generation, fromCloud) {
   hideSplash();
   setReady(true);
   openRitualForNow();
+  openOnPlannedDay();
   render(true);
   localFor = user.id;
   try { localStorage.setItem(LAST_USER, JSON.stringify({ id: user.id, email: user.email })); } catch { /* sin almacenamiento */ }
