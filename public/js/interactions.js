@@ -13,7 +13,7 @@ import {
   habitEditor, overdueDone, overduePick, overdueSheet, shortcutsSheet, taskMenu, taskPick, doTaskToWeek, doRepeatTask,
   weekAction, weekMenu,
 } from './sheets.js';
-import { appearancePicker, carryOverSheet, doCarryOver, openSheet, undoDayClose } from './sheets.js';
+import { appearancePicker, carryDone, carryOverSheet, openSheet, undoDayClose } from './sheets.js';
 import {
   forgotHTML, keypad, lockEnabled, lockMode, pressDelete, pressDigit, relock, sendForgotCode, startFlow, verifyForgotCode,
 } from './lock.js';
@@ -306,7 +306,7 @@ const ACTIONS = {
     render(true);
     focusRitual('evening');
   },
-  carryover: d => doCarryOver(U.date, d.date),
+  carrydone: () => carryDone(),
   closeundo: () => undoDayClose(),
 
   // Eventos
@@ -335,7 +335,7 @@ const ACTIONS = {
   habitmonth: d => habitDetail(d.id, d.month),
 
   // Semana y mes
-  planmode: navigate(d => { U.weekMode = d.k; }),
+  planmode: navigate(d => { U.weekMode = d.k; try { localStorage.setItem('focus-plan-mode', d.k); } catch { /* almacenamiento bloqueado */ } }),
   shiftplan: update(d => { U.week = shiftDate(U.week, 7 * d.n); }),
   thisweek: update(() => { U.week = iso(monday(new Date())); }),
   weekdone: update(d => { const row = S.w[U.week]?.[d.list]?.[d.i]; if (!row) return; setWeekDone(U.week, d.list, +d.i, !row.c); if (row.c) settle(`w:${d.list}.${d.i}`); }),

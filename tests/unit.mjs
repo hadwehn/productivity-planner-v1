@@ -177,7 +177,7 @@ test('pendientes: «Listo» aplica a cada tarea lo elegido (hoy, esta semana, en
   const to = { 'A hoy': 'today', 'A la semana': 'week', 'Se queda': 'drop' };
   const before = JSON.stringify({ d: S.d, w: S.w });
   const r = settleOverdue(T, overdue(T).map(x => ({ ...x, to: to[x.row.t] })));
-  eq([r.counts, r.failed], [{ today: 1, monday: 0, week: 1, drop: 1 }, 0]);
+  eq([r.counts, r.failed], [{ today: 1, tomorrow: 0, monday: 0, week: 1, nextweek: 0, drop: 1 }, 0]);
   eq(texts(T).rest, ['A hoy']);
   eq(overdue(T).length, 0, 'ya no queda nada pendiente');
   eq(Object.values(S.w[weekForDay(y1, T)]?.b || {}).map(x => x.t), ['A la semana']);
@@ -676,6 +676,19 @@ test('recordatorios: cerrar la semana (domingo 18:00 a lunes 12:00) y «Lo mejor
   eq(monthReminder(at('2026-11-15', 20)), null, 'mitad de mes, no');
   S.m['2026-11'] = { h: { 0: 'El viaje' } };
   eq(monthReminder(at('2026-11-30', 19)), null, 'escrito, no se recuerda');
+});
+test('cerrar el día: cada pendiente a mañana, a la próxima semana o en su día', () => {
+  load(fixture());
+  const T = today();
+  S.d = {}; S.w = {};
+  for (const t of ['Mañana', 'Próxima', 'Queda']) addTask(T, t);
+  const to = { Mañana: 'tomorrow', Próxima: 'nextweek', Queda: 'drop' };
+  const { focus, rest } = dayTasks(T);
+  const r = settleOverdue(T, [...focus, ...rest].map(({ row }) => ({ date: T, row, to: to[row.t] })));
+  eq([r.counts.tomorrow, r.counts.nextweek, r.counts.drop, r.failed], [1, 1, 1, 0]);
+  eq(texts(shiftDate(T, 1)).rest, ['Mañana']);
+  eq(Object.values(S.w[nextMonday(T)]?.b || {}).map(x => x.t), ['Próxima']);
+  eq(Object.values(S.d[T].k).find(x => x.t === 'Queda').drop, true, 'queda en su día y no vuelve como pendiente');
 });
 test('primer día: sin uso en días anteriores', () => {
   load(fixture());

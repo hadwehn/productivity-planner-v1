@@ -1023,6 +1023,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .overdue-row { display: grid; gap: 8px; padding: 8px 0 10px; }
 .overdue-row + .overdue-row { border-top: 1px solid var(--line); padding-top: 12px; }
 .overdue-row .caps { overflow-wrap: anywhere; }
+.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--gold); fill: currentColor; }
 /* «Listo» queda siempre a la vista, aunque haya muchas pendientes. */
 .overdue-done .btn { white-space: normal; line-height: 1.25; }
 .overdue-done { position: sticky; bottom: 0; margin: 4px 0 -14px; padding: 10px 0 14px; background: var(--surface); }

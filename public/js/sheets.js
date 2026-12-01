@@ -3,8 +3,8 @@
 import { S, save } from './state.js';
 import { U, storedAppearance, toast, toastUndo } from './ui.js';
 import {
-  dayTasks, dropTask, getTask, isFocusKey, moveTask, movePendingTo, moveWeekTaskToNext, overdue, removeTask,
-  deleteWeekTask, isWeekend, nextMonday, offerMonday, repeatTask, restore, settleOverdue, setWeekGoal, taskToWeek, weekForDay, weekKey, snapshot, toggleFocus, toggleWeekFocus,
+  dayTasks, dropTask, getTask, isFocusKey, moveTask, moveWeekTaskToNext, overdue, removeTask,
+  deleteWeekTask, isWeekend, offerMonday, repeatTask, restore, settleOverdue, setWeekGoal, taskToWeek, weekForDay, weekKey, snapshot, toggleFocus, toggleWeekFocus,
 } from './tasks.js';
 import { consistency, deleteHabit, frequencyLabel, isDone, isWeekly, saveHabit, streak, toggle } from './habits.js';
 import { CATEGORY_ORDER, categoryColor, categoryName } from './categories.js';
@@ -357,9 +357,18 @@ function centered(dlg) {
 // Las tareas van agrupadas por día (la fecha una vez, no en cada tarea). Todas parten en «Hoy» (en fin
 // de semana, en «Lunes»): si no se toca nada, «Listo» equivale al antiguo «Pasar todo a hoy».
 const overdueChoice = new WeakMap(); // fila de la tarea → destino elegido (mientras la ventana está abierta)
-const overdueOptions = weekend => weekend
-  ? [['monday', tr('Lunes', 'Monday')], ['today', tr('Hoy', 'Today')], ['drop', tr('En su día', 'On its day')]]
-  : [['today', tr('Hoy', 'Today')], ['week', tr('Esta semana', 'This week')], ['drop', tr('En su día', 'On its day')]];
+const DEST = () => ({ today: tr('Hoy', 'Today'), tomorrow: tr('Mañana', 'Tomorrow'), monday: tr('Lunes', 'Monday'), week: tr('Esta semana', 'This week'), nextweek: tr('Próxima semana', 'Next week'), drop: tr('En su día', 'On its day') });
+const destOptions = keys => keys.map(k => [k, DEST()[k]]);
+const overdueOptions = weekend => destOptions(weekend ? ['monday', 'today', 'drop'] : ['today', 'week', 'drop']);
+/** Lo elegido para una tarea (si no está entre las opciones de esta ventana, la primera). */
+const choiceFor = (row, options) => { const c = overdueChoice.get(row); return options.some(([k]) => k === c) ? c : options[0][0]; };
+/** Una fila: el nombre y debajo el selector de destino. */
+function pickRow({ date, key, row }, options) {
+  const to = choiceFor(row, options);
+  return `<div class="overdue-row"><span class="caps">${isFocusKey(key) ? icon('star', 'icon star-fill') : ''}${esc(row.t)}</span>
+    <div class="seg overdue-seg" role="radiogroup" aria-label="${tr('¿Qué haces con ella?', 'What do you do with it?')}">${options.map(([k, label]) =>
+      `<button role="radio" aria-checked="${k === to}" class="${k === to ? 'on' : ''}" data-a="overduepick" data-date="${date}" data-k="${key}" data-to="${k}">${label}</button>`).join('')}</div></div>`;
+}
 export function overdueSheet() {
   const T = today(), items = overdue(T), weekend = isWeekend(T), options = overdueOptions(weekend);
   if (!items.length) { closeSheet(); render(); return; }
@@ -367,12 +376,7 @@ export function overdueSheet() {
   for (const item of items) byDay.set(item.date, [...(byDay.get(item.date) || []), item]);
   const groups = [...byDay].map(([date, list]) => {
     const pd = parseDate(date);
-    const rows = list.map(({ key, row }) => {
-      const to = overdueChoice.get(row) || options[0][0];
-      return `<div class="overdue-row"><span class="caps">${esc(row.t)}</span>
-        <div class="seg overdue-seg" role="radiogroup" aria-label="${tr('¿Qué haces con ella?', 'What do you do with it?')}">${options.map(([k, label]) =>
-          `<button role="radio" aria-checked="${k === to}" class="${k === to ? 'on' : ''}" data-a="overduepick" data-date="${date}" data-k="${key}" data-to="${k}">${label}</button>`).join('')}</div></div>`;
-    }).join('');
+    const rows = list.map(item => pickRow(item, options)).join('');
     return `<section class="overdue-day"><h3 class="label">${DAYS[weekday(pd)]} ${pd.getDate()}</h3>${rows}</section>`;
   }).join('');
   openSheet(tr('Pendientes', 'Left over'), `<p class="muted small overdue-intro">${weekend
@@ -383,18 +387,18 @@ export function overdueSheet() {
 // El botón dice lo que va a hacer, y cambia al elegir: «Pasar las 4 a hoy» o, si hay de todo,
 // «Aplicar: 2 a hoy · 1 a esta semana · 1 en su día». Un «Listo» a secas no decía qué pasaría.
 function overdueLabel(dlg) {
-  const btn = dlg.querySelector('[data-a=overduedone]');
+  const btn = dlg?.querySelector('.overdue-done .btn');
   if (!btn) return;
   const picks = [...dlg.querySelectorAll('.overdue-seg button.on')].map(b => b.dataset.to);
   const n = picks.length, count = k => picks.filter(x => x === k).length;
-  const all = { today: tr(`Pasar ${n === 1 ? 'a hoy' : `las ${n} a hoy`}`, `Move ${n === 1 ? 'it' : `all ${n}`} to today`),
-    monday: tr(`Pasar ${n === 1 ? 'al lunes' : `las ${n} al lunes`}`, `Move ${n === 1 ? 'it' : `all ${n}`} to Monday`),
-    week: tr(`Pasar ${n === 1 ? 'a esta semana' : `las ${n} a esta semana`}`, `Move ${n === 1 ? 'it' : `all ${n}`} to this week`),
-    drop: tr(`Dejar ${n === 1 ? 'en su día' : `las ${n} en su día`}`, `Leave ${n === 1 ? 'it' : `all ${n}`} on ${n === 1 ? 'its' : 'their'} day`) };
+  const to = { today: tr('a hoy', 'to today'), tomorrow: tr('a mañana', 'to tomorrow'), monday: tr('al lunes', 'to Monday'), week: tr('a esta semana', 'to this week'), nextweek: tr('a la próxima semana', 'to next week'), drop: tr('en su día', 'on its day') };
   const kinds = [...new Set(picks)];
-  if (kinds.length === 1) { btn.textContent = all[kinds[0]]; return; }
-  const short = { today: tr('a hoy', 'to today'), monday: tr('al lunes', 'to Monday'), week: tr('a esta semana', 'to this week'), drop: tr('en su día', 'on its day') };
-  btn.textContent = tr('Aplicar: ', 'Apply: ') + ['monday', 'today', 'week', 'drop'].filter(k => count(k)).map(k => `${count(k)} ${short[k]}`).join(' · ');
+  if (kinds.length === 1) {
+    const k = kinds[0], verb = k === 'drop' ? tr('Dejar', 'Leave') : tr('Pasar', 'Move');
+    btn.textContent = n === 1 ? `${verb} ${to[k]}` : tr(`${verb} las ${n} ${to[k]}`, `${verb} all ${n} ${to[k]}`);
+    return;
+  }
+  btn.textContent = tr('Aplicar: ', 'Apply: ') + ['tomorrow', 'monday', 'today', 'week', 'nextweek', 'drop'].filter(k => count(k)).map(k => `${count(k)} ${to[k]}`).join(' · ');
 }
 /** Cambia el destino elegido para una tarea (sin volver a dibujar la ventana: no salta). */
 export function overduePick(btn) {
@@ -405,19 +409,24 @@ export function overduePick(btn) {
   overdueLabel(btn.closest('dialog'));
 }
 export function overdueDone() {
-  const T = today(), def = overdueOptions(isWeekend(T))[0][0];
-  const plan = overdue(T).map(({ date, row }) => ({ date, row, to: overdueChoice.get(row) || def }));
-  const { undo, counts, failed } = settleOverdue(T, plan);
+  const T = today(), options = overdueOptions(isWeekend(T));
+  applyPicks(overdue(T).map(({ date, row }) => ({ date, row, to: choiceFor(row, options) })));
+}
+/** Aplica lo elegido, cierra la ventana y resume en un aviso con Deshacer. */
+function applyPicks(plan) {
+  const { undo, counts, failed } = settleOverdue(today(), plan);
   closeSheet();
   render();
   const parts = [
-    counts.today && tr(`${counts.today} a hoy`, `${counts.today} to today`),
+    counts.tomorrow && tr(`${counts.tomorrow} a mañana`, `${counts.tomorrow} to tomorrow`),
     counts.monday && tr(`${counts.monday} al lunes`, `${counts.monday} to Monday`),
+    counts.today && tr(`${counts.today} a hoy`, `${counts.today} to today`),
     counts.week && tr(`${counts.week} a esta semana`, `${counts.week} to this week`),
+    counts.nextweek && tr(`${counts.nextweek} a la próxima semana`, `${counts.nextweek} to next week`),
     counts.drop && tr(`${counts.drop} en su día`, `${counts.drop} left on ${counts.drop === 1 ? 'its' : 'their'} day`),
   ].filter(Boolean);
   if (failed) parts.push(tr(`${failed} no ${failed === 1 ? 'cupo' : 'cupieron'} en la semana`, `${failed} didn’t fit in the week`));
-  toastUndo(parts.join(' · '), () => { restore(undo); render(); });
+  if (parts.length) toastUndo(parts.join(' · '), () => { restore(undo); render(); });
 }
 
 // ——— Tarea de la semana ———
@@ -700,45 +709,35 @@ export function appearancePicker() {
 // ——— Al cerrar el día: ¿pasar lo pendiente a mañana? ———
 let undoClose = null;
 /** Se abre al cerrar el día si quedaron tareas sin hacer. `undo` deshace el cierre. */
+// Al cerrar hoy (o ayer) con tareas sin terminar: el mismo selector por tarea que Pendientes, para
+// decidir una por una esa misma noche, y un botón que dice lo que hará. Opciones según el día:
+// de lunes a jueves «Mañana · Esta semana · En su día»; viernes y sábado «Lunes · Mañana · En su día»
+// (lo del trabajo, al lunes); domingo «Mañana · Próxima semana · En su día» (esta semana ya termina);
+// al cerrar ayer, «Hoy · Esta semana · En su día». «En su día» la deja ahí y no vuelve como pendiente.
+let carryDay = '';
+function carryOptions(date) {
+  if (date < today()) return destOptions(['today', 'week', 'drop']);
+  if (offerMonday(date)) return destOptions(['monday', 'tomorrow', 'drop']);
+  if (isWeekend(date)) return destOptions(['tomorrow', 'nextweek', 'drop']);
+  return destOptions(['tomorrow', 'week', 'drop']);
+}
 export function carryOverSheet(date, undo) {
   const { focus, rest } = dayTasks(date), pending = [...focus, ...rest].filter(t => !t.row.c);
   if (!pending.length) return false;
   undoClose = undo;
-  const n = pending.length;
-  const past = date < today(), monday = !past && offerMonday(date);
-  // Viernes o sábado: lo natural es dejar lo pendiente (p. ej., del trabajo) para el lunes.
-  if (monday) {
-    openSheet(tr('Día cerrado. Bien hecho.', 'Day closed. Well done.'), `<p style="margin:0 0 12px;color:var(--ink-2)">${n === 1 ? tr('Te quedó una tarea sin terminar. ¿La pasas al lunes?', 'One task is left. Move it to Monday?') : tr(`Te quedaron ${n} tareas sin terminar. ¿Las pasas al lunes?`, `${n} tasks are left. Move them to Monday?`)}</p>
-    <ul class="carry-list">${pending.map(t => `<li>${isFocusKey(t.key) ? icon('star', 'icon star-fill') : '<i class="dot"></i>'}<span class="caps">${esc(t.row.t)}</span></li>`).join('')}</ul>
-    <button class="btn" data-a="carryover" data-date="${nextMonday(date)}">${icon('tomorrow')}${tr('Pasar al lunes', 'Move to Monday')}</button>
-    <button class="btn quiet" data-a="carryover" data-date="${shiftDate(date, 1)}" style="margin-top:8px">${tr('Pasar a mañana', 'Move to tomorrow')}</button>
-    <button class="btn quiet" data-a="dismiss" style="margin-top:8px">${n === 1 ? tr('Dejarla en su día', 'Leave it on its day') : tr('Dejarlas en su día', 'Leave them on their day')}</button>
-    <button type="button" class="link" data-a="closeundo" style="display:block;margin:12px auto 0">${tr('Deshacer el cierre del día', 'Undo closing the day')}</button>`, centered);
-    return true;
-  }
-  openSheet(tr('Día cerrado. Bien hecho.', 'Day closed. Well done.'), `<p style="margin:0 0 12px;color:var(--ink-2)">${n === 1 ? tr(`Te quedó una tarea sin terminar. ¿La pasas a ${past ? 'hoy' : 'mañana'}?`, `One task is left. Move it to ${past ? 'today' : 'tomorrow'}?`) : tr(`Te quedaron ${n} tareas sin terminar. ¿Las pasas a ${past ? 'hoy' : 'mañana'}?`, `${n} tasks are left. Move them to ${past ? 'today' : 'tomorrow'}?`)}</p>
-    <ul class="carry-list">${pending.map(t => `<li>${isFocusKey(t.key) ? icon('star', 'icon star-fill') : '<i class="dot"></i>'}<span class="caps">${esc(t.row.t)}</span></li>`).join('')}</ul>
-    <button class="btn" data-a="carryover">${icon('tomorrow')}${past ? tr('Pasar a hoy', 'Move to today') : tr('Pasar a mañana', 'Move to tomorrow')}</button>
-    <button class="btn quiet" data-a="dismiss" style="margin-top:8px">${n === 1 ? tr('Dejarla en su día', 'Leave it on its day') : tr('Dejarlas en su día', 'Leave them on their day')}</button>
-    <button type="button" class="link" data-a="closeundo" style="display:block;margin:12px auto 0">${tr('Deshacer el cierre del día', 'Undo closing the day')}</button>`, centered);
+  carryDay = date;
+  const n = pending.length, options = carryOptions(date);
+  openSheet(tr('Día cerrado. Bien hecho.', 'Day closed. Well done.'), `<p class="muted small overdue-intro">${n === 1
+    ? tr('Te quedó una tarea sin terminar. Elige qué haces con ella y confirma abajo.', 'One task is left. Choose what to do with it and confirm below.')
+    : tr(`Te quedaron ${n} tareas sin terminar. Elige qué haces con cada una y confirma abajo.`, `${n} tasks are left. Choose what to do with each and confirm below.`)}</p>
+    <div class="overdue-day">${pending.map(t => pickRow({ date, ...t }, options)).join('')}</div>
+    <div class="row-actions overdue-done"><button class="btn" data-a="carrydone"></button></div>
+    <button type="button" class="link" data-a="closeundo" style="display:block;margin:12px auto 0">${tr('Deshacer el cierre del día', 'Undo closing the day')}</button>`, dlg => { centered(dlg); overdueLabel(dlg); });
   return true;
 }
-export function doCarryOver(date, dest) {
-  const past = date < today(), target = dest || (past ? today() : shiftDate(date, 1));
-  const { count, merged, undo } = movePendingTo(date, target);
-  closeSheet();
-  render();
-  if (!count) return;
-  // «a hoy» / «a mañana» / «al lunes» para el destino; «hoy» / «mañana» / «el lunes» para «ya estaba…».
-  const [to, day] = target === today() ? [tr('a hoy', 'to today'), tr('hoy', 'today')]
-    : target === shiftDate(date, 1) ? [tr('a mañana', 'to tomorrow'), tr('mañana', 'tomorrow')]
-      : [tr(`al ${shortDay(target)}`, `to ${shortDay(target)}`), tr(`el ${shortDay(target)}`, shortDay(target))];
-  const moved = count - merged;
-  const movedText = moved === 1 ? tr(`1 tarea pasó ${to}`, `1 task moved ${to}`) : tr(`${moved} tareas pasaron ${to}`, `${moved} tasks moved ${to}`);
-  // Las tareas semanales que ese día ya tenía no se duplican: se avisa que ya estaban.
-  const mergedText = merged === 1 ? tr(`1 ya estaba ${day}`, `1 was already there`) : tr(`${merged} ya estaban ${day}`, `${merged} were already there`);
-  const message = !merged ? movedText : !moved ? (merged === 1 ? tr(`Ya la tenías ${day}: no se duplicó`, `Already there ${day}: not duplicated`) : tr(`Ya las tenías ${day}: no se duplicaron`, `Already there ${day}: not duplicated`)) : `${movedText} · ${mergedText}`;
-  toastUndo(message, () => { restore(undo); render(); });
+export function carryDone() {
+  const date = carryDay, options = carryOptions(date), { focus, rest } = dayTasks(date);
+  applyPicks([...focus, ...rest].filter(t => !t.row.c).map(({ row }) => ({ date, row, to: choiceFor(row, options) })));
 }
 export function undoDayClose() {
   closeSheet();

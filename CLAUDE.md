@@ -111,6 +111,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   una cabecera debe mantener esa altura (medir con texto normal y «Texto más grande»).
 - Hoy: franja de días que se desliza; en celular asoman cortados el domingo anterior y el lunes
   siguiente (tocarlos cambia de semana). Al cambiar de semana se abre el lunes (u hoy si es la actual).
+- Plan abre en lo último que elegiste (Semana o Mes), guardado en el dispositivo
+  (`localStorage['focus-plan-mode']`, como la apariencia). Los avisos que llevan a la revisión o a
+  «Lo mejor del mes» abren la vista que corresponde sin cambiar ese recuerdo.
 - Plan y Diario: flechas con recuadro fijas a la derecha de la fila de fechas; también se deslizan.
   Títulos relativos («Esta semana», «Semana pasada», «Hace 2 semanas», «Mes pasado»…). La semana se
   escribe con el mes completo («30 de noviembre al 6 de diciembre»).
@@ -279,13 +282,19 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   tres botones grandes por tarea más «Pasar todo a hoy» y se veía desordenado; sin tocar nada,
   el botón dice «Pasar las N a hoy», como el antiguo «Pasar todo». Los verbos antiguos «Traer · A la semana · Soltar» se habían
   cambiado porque «soltar» no decía qué pasaba. Lo pendiente más antiguo queda
-  solo en su día al abrir la app (con un aviso). La hoja de cerrar el día («¿La pasas a mañana?»)
-  también va al centro, con «Dejarlas en su día».
+  solo en su día al abrir la app (con un aviso).
+- Cerrar el día con tareas sin terminar: la misma ventana centrada y **el mismo selector por tarea**
+  que Pendientes, para decidir una por una esa noche, y el botón que dice lo que hará («Pasar las 3 a
+  mañana» / «Aplicar: 2 a mañana · 1 en su día»), más «Deshacer el cierre del día». Opciones: de lunes
+  a jueves «Mañana · Esta semana · En su día»; viernes y sábado «Lunes · Mañana · En su día»;
+  domingo «Mañana · Próxima semana · En su día» (esta semana ya termina); al cerrar ayer, «Hoy · Esta
+  semana · En su día» (`carryOverSheet`, `carryOptions`, `settleOverdue`). «En su día» la deja ahí y
+  no vuelve a aparecer en Pendientes. Antes eran botones para todas juntas («Pasar a mañana» /
+  «Dejarlas en su día», que solo cerraba la ventana y al día siguiente volvían como pendientes).
 
-- Fin de semana → lunes: al cerrar el día un **viernes o sábado** con tareas pendientes, la hoja
-  ofrece primero «Pasar al lunes» y luego «Pasar a mañana». En **sábado y domingo**, Pendientes ofrece
-  por tarea «Pasar al lunes» (en vez de «Pasar a esta semana», que ahí es casi solo el domingo) y
-  abajo «Pasar todo al lunes» (principal) y «Pasar todo a hoy» (`isWeekend`, `nextMonday`,
+- Fin de semana → lunes: al cerrar el día un **viernes o sábado**, cada pendiente parte en «Lunes».
+  En **sábado y domingo**, Pendientes ofrece «Lunes · Hoy · En su día» (en vez de «Esta semana», que
+  ahí es casi solo el domingo), con «Lunes» elegido (`isWeekend`, `nextMonday`,
   `offerMonday`). Pensado para lo del trabajo que queda del viernes.
 
 **Horizontes: un día o esta semana**
