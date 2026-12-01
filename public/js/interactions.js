@@ -10,7 +10,7 @@ import {
 import { isDone, isDue, toggle as toggleHabit } from './habits.js';
 import {
   closeSheet, clearNotesNow, habitOrderSheet, saveHabitOrder, notesSheet, confirmDeleteHabit, doDeleteTask, doMoveTask, doToggleFocus, eventEditor, habitDayToggle, habitDetail, habitMenu,
-  habitEditor, overdueAction, overdueSheet, shortcutsSheet, taskMenu, taskPick, doTaskToWeek, doRepeatTask,
+  habitEditor, overdueDone, overduePick, overdueSheet, shortcutsSheet, taskMenu, taskPick, doTaskToWeek, doRepeatTask,
   weekAction, weekMenu,
 } from './sheets.js';
 import { appearancePicker, carryOverSheet, doCarryOver, openSheet, undoDayClose } from './sheets.js';
@@ -42,12 +42,20 @@ export function drawSettings() {
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
   $$('[data-a=textsize]').forEach(b => { const on = b.dataset.k === size; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   for (const b of document.querySelectorAll('[data-a=lang]')) { const on = b.dataset.k === getLang(); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
+  // Filas plegables: muestran lo elegido sin abrirlas.
+  const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
+  fold('fold-type', { current: tr('Actual', 'Current'), editorial: 'Editorial', geometric: tr('Geométrica', 'Geometric'), modern: tr('Contemporánea', 'Contemporary'), classic: tr('Clásica estoica', 'Stoic classic') }[ty]);
+  fold('fold-backnow', { date: tr('En la fecha', 'In the date row'), bottom: tr('Abajo a la derecha', 'Bottom right'), dock: tr('Abajo al centro', 'Bottom center') }[bn]);
+  const shown = TODAY_PREFS().filter(([k]) => showToday(k)).length;
+  fold('fold-today', tr(`${shown} de ${TODAY_PREFS().length}`, `${shown} of ${TODAY_PREFS().length}`));
   const locked = lockEnabled();
+  fold('fold-privacy', locked ? tr('Con código', 'With code') : tr('Sin código', 'No code'));
   $('#privacy-prefs').innerHTML = `<label class="toggle-row"><span>${tr('Proteger el Diario con código', 'Lock the Journal with a code')}</span><span class="switch"><input type="checkbox" data-a="journallock"${locked ? ' checked' : ''}><i></i></span></label>`
     + (locked ? `<div class="toggle-row"><button type="button" class="link" data-a="pinchange">${tr('Cambiar código', 'Change code')}</button></div>` : '');
   void drawNotify();
 }
-function openSettings() { drawSettings(); $('#settings').showModal(); $('#settings').focus(); }
+// Ajustes se abre siempre con las filas plegadas: corto y fácil de recorrer.
+function openSettings() { $$('#settings details.fold').forEach(d => { d.open = false; }); drawSettings(); $('#settings').showModal(); $('#settings').focus(); }
 
 // ——— Código del Diario ———
 const lockSheet = html => openSheet(tr('Código del Diario', 'Journal code'), html);
@@ -183,12 +191,8 @@ const ACTIONS = {
   // Avisos de Hoy: llevan a la revisión de la semana o a «Lo mejor del mes», ya abiertos.
   reviewnow: navigate(d => { pushBack(); U.tab = 'week'; U.weekMode = 'week'; U.week = d.k; U.foldsFor.week = 'w' + d.k; U.review = true; U.weekIntent = false; setTimeout(() => focusRitual('review'), 60); }),
   monthbest: navigate(d => { pushBack(); U.tab = 'week'; U.weekMode = 'month'; U.month = d.k; revealLater('#month-best', true); }),
-  overduebring: d => overdueAction('bring', d.date, +d.k),
-  overduedrop: d => overdueAction('drop', d.date, +d.k),
-  overdueweek: d => overdueAction('week', d.date, +d.k),
-  overdueall: () => overdueAction('all'),
-  overdueallmonday: () => overdueAction('allmonday'),
-  overduemonday: d => overdueAction('monday', d.date, +d.k),
+  overduepick: (d, el) => overduePick(el),
+  overduedone: () => overdueDone(),
 
   // Ánimo
   mood: update(d => { if (!canEditRitual(U.date, 'e') && U.editing !== `e:${U.date}`) return; const day = S.d[U.date] = S.d[U.date] || {}; const n = +d.k; if (day.mood === n) delete day.mood; else day.mood = n; save(); }),

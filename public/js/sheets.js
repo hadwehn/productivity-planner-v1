@@ -3,8 +3,8 @@
 import { S, save } from './state.js';
 import { U, storedAppearance, toast, toastUndo } from './ui.js';
 import {
-  bringOverdue, dayTasks, dropTask, getTask, isFocusKey, moveTask, movePendingTo, moveWeekTaskToNext, overdue, removeTask,
-  deleteWeekTask, isWeekend, nextMonday, offerMonday, repeatTask, restore, setWeekGoal, taskToWeek, weekForDay, weekKey, snapshot, toggleFocus, toggleWeekFocus,
+  dayTasks, dropTask, getTask, isFocusKey, moveTask, movePendingTo, moveWeekTaskToNext, overdue, removeTask,
+  deleteWeekTask, isWeekend, nextMonday, offerMonday, repeatTask, restore, settleOverdue, setWeekGoal, taskToWeek, weekForDay, weekKey, snapshot, toggleFocus, toggleWeekFocus,
 } from './tasks.js';
 import { consistency, deleteHabit, frequencyLabel, isDone, isWeekly, saveHabit, streak, toggle } from './habits.js';
 import { CATEGORY_ORDER, categoryColor, categoryName } from './categories.js';
@@ -352,50 +352,55 @@ function centered(dlg) {
   dlg.classList.add('center-sheet');
   dlg.addEventListener('close', () => dlg.classList.remove('center-sheet'), { once: true });
 }
+// Una sola decisión por tarea, con un selector compacto (Hoy · Esta semana · En su día), y un solo
+// «Listo» al final. Antes había tres botones grandes por tarea y la ventana se veía desordenada.
+// Las tareas van agrupadas por día (la fecha una vez, no en cada tarea). Todas parten en «Hoy» (en fin
+// de semana, en «Lunes»): si no se toca nada, «Listo» equivale al antiguo «Pasar todo a hoy».
+const overdueChoice = new WeakMap(); // fila de la tarea → destino elegido (mientras la ventana está abierta)
+const overdueOptions = weekend => weekend
+  ? [['monday', tr('Lunes', 'Monday')], ['today', tr('Hoy', 'Today')], ['drop', tr('En su día', 'On its day')]]
+  : [['today', tr('Hoy', 'Today')], ['week', tr('Esta semana', 'This week')], ['drop', tr('En su día', 'On its day')]];
 export function overdueSheet() {
-  const T = today(), items = overdue(T), weekend = isWeekend(T);
+  const T = today(), items = overdue(T), weekend = isWeekend(T), options = overdueOptions(weekend);
   if (!items.length) { closeSheet(); render(); return; }
-  const rows = items.map(({ date, key, row }) => {
+  const byDay = new Map();
+  for (const item of items) byDay.set(item.date, [...(byDay.get(item.date) || []), item]);
+  const groups = [...byDay].map(([date, list]) => {
     const pd = parseDate(date);
-    // Nombre arriba y las tres acciones debajo: así el nombre no se aprieta en el celular.
-    return `<div class="overdue-row"><div class="task-main"><span class="caps" style="overflow-wrap:anywhere">${esc(row.t)}</span><span class="task-meta" style="margin:2px 0 0">${DAYS[weekday(pd)]} ${pd.getDate()}</span></div><div class="overdue-actions">
-      <button class="btn small secondary" data-a="overduebring" data-date="${date}" data-k="${key}">${tr('Pasar a hoy', 'Move to today')}</button>
-      ${weekend
-        // En fin de semana, «esta semana» es casi solo el domingo: lo útil es dejarla para el lunes.
-        ? `<button class="btn small quiet" data-a="overduemonday" data-date="${date}" data-k="${key}">${tr('Pasar al lunes', 'Move to Monday')}</button>`
-        : `<button class="btn small quiet" data-a="overdueweek" data-date="${date}" data-k="${key}" title="${tr('Va esta semana, sin día', 'It goes this week, no day')}">${tr('Pasar a esta semana', 'Move to this week')}</button>`}
-      <button class="btn small quiet" data-a="overduedrop" data-date="${date}" data-k="${key}" title="${tr('Ya no es pendiente; queda guardada en su día', 'No longer pending; it stays saved on its day')}">${tr('Dejar en su día', 'Leave on its day')}</button></div></div>`;
-  }).join('<div class="divider" style="margin:0"></div>');
-  // Ventana al centro (como «Reordenar hábitos»): es una decisión puntual, no un menú.
-  openSheet(tr('Pendientes', 'Left over'), `<p class="muted small" style="margin:0 0 12px">${weekend
-    ? tr('Es fin de semana: lo que es para la semana, como lo del trabajo, pásalo al lunes. Lo que quieras hacer hoy, pásalo a hoy. Lo que ya no, déjalo en su día: queda guardado ahí, sin culpa.', 'It’s the weekend: what belongs to the week, like work, move it to Monday. What you want to do today, move it to today. What no longer matters, leave it on its day: it stays saved there, guilt-free.')
-    : tr('Pasa a hoy lo que sigue importando. Si es para esta semana pero no sabes qué día, pásala a esta semana. Lo que ya no, déjalo en su día: queda guardado ahí, sin culpa.', 'Move to today what still matters. If it’s for this week but you don’t know the day, move it to this week. What doesn’t, leave on its day: it stays saved there, guilt-free.')}</p>${rows}
-    <div class="row-actions">${weekend
-      ? `<button class="btn" data-a="overdueallmonday">${tr('Pasar todo al lunes', 'Move all to Monday')}</button><button class="btn quiet" data-a="overdueall">${tr('Pasar todo a hoy', 'Move all to today')}</button>`
-      : `<button class="btn" data-a="overdueall">${tr('Pasar todo a hoy', 'Move all to today')}</button>`}</div>`, centered);
+    const rows = list.map(({ key, row }) => {
+      const to = overdueChoice.get(row) || options[0][0];
+      return `<div class="overdue-row"><span class="caps">${esc(row.t)}</span>
+        <div class="seg overdue-seg" role="radiogroup" aria-label="${tr('¿Qué haces con ella?', 'What do you do with it?')}">${options.map(([k, label]) =>
+          `<button role="radio" aria-checked="${k === to}" class="${k === to ? 'on' : ''}" data-a="overduepick" data-date="${date}" data-k="${key}" data-to="${k}">${label}</button>`).join('')}</div></div>`;
+    }).join('');
+    return `<section class="overdue-day"><h3 class="label">${DAYS[weekday(pd)]} ${pd.getDate()}</h3>${rows}</section>`;
+  }).join('');
+  openSheet(tr('Pendientes', 'Left over'), `<p class="muted small overdue-intro">${weekend
+    ? tr('Elige qué haces con cada una. Lo del trabajo, al lunes. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each. Work things, to Monday. “On its day” keeps it saved there, guilt-free.')
+    : tr('Elige qué haces con cada una. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each. “On its day” keeps it saved there, guilt-free.')}</p>${groups}
+    <div class="row-actions overdue-done"><button class="btn" data-a="overduedone">${tr('Listo', 'Done')}</button></div>`, centered);
 }
-export function overdueAction(kind, date, key) {
-  const T = today();
-  if (kind === 'all') {
-    const { undo, count } = bringOverdue(T);
-    closeSheet();
-    render();
-    toastUndo(tr(`${count} ${count === 1 ? 'tarea traída' : 'tareas traídas'} a hoy`, `${count} ${plural(count, '', '', 'task', 'tasks')} brought to today`), () => { restore(undo); render(); });
-    return;
-  }
-  if (kind === 'allmonday') {
-    const { undo, count } = bringOverdue(nextMonday(T), overdue(T));
-    closeSheet();
-    render();
-    toastUndo(count === 1 ? tr('1 tarea pasó al lunes', '1 task moved to Monday') : tr(`${count} tareas pasaron al lunes`, `${count} tasks moved to Monday`), () => { restore(undo); render(); });
-    return;
-  }
-  if (kind === 'monday') moveTask(date, key, nextMonday(T));
-  else
-  if (kind === 'week') { const r = taskToWeek(date, key, T); if (r.error) { toast(r.error); return; } }
-  else if (kind === 'bring') moveTask(date, key, T); else dropTask(date, key);
-  overdueSheet();
+/** Cambia el destino elegido para una tarea (sin volver a dibujar la ventana: no salta). */
+export function overduePick(btn) {
+  const row = getTask(btn.dataset.date, +btn.dataset.k);
+  if (!row) return;
+  overdueChoice.set(row, btn.dataset.to);
+  for (const b of btn.parentElement.children) { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }
+}
+export function overdueDone() {
+  const T = today(), def = overdueOptions(isWeekend(T))[0][0];
+  const plan = overdue(T).map(({ date, row }) => ({ date, row, to: overdueChoice.get(row) || def }));
+  const { undo, counts, failed } = settleOverdue(T, plan);
+  closeSheet();
   render();
+  const parts = [
+    counts.today && tr(`${counts.today} a hoy`, `${counts.today} to today`),
+    counts.monday && tr(`${counts.monday} al lunes`, `${counts.monday} to Monday`),
+    counts.week && tr(`${counts.week} a esta semana`, `${counts.week} to this week`),
+    counts.drop && tr(`${counts.drop} en su día`, `${counts.drop} left on ${counts.drop === 1 ? 'its' : 'their'} day`),
+  ].filter(Boolean);
+  if (failed) parts.push(tr(`${failed} no ${failed === 1 ? 'cupo' : 'cupieron'} en la semana`, `${failed} didn’t fit in the week`));
+  toastUndo(parts.join(' · '), () => { restore(undo); render(); });
 }
 
 // ——— Tarea de la semana ———

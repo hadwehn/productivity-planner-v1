@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import {
   addTask, addWeekTask, bringOverdue, dayTasks, dropTask, moveTask, overdue, removeTask, removeWeekTask, deleteWeekTask, renameTask, moveWeekTaskToNext, snapshot,
   renameWeekTask, reorderTask, restore, scheduledDays, setDone, setWeekDone, toggleFocus, toggleWeekDay, toggleWeekFocus, weekTasks,
-  movePendingTo, dropOldOverdue, setWeekGoal, taskToWeek, undatedToDay, weekForDay, repeatTask, isWeekend, nextMonday, offerMonday,
+  movePendingTo, dropOldOverdue, setWeekGoal, taskToWeek, undatedToDay, weekForDay, repeatTask, isWeekend, nextMonday, offerMonday, settleOverdue, weekKey,
 } from '../public/js/tasks.js';
 import { consistency, isDue, saveHabit, streak, toggle, weekCount, weekHabitRate } from '../public/js/habits.js';
 import { monthReminder, reviewReminder, finishMonth, hasMonthText, monthDone, reopenMonth, isLockedDay, isLockedWeek } from '../public/js/rituals.js';
@@ -168,6 +168,21 @@ test('pendientes de días anteriores: traer, soltar y traer todo', () => {
   eq(overdue(T).map(x => x.row.t), ['Ayer']);
   const r = bringOverdue(T);
   eq([r.count, texts(T).rest, texts(y1).rest], [1, ['Ayer'], ['Hecha']]);
+});
+test('pendientes: «Listo» aplica a cada tarea lo elegido (hoy, esta semana, en su día) y se deshace', () => {
+  load(fixture());
+  const T = today(), y1 = shiftDate(T, -1);
+  S.d = {};
+  for (const t of ['A hoy', 'A la semana', 'Se queda']) addTask(y1, t);
+  const to = { 'A hoy': 'today', 'A la semana': 'week', 'Se queda': 'drop' };
+  const before = JSON.stringify({ d: S.d, w: S.w });
+  const r = settleOverdue(T, overdue(T).map(x => ({ ...x, to: to[x.row.t] })));
+  eq([r.counts, r.failed], [{ today: 1, monday: 0, week: 1, drop: 1 }, 0]);
+  eq(texts(T).rest, ['A hoy']);
+  eq(overdue(T).length, 0, 'ya no queda nada pendiente');
+  eq(Object.values(S.w[weekForDay(y1, T)]?.b || {}).map(x => x.t), ['A la semana']);
+  restore(r.undo);
+  eq(JSON.stringify({ d: S.d, w: S.w }), before, 'deshacer deja todo como estaba');
 });
 test('renombrar una tarea traída de la semana cambia el nombre en la semana y en los demás días', () => {
   load(fixture());

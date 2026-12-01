@@ -265,9 +265,13 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   crecer el uso. Dentro de esos 7 días, los días y semanas pasados se editan igual que los actuales;
   en un día pasado el menú ofrece primero «Pasar a hoy»; en una semana pasada, «Pasar a esta semana».
 - Pendientes: Hoy avisa de los últimos 21 días; una ventana centrada (como «Reordenar hábitos»)
-  ofrece por tarea «Pasar a hoy» · «Pasar a esta semana» · «Dejar en su día», y «Pasar todo a hoy».
-  Antes decía «Traer · A la semana · Soltar»: «soltar» no decía qué pasaba (nada se suelta, la tarea
-  queda en su día) y se cambió a los mismos verbos del menú de tarea. Lo pendiente más antiguo queda
+  con las tareas agrupadas por día (la fecha una vez) y, bajo cada una, un selector compacto
+  «Hoy · Esta semana · En su día» (en sábado y domingo, «Lunes · Hoy · En su día»). Todas parten en la
+  primera opción; un solo «Listo» (siempre a la vista) aplica todo, con un aviso que resume
+  («2 a hoy · 1 en su día») y Deshacer (`overdueSheet`, `settleOverdue` en `tasks.js`). Antes había
+  tres botones grandes por tarea más «Pasar todo a hoy» y se veía desordenado; sin tocar nada,
+  «Listo» equivale a ese «Pasar todo». Los verbos antiguos «Traer · A la semana · Soltar» se habían
+  cambiado porque «soltar» no decía qué pasaba. Lo pendiente más antiguo queda
   solo en su día al abrir la app (con un aviso). La hoja de cerrar el día («¿La pasas a mañana?»)
   también va al centro, con «Dejarlas en su día».
 
@@ -364,6 +368,11 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Supabase); si se promete privacidad real, hay que cifrar.
 
 **Estilo**
+- Ajustes: arriba, a la vista, lo corto (Idioma, Apariencia, Tamaño del texto, Tareas: selectores).
+  Lo largo va en **filas plegables** que muestran lo elegido a la derecha («Tipografía · Actual ›»):
+  Tipografía, Botón para volver a hoy, Qué ver en «Hoy» («6 de 6»), Recordatorios («8:00 · 21:00» o
+  «Apagados»), Privacidad y Tus datos (`<details class="fold">`; el valor se pone en `drawSettings` y
+  en `drawNotify`). Ajustes se abre siempre con todo plegado. Antes medía unos 2.500 px en el celular.
 - Apariencia (Automática / Clara / Oscura): es **de cada dispositivo** (`localStorage`), no de la
   cuenta; por defecto «Automática», que sigue el modo claro u oscuro del celular o computador.
 - Ajustes › Tareas: «Lista» (por defecto: filas dentro de una tarjeta) o «Tarjetas» (cada tarea es

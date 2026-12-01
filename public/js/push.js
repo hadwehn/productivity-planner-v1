@@ -178,15 +178,19 @@ export async function drawNotify() {
   const box = $('#notify-prefs');
   if (!box) return;
   const state = pushState(), turn = ++drawing;
-  if (state !== 'ok') { box.innerHTML = MESSAGES()[state]; return; }
+  const val = text => { const el = $('#fold-notify'); if (el) el.textContent = text; };
+  if (state !== 'ok') { val(''); box.innerHTML = MESSAGES()[state]; return; }
   const sub = await currentSub();
   if (turn !== drawing) return;
   if (!sub || Notification.permission !== 'granted') {
+    val(tr('Apagados', 'Off'));
     box.innerHTML = hint('Te avisamos a las 8:00 para empezar el día y a las 21:00 para cerrarlo, solo si aún no lo hiciste. Después puedes cambiar las horas.',
       'We’ll remind you at 8:00 to start your day and at 21:00 to close it, only if you haven’t yet. You can change the times later.')
       + `<button type="button" class="btn" data-n="enable">${tr('Activar recordatorios', 'Turn on reminders')}</button>`;
     return;
   }
+  const times = ['morning', 'evening'].map(k => prefs()[k]).filter(t => TIME.test(t || ''));
+  val(times.length ? times.join(' · ') : tr('Activados', 'On'));
   box.innerHTML = `<div class="settings-group">${timeRow('morning', tr('Empieza tu día', 'Start your day'))}${timeRow('evening', tr('Cierra tu día', 'Close your day'))}`
     + `<div class="toggle-row notify-row"><span>${tr('Regreso amable', 'Gentle return')}<small>${tr('Si pasan 3 días sin abrir Focus, un solo aviso. No otro hasta 14 días después.', 'If 3 days go by without opening Focus, a single nudge. No other for 14 days.')}</small></span>`
     + `<span class="switch"><input type="checkbox" data-n="toggle" data-k="comeback"${prefs().comeback !== false ? ' checked' : ''} aria-label="${tr('Regreso amable', 'Gentle return')}"><i></i></span></div></div>`
