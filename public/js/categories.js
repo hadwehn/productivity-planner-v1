@@ -4,10 +4,12 @@ import { tr } from './i18n.js';
 
 const NAMES = () => [
   tr('Trabajo y estudios', 'Work & study'), tr('Hogar y gestiones', 'Home & errands'), tr('Salud y movimiento', 'Health & movement'),
-  tr('Ocio y creatividad', 'Leisure & creativity'), tr('Otros', 'Other'), tr('Relaciones', 'Relationships'),
+  tr('Ocio y creatividad', 'Leisure & creativity'), tr('Otros', 'Other'), tr('Vida social', 'Social life'),
 ];
 /** Orden de presentación por frecuencia esperada (los índices guardados no cambian). */
 export const CATEGORY_ORDER = [2, 0, 5, 1, 3, 4];
+/** En los eventos, «Vida social» va primero: es lo que más se agenda (cumpleaños, salidas, visitas). */
+export const EVENT_ORDER = [5, 2, 0, 1, 3, 4];
 
 const valid = i => (Number.isInteger(i) && i >= 0 && i < 6 ? i : 0);
 export const categoryColor = i => (i === -1 ? 'var(--cat4)' : `var(--cat${valid(i)})`);

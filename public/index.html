@@ -39,12 +39,12 @@
       /* El punto va dibujado (no el carácter «.»): así el anillo y los destellos quedan centrados en él
          con cualquier fuente y teléfono. Mismo tamaño y lugar que el punto de Outfit (ancho .295em; punto
          de .175em, centrado a .1475em del borde y .0875em sobre la línea base). */
-      .splash-dot { --cx: .1475em; --cy: .0875em; position: relative; display: inline-block; width: .295em; height: .2em; color: var(--s-gold); }
-      .splash-pt { position: absolute; left: calc(var(--cx) - .0875em); bottom: 0; width: .175em; height: .175em; border-radius: 50%; background: currentColor; }
-      /* El anillo se cierra alrededor del punto pero deja abierta la esquina de arriba a la derecha, como
-         el anillo del logo (cubre 290° de 360°). */
-      .splash-ring { position: absolute; left: var(--cx); bottom: var(--cy); width: .44em; height: .44em; transform: translate(-50%, 50%) rotate(-10deg); overflow: visible; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
-      .splash-ring circle { stroke-dasharray: 80.6 100; stroke-dashoffset: 80.6; animation: splash-ring 5s linear infinite both; }
+      .splash-dot { --cx: .1475em; --cy: .0875em; position: relative; display: inline-block; width: .295em; height: .2em; margin-left: .1em; color: var(--s-gold); }
+      .splash-pt { position: absolute; left: calc(var(--cx) - .0875em); bottom: 0; width: .175em; height: .175em; fill: currentColor; overflow: visible; }
+      /* El anillo se cierra completo alrededor del punto, igual que al completar el foco del día o de la
+         semana (celebrate.js). El punto va un poco más separado de la «s» para que el anillo no la toque. */
+      .splash-ring { position: absolute; left: var(--cx); bottom: var(--cy); width: .44em; height: .44em; transform: translate(-50%, 50%) rotate(-90deg); overflow: visible; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+      .splash-ring circle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: splash-ring 5s linear infinite both; }
       .splash-dot i { position: absolute; left: var(--cx); bottom: var(--cy); width: .07em; height: .07em; margin: 0 0 -.035em -.035em; border-radius: 50%; background: currentColor; opacity: 0; animation: splash-spark 5s linear infinite both; }
       .splash-by { font: 400 calc(var(--size) * .3)/1 "Outfit", -apple-system, system-ui, sans-serif; color: var(--s-ink2); white-space: nowrap; opacity: 0; animation: splash-by 5s linear infinite both; }
       .splash-by .estoico { font: 500 calc(var(--size) * .4)/1 "Cormorant Garamond", Georgia, serif; color: var(--s-ink2); }
@@ -56,7 +56,7 @@
       @keyframes splash-l3 { 0%, 16% { max-width: 0; opacity: 0; } 19%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
       @keyframes splash-l4 { 0%, 19% { max-width: 0; opacity: 0; } 22%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
       @keyframes splash-by { 0%, 22% { opacity: 0; } 30%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
-      @keyframes splash-ring { 0%, 28% { stroke-dashoffset: 80.6; opacity: 1; } 40%, 52% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+      @keyframes splash-ring { 0%, 27.9% { stroke-dashoffset: 100; opacity: 0; } 28% { stroke-dashoffset: 100; opacity: 1; } 40%, 52% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
       @keyframes splash-spark { 0%, 39% { opacity: 0; transform: rotate(var(--a)) translateY(-.38em) scale(.6); } 43% { opacity: .9; } 54%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(-.6em) scale(1); } }
       @media (prefers-reduced-motion: reduce) {
         .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
@@ -68,7 +68,7 @@
 <body>
 <!-- Pantalla de carga: el fondo del tema y «focus.» animado al centro (styles.css › «Pantalla de carga»;
      se quita en app.js con hideSplash). Está en el HTML para verse desde el primer instante. -->
-<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span><span class="splash-dot"><b class="splash-pt"></b><svg class="splash-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" pathLength="100"/></svg><i style="--a:22deg"></i><i style="--a:67deg"></i><i style="--a:112deg"></i><i style="--a:157deg"></i><i style="--a:202deg"></i><i style="--a:247deg"></i><i style="--a:292deg"></i><i style="--a:337deg"></i></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div></div>
+<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span><span class="splash-dot"><svg class="splash-pt" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg><svg class="splash-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" pathLength="100"/></svg><i style="--a:22deg"></i><i style="--a:67deg"></i><i style="--a:112deg"></i><i style="--a:157deg"></i><i style="--a:202deg"></i><i style="--a:247deg"></i><i style="--a:292deg"></i><i style="--a:337deg"></i></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div></div>
 <link rel="stylesheet" href="styles.css">
 <!-- Los textos llevan su versión en inglés en data-en (ver js/i18n.js). -->
 <section id="access" class="access-shell" aria-labelledby="access-title">
