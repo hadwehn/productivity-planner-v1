@@ -9,7 +9,7 @@ export const field = (path, placeholder = '', cls = '', extra = '') =>
   `<textarea data-p="${path}" rows="1" enterkeyhint="next" class="${cls}" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"${extra}>${esc(get(path))}</textarea>`;
 
 export const settingsButton = () =>
-  `<button class="icon-btn" data-a="settings" aria-label="${tr('Ajustes y cuenta', 'Settings and account')}" title="${tr('Ajustes y cuenta', 'Settings and account')}">${icon('settings')}<span class="sync-dot" aria-hidden="true"></span></button>`;
+  `<button class="icon-btn head-settings" data-a="settings" aria-label="${tr('Ajustes y cuenta', 'Settings and account')}" title="${tr('Ajustes y cuenta', 'Settings and account')}">${icon('settings')}<span class="sync-dot" aria-hidden="true"></span></button>`;
 
 export const pageHead = ({ eyebrow = '', title, subtitle = '', side = settingsButton() }) =>
   `<header class="page-head"><div>${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}<h1 class="title">${title}</h1>${subtitle ? `<p class="subtitle">${subtitle}</p>` : ''}</div>${side}</header>`;

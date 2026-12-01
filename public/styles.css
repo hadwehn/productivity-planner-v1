@@ -871,13 +871,19 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   .nav-brand .wordmark-dark { display: none; }
   :root[data-appearance="dark"] .nav-brand .wordmark-light { display: none; }
   :root[data-appearance="dark"] .nav-brand .wordmark-dark { display: block; }
-  nav.tabbar .nav-help { display: flex; order: 9; margin-top: auto; font-size: calc(13px * var(--ts)); font-weight: 500; }
+  nav.tabbar .nav-help { display: flex; order: 9; font-size: calc(13px * var(--ts)); font-weight: 500; }
+  nav.tabbar .nav-settings { order: 8; margin-top: auto; position: relative; }
+  nav.tabbar .nav-settings .icon { stroke-linejoin: miter; stroke-miterlimit: 4; }
+  /* El punto de guardado (sin conexión, guardando, error) sobre la tuerca, como en el celular. */
+  nav.tabbar .nav-settings .sync-dot { left: 21px; right: auto; top: 6px; }
+  /* Ajustes está en la barra lateral: la tuerca de la cabecera sobra. */
+  .head-settings { display: none; }
   .nav-help span { white-space: nowrap; }
   nav.tabbar .nav-help .icon { width: 18px; height: 18px; }
   .nav-help kbd { margin-left: auto; }
   #status { left: calc(50% + 116px); bottom: 32px; }
-  /* En computador va dentro de la cabecera, a la izquierda de Ajustes, con el mismo color. */
-  #back-now { top: 40px; right: calc(var(--gutter) + 54px); box-shadow: none; }
+  /* En computador va dentro de la cabecera, arriba a la derecha (Ajustes está en la barra lateral). */
+  #back-now { top: 40px; right: var(--gutter); box-shadow: none; }
 
   .narrow > .btn { width: auto; padding-inline: 24px; }
   .narrow > p.muted { text-align: left !important; margin-left: 4px !important; }

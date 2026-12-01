@@ -67,10 +67,13 @@ export function navDots(now = new Date()) {
 
 export function renderNav() {
   if (resizer && $('#v')) resizer.observe($('#v'));
-  // La marca y los atajos solo se ven en la barra lateral del computador (ver «Escritorio» en styles.css).
+  // La marca, Ajustes y los atajos solo se ven en la barra lateral del computador (ver «Escritorio» en
+  // styles.css). En el computador Ajustes va abajo en la barra lateral, con su nombre, y no arriba a la
+  // derecha (una tuerca sola se veía suelta); en el celular sigue la tuerca de la cabecera.
   // «FOCUS» es el nombre de la app, grande; debajo, más chico, «by estoico.» con el logo de la marca.
   $('#nav').innerHTML = `<div class="nav-brand" aria-hidden="true"><strong>FOCUS</strong><span class="nav-by">by<span class="nav-logo"><img class="wordmark-light" src="icons/estoico-icon.png?v=3" width="240" height="80" alt=""><img class="wordmark-dark" src="icons/estoico-icon-dark.png?v=1" width="240" height="80" alt=""></span></span></div>`
     + TABS().map(([k, label]) => `<button data-a="go" data-k="${k}">${icon(k)}<span>${label}</span></button>`).join('')
+    + `<button class="nav-help nav-settings" data-a="settings">${icon('settings')}<span>${tr('Ajustes', 'Settings')}</span><i class="sync-dot" aria-hidden="true"></i></button>`
     + `<button class="nav-help" data-a="shortcuts">${icon('keyboard')}<span>${tr('Atajos de teclado', 'Keyboard shortcuts')}</span><kbd>?</kbd></button>`;
 }
 
