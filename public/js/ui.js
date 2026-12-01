@@ -148,6 +148,17 @@ export function applyTheme(pref = storedAppearance()) {
 }
 media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyTheme('auto'); });
 
+// ——— Color de acento en modo claro: mostaza (por defecto) o pino (el anterior), para comparar ———
+// De este dispositivo, como la apariencia. theme-init.js lo aplica antes de pintar.
+const ACCENT_KEY = 'focus-acento';
+export function storedAccent() {
+  try { return localStorage.getItem(ACCENT_KEY) === 'pino' ? 'pino' : 'mostaza'; } catch { return 'mostaza'; }
+}
+export function setAccent(pick) {
+  try { localStorage.setItem(ACCENT_KEY, pick === 'pino' ? 'pino' : 'mostaza'); } catch { /* almacenamiento bloqueado */ }
+  if (pick === 'pino') document.documentElement.dataset.accent = 'pino'; else delete document.documentElement.dataset.accent;
+}
+
 // ——— Ícono de la app: también de cada dispositivo (es el de su pantalla de inicio) ———
 // «Automático» (por defecto): papel en modo claro y noche en oscuro. El iPhone guarda el ícono al
 // «Agregar a pantalla de inicio»: para ver otro hay que quitar la app de inicio y volver a agregarla.

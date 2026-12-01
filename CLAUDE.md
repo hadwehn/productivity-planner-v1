@@ -414,8 +414,14 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   («TAREAS», 12 px), sin negrita y en color de tinta, para que todo se vea uniforme (decisión de los
   fundadores tras probar versalitas, mayúsculas más grandes y minúsculas). Se guardan tal como se
   escriben (`text-transform`); «Añadir tarea» se ve en texto normal.
-- Paleta «piedra y pino» en claro (verde para la acción, bronce para el foco) y negro con amarillo
-  en oscuro. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
+- Paleta: **un solo acento por modo**. Claro: papel, tinta y **mostaza** (`#8A6212`, para acción, foco,
+  checks, enlaces y detalles; oscura para cumplir AA como texto); los **botones principales van en tinta**
+  (`--btn`), como el día elegido: una mostaza grande se veía café. Oscuro: negro con amarillo (también en
+  los botones). Antes, en claro, verde pino para la acción y bronce para el foco: eran dos acentos y el
+  verde no existía en oscuro. Para comparar unos días, Ajustes › «Color de acento» (Mostaza | Pino, de
+  cada dispositivo, `localStorage['focus-acento']`, `data-accent` en `<html>`). Si queda mostaza, quitar
+  esa opción y el bloque `data-accent="pino"` de `styles.css`. Los colores de las áreas (`--cat*`) y del
+  ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
   de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente de
   «FOCUS», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo
   escrito en rituales y Diario, «a la vez.» del acceso). Las etiquetas («TAREAS», «AGENDA»…) siguen en

@@ -2,7 +2,7 @@
 import { S, save, setPath } from './state.js';
 import { celebrate, celebrates } from './celebrate.js';
 import { clearBack, goBack, initBackSwipe, pushBack } from './back.js';
-import { U, applyTextSize, setAppearance, setIcon, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo } from './ui.js';
+import { U, applyTextSize, setAccent, setAppearance, setIcon, storedAccent, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo } from './ui.js';
 import {
   addTask, addWeekTask, dayTasks, getTask, renameTask, renameWeekTask, reorderTask, setDone, setWeekDone, toggleWeekDay,
   removeTask, dropTask, snapshot, restore,
@@ -42,10 +42,13 @@ export function drawSettings() {
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
   $$('[data-a=textsize]').forEach(b => { const on = b.dataset.k === size; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   for (const b of document.querySelectorAll('[data-a=lang]')) { const on = b.dataset.k === getLang(); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
+  const ac = storedAccent();
+  $$('[data-a=accent]').forEach(b => { const on = b.dataset.k === ac; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   const ic = storedIcon();
   $$('[data-a=appicon]').forEach(b => { const on = b.dataset.k === ic; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   // Filas plegables: muestran lo elegido sin abrirlas.
   const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
+  fold('fold-accent', ac === 'pino' ? tr('Pino', 'Pine') : tr('Mostaza', 'Mustard'));
   fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
   fold('fold-type', { current: tr('Actual', 'Current'), editorial: 'Editorial', geometric: tr('Geométrica', 'Geometric'), modern: tr('Contemporánea', 'Contemporary'), classic: tr('Clásica estoica', 'Stoic classic') }[ty]);
   fold('fold-backnow', { date: tr('En la fecha', 'In the date row'), bottom: tr('Abajo a la derecha', 'Bottom right'), dock: tr('Abajo al centro', 'Bottom center') }[bn]);
@@ -364,6 +367,7 @@ const ACTIONS = {
     if (picker) picker.outerHTML = appearancePicker();
   },
   appicon: d => { setIcon(d.k); drawSettings(); },
+  accent: d => { setAccent(d.k); drawSettings(); render(); },
   textsize: d => {
     if (d.k === 'large') S.cfg.textSize = 'large'; else delete S.cfg.textSize;
     save(); applyTextSize(); drawSettings(); render();

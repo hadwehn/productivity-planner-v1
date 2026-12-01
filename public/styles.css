@@ -23,11 +23,16 @@
   --ts: 1; /* escala del texto: 1 normal, 1.14 «Texto más grande» (Ajustes) */
   --bg: #F4F1EB; --surface: #FBFAF7; --sunken: #ECE8E0; --line: #E3DDD2; --line-strong: #D3CBBE;
   --ink: #1E2321; --ink-2: #4A504C; --mute: #69695F; /* --mute: contraste ≥ 4,5:1 (AA) sobre fondo, superficie y hundido */
-  --acc: #2F5D4E; --acc-ink: #FFFFFF; --acc-soft: #E2EBE5; --acc-line: #B9CCC1;
-  --gold: #8C6124; --gold-soft: #F2E7D4;
+  /* Papel, tinta y mostaza: un solo acento para acción, foco y detalles, como el amarillo del modo
+     oscuro. Mostaza oscura (#8A6212) para que el texto en ese color cumpla AA (4,8:1 sobre el fondo)
+     y los botones lleven letra blanca. Lo seleccionado (día, opción) va en tinta. */
+  --acc: #8A6212; --acc-ink: #FFFFFF; --acc-soft: #F3E9D2; --acc-line: #DCC799;
+  /* Botones principales en tinta (como el día elegido): una mostaza grande se veía café. En oscuro, amarillo. */
+  --btn: #1E2321; --btn-ink: #F4F1EB;
+  --gold: #8A6212; --gold-soft: #F3E9D2;
   --danger: #B4472C;
   --cat0: #4F6D8F; --cat1: #9C6B4E; --cat2: #4F8A66; --cat3: #8B6A9E; --cat4: #8A8A82; --cat5: #B5636E;
-  --mood1: #9E6B5B; --mood2: #B79A6A; --mood3: #A8A79A; --mood4: #6F9A80; --mood5: #2F5D4E;
+  --mood1: #9E6B5B; --mood2: #B79A6A; --mood3: #A8A79A; --mood4: #6F9A80; --mood5: #8A6212;
   --shadow: 0 1px 2px #2b25180a, 0 8px 24px #2b25180d;
   --shadow-up: 0 -1px 0 #2b25180a, 0 10px 40px #2b25181f;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -38,11 +43,18 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light;
 }
+/* Acento anterior (verde pino + bronce), para comparar desde Ajustes. Solo en claro. */
+:root[data-accent="pino"]:not([data-appearance="dark"]) {
+  --acc: #2F5D4E; --acc-soft: #E2EBE5; --acc-line: #B9CCC1;
+  --gold: #8C6124; --gold-soft: #F2E7D4; --mood5: #2F5D4E;
+  --btn: #2F5D4E; --btn-ink: #FFFFFF;
+}
 :root[data-appearance="dark"] {
   --bg: #111413; --surface: #191D1B; --sunken: #222724; --line: #2A302D; --line-strong: #39413D;
   --ink: #ECE8E1; --ink-2: #C3C1B9; --mute: #8C908A;
   /* Modo oscuro: negro con amarillo. Un solo acento (amarillo) para acción, foco y detalles. */
   --acc: #F2C94C; --acc-ink: #17140A; --acc-soft: #2A2511; --acc-line: #5C4C1C;
+  --btn: #F2C94C; --btn-ink: #17140A;
   --gold: #F2C94C; --gold-soft: #221F12;
   --danger: #E08A72;
   --cat0: #86A6CC; --cat1: #CF9C7E; --cat2: #84C29C; --cat3: #BFA0D2; --cat4: #A3A39B; --cat5: #E1939D;
@@ -166,7 +178,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .card + .card { margin-top: 12px; }
 .empty-note { color: var(--mute); font-size: calc(14px * var(--ts)); margin: 4px 0; line-height: 1.55; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 14px; background: var(--acc); color: var(--acc-ink); font-weight: 600; font-size: calc(15px * var(--ts)); width: 100%; transition: transform .15s var(--ease), opacity .2s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 14px; background: var(--btn); color: var(--btn-ink); font-weight: 600; font-size: calc(15px * var(--ts)); width: 100%; transition: transform .15s var(--ease), opacity .2s; }
 .btn:active { transform: scale(.98); }
 .btn.secondary { background: var(--sunken); color: var(--ink); }
 .btn.quiet { background: transparent; color: var(--ink-2); border: 1px solid var(--line); }
@@ -1172,7 +1184,12 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .field-hint { margin: -2px 2px 10px; font-size: calc(13px * var(--ts)); color: var(--mute); }
 .backnow-options { display: grid; gap: 8px; }
 /* Ajustes › Ícono de la app: la misma fila que «Botón para volver a hoy», con el ícono a la izquierda. */
-.icon-options { display: grid; gap: 8px; }
+.icon-options, .accent-options { display: grid; gap: 8px; }
+.accent-opt { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); border: 1.5px solid transparent; text-align: left; }
+.accent-opt.on { border-color: var(--acc); background: var(--acc-soft); }
+.accent-sw { display: flex; flex: none; width: 74px; }
+.accent-sw i { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
+.accent-sw i + i { margin-left: -8px; }
 .icon-opt { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); border: 1.5px solid transparent; text-align: left; }
 .icon-opt.on { border-color: var(--acc); background: var(--acc-soft); }
 .icon-opt img { width: 44px; height: 44px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px #0000001a; }

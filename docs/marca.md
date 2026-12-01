@@ -43,12 +43,13 @@ fondos oscuros). Los `-con-fondo` traen el fondo pintado.
 
 | Fondo | Fondo | Tinta (anillo, «focus», «co») | Suave («estoi», «by») | Punto |
 |---|---|---|---|---|
-| Papel | `#F4F1EB` | `#1E2321` | `#4A504C` | bronce `#8C6124` |
+| Papel | `#F4F1EB` | `#1E2321` | `#4A504C` | mostaza `#8A6212` |
 | Pino | `#2F5D4E` | `#F4F1EB` | `#D7E3DC` | bronce claro `#E2B567` |
 | Noche | `#111413` | `#ECE8E1` | `#C3C1B9` | amarillo `#F2C94C` |
 
-Son los mismos de la app (`:root` en `public/styles.css`): verde pino para la acción, bronce para el
-foco, y negro con amarillo en oscuro.
+Son los mismos de la app (`:root` en `public/styles.css`): en claro, papel, tinta y mostaza (un solo
+acento; los botones principales en tinta) y en oscuro, negro con amarillo. El pino queda como fondo del
+ícono y del logo, no como color de la interfaz.
 
 ## Tipografía
 

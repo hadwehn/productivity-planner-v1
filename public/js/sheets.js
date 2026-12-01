@@ -691,7 +691,7 @@ export function welcome() {
 
 // Elegir la apariencia en la bienvenida: dos muestras (clara y oscura) y la opción de seguir al celular.
 // Cada muestra usa colores fijos de su modo, para que se vea igual sin importar el modo actual.
-const SWATCH = { light: ['#F4F1EB', '#FBFAF7', '#1E2321', '#2F5D4E', '#E3DDD2'], dark: ['#111413', '#191D1B', '#ECE8E1', '#F2C94C', '#2A302D'] };
+const SWATCH = { light: ['#F4F1EB', '#FBFAF7', '#1E2321', '#8A6212', '#E3DDD2'], dark: ['#111413', '#191D1B', '#ECE8E1', '#F2C94C', '#2A302D'] };
 function swatch(mode) {
   const [bg, card, ink, acc, line] = SWATCH[mode];
   return `<span class="swatch" style="--sb:${bg};--sc:${card};--si:${ink};--sa:${acc};--sl:${line}" aria-hidden="true">
