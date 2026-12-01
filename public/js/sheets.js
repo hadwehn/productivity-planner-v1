@@ -376,9 +376,25 @@ export function overdueSheet() {
     return `<section class="overdue-day"><h3 class="label">${DAYS[weekday(pd)]} ${pd.getDate()}</h3>${rows}</section>`;
   }).join('');
   openSheet(tr('Pendientes', 'Left over'), `<p class="muted small overdue-intro">${weekend
-    ? tr('Elige qué haces con cada una. Lo del trabajo, al lunes. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each. Work things, to Monday. “On its day” keeps it saved there, guilt-free.')
-    : tr('Elige qué haces con cada una. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each. “On its day” keeps it saved there, guilt-free.')}</p>${groups}
-    <div class="row-actions overdue-done"><button class="btn" data-a="overduedone">${tr('Listo', 'Done')}</button></div>`, centered);
+    ? tr('Elige qué haces con cada una y confirma abajo. Lo del trabajo, al lunes. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each and confirm below. Work things, to Monday. “On its day” keeps it saved there, guilt-free.')
+    : tr('Elige qué haces con cada una y confirma abajo. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each and confirm below. “On its day” keeps it saved there, guilt-free.')}</p>${groups}
+    <div class="row-actions overdue-done"><button class="btn" data-a="overduedone"></button></div>`, dlg => { centered(dlg); overdueLabel(dlg); });
+}
+// El botón dice lo que va a hacer, y cambia al elegir: «Pasar las 4 a hoy» o, si hay de todo,
+// «Aplicar: 2 a hoy · 1 a esta semana · 1 en su día». Un «Listo» a secas no decía qué pasaría.
+function overdueLabel(dlg) {
+  const btn = dlg.querySelector('[data-a=overduedone]');
+  if (!btn) return;
+  const picks = [...dlg.querySelectorAll('.overdue-seg button.on')].map(b => b.dataset.to);
+  const n = picks.length, count = k => picks.filter(x => x === k).length;
+  const all = { today: tr(`Pasar ${n === 1 ? 'a hoy' : `las ${n} a hoy`}`, `Move ${n === 1 ? 'it' : `all ${n}`} to today`),
+    monday: tr(`Pasar ${n === 1 ? 'al lunes' : `las ${n} al lunes`}`, `Move ${n === 1 ? 'it' : `all ${n}`} to Monday`),
+    week: tr(`Pasar ${n === 1 ? 'a esta semana' : `las ${n} a esta semana`}`, `Move ${n === 1 ? 'it' : `all ${n}`} to this week`),
+    drop: tr(`Dejar ${n === 1 ? 'en su día' : `las ${n} en su día`}`, `Leave ${n === 1 ? 'it' : `all ${n}`} on ${n === 1 ? 'its' : 'their'} day`) };
+  const kinds = [...new Set(picks)];
+  if (kinds.length === 1) { btn.textContent = all[kinds[0]]; return; }
+  const short = { today: tr('a hoy', 'to today'), monday: tr('al lunes', 'to Monday'), week: tr('a esta semana', 'to this week'), drop: tr('en su día', 'on its day') };
+  btn.textContent = tr('Aplicar: ', 'Apply: ') + ['monday', 'today', 'week', 'drop'].filter(k => count(k)).map(k => `${count(k)} ${short[k]}`).join(' · ');
 }
 /** Cambia el destino elegido para una tarea (sin volver a dibujar la ventana: no salta). */
 export function overduePick(btn) {
@@ -386,6 +402,7 @@ export function overduePick(btn) {
   if (!row) return;
   overdueChoice.set(row, btn.dataset.to);
   for (const b of btn.parentElement.children) { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }
+  overdueLabel(btn.closest('dialog'));
 }
 export function overdueDone() {
   const T = today(), def = overdueOptions(isWeekend(T))[0][0];

@@ -9,7 +9,7 @@ import {
   movePendingTo, dropOldOverdue, setWeekGoal, taskToWeek, undatedToDay, weekForDay, repeatTask, isWeekend, nextMonday, offerMonday, settleOverdue, weekKey,
 } from '../public/js/tasks.js';
 import { consistency, isDue, saveHabit, streak, toggle, weekCount, weekHabitRate } from '../public/js/habits.js';
-import { monthReminder, reviewReminder, finishMonth, hasMonthText, monthDone, reopenMonth, isLockedDay, isLockedWeek } from '../public/js/rituals.js';
+import { firstDay, usedBetween, monthReminder, reviewReminder, finishMonth, hasMonthText, monthDone, reopenMonth, isLockedDay, isLockedWeek } from '../public/js/rituals.js';
 import { weekQuestions } from '../public/js/prefs.js';
 import { QUOTES, quoteFor } from '../public/js/quotes.js';
 import { U } from '../public/js/ui.js';
@@ -656,8 +656,10 @@ test('revisión semanal: tres preguntas, y las semanas con la cuarta antigua la 
 });
 test('recordatorios: cerrar la semana (domingo 18:00 a lunes 12:00) y «Lo mejor del mes»', () => {
   load(fixture());
-  S.w = {}; S.m = {};
+  S.w = {}; S.m = {}; S.d = {};
   const at = (s, h) => { const d = parseDateT(s); d.setHours(h); return d; };
+  eq([reviewReminder(at('2026-11-22', 18)), monthReminder(at('2026-12-01', 10))], [null, null], 'sin uso en esa semana o ese mes, no se pregunta');
+  S.d['2026-11-18'] = { k: { 1: { t: 'Algo' } } };
   // 2026-11-22 es domingo; 2026-11-16, su lunes.
   eq(reviewReminder(at('2026-11-22', 17)), null, 'domingo antes de las 18');
   eq(reviewReminder(at('2026-11-22', 18)), '2026-11-16', 'domingo en la tarde: esta semana');
@@ -674,6 +676,15 @@ test('recordatorios: cerrar la semana (domingo 18:00 a lunes 12:00) y «Lo mejor
   eq(monthReminder(at('2026-11-15', 20)), null, 'mitad de mes, no');
   S.m['2026-11'] = { h: { 0: 'El viaje' } };
   eq(monthReminder(at('2026-11-30', 19)), null, 'escrito, no se recuerda');
+});
+test('primer día: sin uso en días anteriores', () => {
+  load(fixture());
+  S.d = { '2026-12-01': { i: 'Con calma' } };
+  eq(firstDay('2026-12-01'), true, 'lo de hoy no cuenta');
+  S.d['2026-11-30'] = { k: { 1: { t: '' } } };
+  eq(firstDay('2026-12-01'), true, 'una tarea vacía no es uso');
+  S.d['2026-11-30'].k[1].t = 'Comprar pan';
+  eq([firstDay('2026-12-01'), usedBetween('2026-11-30', '2026-11-30')], [false, true]);
 });
 test('revisión semanal: cumplimiento de hábitos de la semana', () => {
   load(fixture());

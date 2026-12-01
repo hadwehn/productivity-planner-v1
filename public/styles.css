@@ -1024,6 +1024,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .overdue-row + .overdue-row { border-top: 1px solid var(--line); padding-top: 12px; }
 .overdue-row .caps { overflow-wrap: anywhere; }
 /* «Listo» queda siempre a la vista, aunque haya muchas pendientes. */
+.overdue-done .btn { white-space: normal; line-height: 1.25; }
 .overdue-done { position: sticky; bottom: 0; margin: 4px 0 -14px; padding: 10px 0 14px; background: var(--surface); }
 .overdue-seg { padding: 2px; border-radius: 10px; }
 .overdue-seg button { min-height: 32px; border-radius: 8px; font-size: calc(13px * var(--ts)); padding: 0 4px; }

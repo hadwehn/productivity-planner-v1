@@ -202,6 +202,11 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   hasta el lunes a mediodía (si no está cerrada) y «¿Qué fue lo mejor de noviembre?» el último día
   del mes desde las 18:00 hasta el día 2 (si está vacío). Llevan a Plan con la revisión abierta o
   al campo de «Lo mejor del mes» (`reviewReminder`/`monthReminder` en `rituals.js`).
+- Usuario nuevo: los avisos de cerrar la semana y «Lo mejor del mes» solo aparecen si ese periodo
+  tuvo uso (tareas, algo escrito o cerrado: `usedBetween` en `rituals.js`); antes, quien empezaba el
+  1 de diciembre veía «¿Qué fue lo mejor de noviembre?». El **primer día** con la app «Empieza tu día»
+  no se abre solo (queda plegado con su punto, `firstDay`): así se ve el día completo y las tareas
+  quedan en la primera pantalla. Desde el segundo día, se abre en la mañana como siempre.
 - Rituales en primer plano (Empieza/Cierra tu día, Intención/Revisión de la semana): al abrirlos
   (o «Editar») la página los sube hasta quedar justo bajo la cabecera, el resto se atenúa y los
   otros rituales se pliegan; si están al final, se agrega espacio abajo para que suban. La
@@ -267,10 +272,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 - Pendientes: Hoy avisa de los últimos 21 días; una ventana centrada (como «Reordenar hábitos»)
   con las tareas agrupadas por día (la fecha una vez) y, bajo cada una, un selector compacto
   «Hoy · Esta semana · En su día» (en sábado y domingo, «Lunes · Hoy · En su día»). Todas parten en la
-  primera opción; un solo «Listo» (siempre a la vista) aplica todo, con un aviso que resume
+  primera opción; un solo botón (siempre a la vista) aplica todo y **dice lo que hará**: «Pasar las 4
+  a hoy» o «Aplicar: 2 a hoy · 1 en su día» (`overdueLabel`; un «Listo» a secas no decía qué
+  pasaría). Al aplicar, un aviso resume
   («2 a hoy · 1 en su día») y Deshacer (`overdueSheet`, `settleOverdue` en `tasks.js`). Antes había
   tres botones grandes por tarea más «Pasar todo a hoy» y se veía desordenado; sin tocar nada,
-  «Listo» equivale a ese «Pasar todo». Los verbos antiguos «Traer · A la semana · Soltar» se habían
+  el botón dice «Pasar las N a hoy», como el antiguo «Pasar todo». Los verbos antiguos «Traer · A la semana · Soltar» se habían
   cambiado porque «soltar» no decía qué pasaba. Lo pendiente más antiguo queda
   solo en su día al abrir la app (con un aviso). La hoja de cerrar el día («¿La pasas a mañana?»)
   también va al centro, con «Dejarlas en su día».

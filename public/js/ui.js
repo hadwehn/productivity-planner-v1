@@ -2,7 +2,7 @@
 import { S, get } from './state.js';
 import { tr } from './i18n.js';
 import { $, esc, today, iso, monday, shiftDate } from './util.js';
-import { reviewReminder } from './rituals.js';
+import { firstDay, reviewReminder } from './rituals.js';
 
 export const U = {
   tab: 'today',          // today · week · habits · journal
@@ -59,6 +59,9 @@ export function openRitualForNow() {
     ? showToday('intention') && !String(get(Z + 'i')).trim() && !String(get(Z + 'g')).trim()
     : (showToday('reflection') || showToday('mood')) && !String(get(Z + 'r')).trim() && !S.d[T]?.mood;
   if (!empty || S.d[T]?.closed?.[which === 'morning' ? 'm' : 'e']) return;
+  // El primer día con la app, «Empieza tu día» queda plegado (con su punto): así se ve el día completo
+  // (empezar, tareas, cerrar) de una mirada y las tareas quedan en la primera pantalla.
+  if (which === 'morning' && firstDay(T)) return;
   let last = '';
   try { last = localStorage.getItem(RITUAL_KEY) || ''; } catch { /* almacenamiento bloqueado */ }
   if (last === `${T}:${which}`) return;

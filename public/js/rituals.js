@@ -108,10 +108,24 @@ export const REMINDER_HOUR = 18;
  * Semana cuya revisión conviene recordar: la actual el domingo desde las 18:00, o la pasada el
  * lunes antes de mediodía (mucha gente no abre la app el domingo en la noche). null si ya se cerró.
  */
+/**
+ * ¿Se usó la app entre `from` y `to` (fechas incluidas)? Cuenta un día con tareas o algo escrito o
+ * cerrado. Sirve para no preguntar por una semana o un mes que la persona no vivió con la app (p. ej.,
+ * «¿Qué fue lo mejor de noviembre?» a quien empezó el 1 de diciembre).
+ */
+export function usedBetween(from, to) {
+  return Object.keys(S.d).some(d => d >= from && d <= to && (
+    Object.values(S.d[d]?.k || {}).some(r => clean(r?.t))
+    || hasContent(d, 'm') || hasContent(d, 'e') || !!S.d[d]?.closed || !!clean(S.d[d]?.n)));
+}
+/** ¿Es el primer día con la app? (ningún día anterior a `date` tiene uso). */
+export const firstDay = date => !usedBetween('0000-01-01', shiftDate(date, -1));
+
 export function reviewReminder(now = new Date()) {
   const wd = weekday(now), mon = iso(monday(now));
   const week = wd === 6 && now.getHours() >= REMINDER_HOUR ? mon : wd === 0 && now.getHours() < 12 ? shiftDate(mon, -7) : null;
-  return week && reviewState(week, now) !== 'done' ? week : null;
+  const used = week && (usedBetween(week, shiftDate(week, 6)) || [...Object.values(S.w[week]?.a || {}), ...Object.values(S.w[week]?.b || {})].some(r => clean(r?.t)) || !!clean(S.w[week]?.i));
+  return used && reviewState(week, now) !== 'done' ? week : null;
 }
 /** ¿Tiene algo escrito «Lo mejor del mes»? */
 export const hasMonthBest = ym => Object.values(S.m[ym]?.h || {}).some(v => clean(v));
@@ -140,5 +154,6 @@ export function monthReminder(now = new Date()) {
   const T = iso(now), ym = T.slice(0, 7);
   const lastDay = shiftDate(T, 1).slice(0, 7) !== ym;
   const month = lastDay && now.getHours() >= REMINDER_HOUR ? ym : now.getDate() <= 2 ? shiftMonth(ym, -1) : null;
-  return month && !hasMonthBest(month) ? month : null;
+  const used = month && (usedBetween(`${month}-01`, `${month}-31`) || hasMonthText(month, 'p'));
+  return used && !hasMonthBest(month) ? month : null;
 }
