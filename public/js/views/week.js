@@ -117,7 +117,7 @@ function weekIntent(week, thisWeek) {
     ? `<div class="prompt"><span class="prompt-label">${tr('¿Qué quieres que defina esta semana?', 'What do you want this week to be about?')}</span><p class="ritual-read serif">${esc(text)}</p></div>`
     : `<div class="prompt"><label for="f-wintent">${tr('¿Qué quieres que defina esta semana?', 'What do you want this week to be about?')}</label>${field(W + 'i', tr('Una palabra o una frase que te guíe…', 'A word or a phrase to guide you…'), '', ' id="f-wintent"')}</div>`;
   const summary = done ? tr('Lista', 'Set') + (text ? ` · “${esc(preview(text, 70))}”` : '')
-    : text ? `“${esc(preview(text))}”` : week < thisWeek ? tr('Sin escribir · puedes completarla', 'Not written · you can still fill it in') : tr('Una frase para tu semana · 1 minuto', 'A phrase for your week · 1 minute');
+    : text ? `“${esc(preview(text))}”` : week < thisWeek ? tr('Sin escribir · puedes completarla', 'Not written · you can still fill it in') : tr('Una frase para tu semana', 'A phrase for your week');
   return foldable({ key: 'weekIntent', open: U.weekIntent, iconName: done ? 'check' : 'sunrise', iconCls: 'evening', title: tr('Intención de la semana', 'Intention for the week'), summary, written: !done && !!text, body: body + intentFoot(week, state, thisWeek) });
 }
 
@@ -146,7 +146,7 @@ function weekView() {
   const summary = state === 'done' ? tr('Lista', 'Done') + (firstAnswer ? ` · “${esc(preview(firstAnswer, 70))}”` : '')
     : answered ? tr(`${answered} de ${questions.length} respuestas`, `${answered} of ${questions.length} answered`)
       : state === 'future' ? tr('Disponible durante esa semana', 'Available during that week')
-        : week < thisWeek ? tr('Sin revisión · puedes completarla', 'No review · you can still fill it in') : reviewDay ? tr('Buen momento para mirar tu semana · 2 minutos', 'A good moment to look at your week · 2 minutes') : tr('Tres preguntas para cerrar la semana · 2 minutos', 'Three questions to close the week · 2 minutes');
+        : week < thisWeek ? tr('Sin revisión · puedes completarla', 'No review · you can still fill it in') : reviewDay ? tr('Buen momento para mirar tu semana', 'A good moment to look at your week') : tr('Tres preguntas para cerrar la semana', 'Three questions to close the week');
   return `<div class="cols"><div class="col">${monthLine}
     <section class="section">${weekIntent(week, thisWeek)}${progress(week)}</section>
     ${weekList(week, 'a', `${icon('star')}${tr('Foco de la semana', 'Weekly focus')}`, tr('Tus prioridades de la semana: hasta cinco tareas, las que más importa sacar adelante esta semana.', 'Your priorities for the week: up to five tasks, the ones that matter most to get done this week.'), lettersIn === 'a')}

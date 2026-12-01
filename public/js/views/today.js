@@ -171,7 +171,7 @@ function morning(date) {
   const done = state === 'done';
   const summary = done ? tr('Listo', 'Done') + (intent.trim() ? ` · “${esc(preview(intent, 70))}”` : '')
     : intent.trim() ? `“${esc(preview(intent))}”` : grat.trim() ? tr('Gratitud escrita', 'Gratitude written')
-      : state === 'future' ? tr('Disponible ese día', 'Available on that day') : date < today() ? tr('Sin escribir · puedes completarlo', 'Not written · you can still fill it in') : tr('Intención y gratitud · 1 minuto', 'Intention and gratitude · 1 minute');
+      : state === 'future' ? tr('Disponible ese día', 'Available on that day') : date < today() ? tr('Sin escribir · puedes completarlo', 'Not written · you can still fill it in') : tr('Intención y gratitud', 'Intention and gratitude');
   return foldable({ key: 'morning', period: date, open: U.morning, iconName: done ? 'check' : 'sunrise', iconCls: 'evening', title: tr('Empieza tu día', 'Start your day'), summary, written: !done && !!intent.trim(), body: parts.join('') + ritualFoot(date, 'm', state) });
 }
 
@@ -193,7 +193,7 @@ function evening(date) {
   const done = state === 'done';
   const summary = done ? tr('Listo', 'Done') + (reflection.trim() ? ` · “${esc(preview(reflection, 70))}”` : mood ? ` · ${moodName(mood)}` : '')
     : reflection.trim() ? `“${esc(preview(reflection))}”` : mood ? moodName(mood)
-      : state === 'future' ? tr('Disponible ese día', 'Available on that day') : date < today() ? tr('Sin escribir · puedes completarlo', 'Not written · you can still fill it in') : tr('Ánimo y reflexión · 1 minuto', 'Mood and reflection · 1 minute');
+      : state === 'future' ? tr('Disponible ese día', 'Available on that day') : date < today() ? tr('Sin escribir · puedes completarlo', 'Not written · you can still fill it in') : tr('Ánimo y reflexión', 'Mood and reflection');
   return foldable({ key: 'evening', period: date, open: U.evening, iconName: done ? 'check' : 'moon', iconCls: 'evening', title: tr('Cierra tu día', 'Close your day'), summary, written: !done && !!reflection.trim(), body: parts.join('') + ritualFoot(date, 'e', state) });
 }
 
@@ -217,7 +217,7 @@ function notices(T) {
   if (late.length) rows.push([icon('inbox'), late.length === 1 ? tr('Quedó 1 tarea pendiente de días anteriores.', '1 task left over from previous days.')
     : tr(`Quedaron ${late.length} tareas pendientes de días anteriores.`, `${late.length} tasks left over from previous days.`), 'overdue', tr('Revisar', 'Review')]);
   const week = reviewWeek();
-  if (week) rows.push([icon('leaf'), week === iso(monday(new Date())) ? tr('Tu semana termina: ciérrala en 2 minutos.', 'Your week is ending: close it in 2 minutes.')
+  if (week) rows.push([icon('leaf'), week === iso(monday(new Date())) ? tr('Tu semana termina: es buen momento para cerrarla.', 'Your week is ending: a good moment to close it.')
     : tr('La semana pasada quedó sin cerrar.', 'Last week wasn’t closed.'), 'reviewnow', tr('Cerrarla', 'Close it'), week]);
   const month = bestMonth();
   if (month) rows.push([icon('star'), tr(`¿Qué fue lo mejor de ${MONTHS[+month.slice(5) - 1]}?`, `What was the best of ${MONTHS[+month.slice(5) - 1]}?`), 'monthbest', tr('Escribirlo', 'Write it'), month]);

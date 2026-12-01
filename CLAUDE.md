@@ -239,6 +239,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   1 de diciembre veía «¿Qué fue lo mejor de noviembre?». El **primer día** con la app «Empieza tu día»
   no se abre solo (queda plegado con su punto, `firstDay`): así se ve el día completo y las tareas
   quedan en la primera pantalla. Desde el segundo día, se abre en la mañana como siempre.
+- Las tarjetas para llenar (Empieza/Cierra tu día, Intención y Revisión de la semana) **no dicen cuánto
+  toman** («· 1 minuto», «· 2 minutos»), tampoco el aviso de cerrar la semana: los fundadores vieron que
+  se leía como el tiempo que queda para completarlas.
 - Rituales en primer plano (Empieza/Cierra tu día, Intención/Revisión de la semana): al abrirlos
   (o «Editar») la página los sube hasta quedar justo bajo la cabecera, el resto se atenúa y los
   otros rituales se pliegan; si están al final, se agrega espacio abajo para que suban. La
