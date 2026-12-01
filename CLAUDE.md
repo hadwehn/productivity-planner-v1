@@ -138,16 +138,16 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   del iPhone y de Google, «Hoy» vale también para volver a esta semana o este mes; el nombre completo
   («Volver a esta semana») va como etiqueta accesible. Se descartaron «Ir a hoy» (no gustó) y «Volver
   a hoy» visible (largo; la flecha ya dice «volver»). **Dos lugares, sin ajuste: se cambia arrastrándolo** (como el video flotante del
-  iPhone): **arriba a la derecha**, en la fila de la fecha (por defecto; junto a las flechas ‹ › en
-  Semana, Mes y Diario; en la cabecera fija, no cae sobre ninguna tarjeta) o **abajo a la derecha**,
-  como burbuja sobre la barra de secciones. Se mantiene presionado ~0,4 s (se agranda y el celular
-  vibra) y se arrastra; al soltar en la mitad de abajo queda abajo, en la de arriba, arriba. Antes de
-  ese tiempo, mover el dedo es desplazar la página y un toque vuelve a hoy como siempre: así no se mueve
-  sin querer (`backNowDrag` en `interactions.js`; se guarda en la cuenta, `cfg.backNow = 'bottom'`;
-  `data-backnow`; `drawBackNow` en `render.js`). Antes era Ajustes › «Botón para volver a hoy» con
-  tres opciones; la burbuja abajo al centro se retiró (pasa a abajo a la derecha), igual que un ícono
-  con el número de hoy (como Google Calendar) y una píldora centrada arriba (caía sobre la frase del
-  día). El problema original: la burbuja colgaba bajo la cabecera a
+  iPhone): **arriba a la derecha**, como burbuja colgando justo bajo la cabecera fija (por defecto) o
+  **abajo a la derecha**, sobre la barra de secciones. Se arrastra hacia arriba o abajo y al soltarlo
+  pasa a la otra esquina si se movió unos 90 px (o se soltó en la otra mitad). Sin espera previa: el
+  botón no desplaza la página (`touch-action: none`) y un toque sigue volviendo a hoy (`backNowDrag` en
+  `interactions.js`; `cfg.backNow = 'bottom'`; `data-backnow`; `drawBackNow` en `render.js`). Primero
+  pedía mantenerlo presionado 0,4 s y costaba demasiado. Arriba estuvo un tiempo dentro de la fila de
+  la fecha (en la cabecera); los fundadores lo prefieren bajo la cabecera, aunque roce la esquina de
+  la frase del día. Antes era Ajustes › «Botón para volver a hoy» con tres opciones; se retiraron la
+  burbuja abajo al centro (pasa a abajo a la derecha), un ícono con el número de hoy y una píldora
+  centrada arriba. El problema original: la burbuja colgaba bajo la cabecera a
   la derecha, justo en la esquina de la frase del día, y parecía un «volver a la frase de hoy».
   Se descartó un costado de la pantalla: choca con el gesto de volver desde el borde y con los ⋯.
 - En el celular la cabecera va **fija a la pantalla** (`position: fixed`), con un espacio de su alto
@@ -409,10 +409,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   en `drawNotify`). Ajustes se abre siempre con todo plegado. Antes medía unos 2.500 px en el celular.
 - Apariencia (Automática / Clara / Oscura): es **de cada dispositivo** (`localStorage`), no de la
   cuenta; por defecto «Automática», que sigue el modo claro u oscuro del celular o computador.
-- Tareas **siempre como tarjetas** (cada tarea es su propia tarjeta, una sobre otra, con sus controles:
-  marcar, estrella, ⋯, deslizar y, en Semana, las letras de los días), en Hoy y Semana (`data-tasks="cards"`
-  en `<html>`, fijo en `render`). Hubo una opción en Ajustes («Lista» por defecto o «Tarjetas»; antes
-  «Píldoras») y los fundadores la quitaron: queda solo la tarjeta. `cfg.taskStyle` antiguo se acepta.
+- Tareas **siempre como lista** (filas dentro de una tarjeta), en Hoy y Semana (`data-tasks="list"` en
+  `<html>`, fijo en `render`). Se probaron «Píldoras» y «Tarjetas» (cada tarea su propia tarjeta), con
+  una opción en Ajustes; los fundadores quitaron la opción y volvieron a la lista. Los estilos de
+  tarjetas siguen en `styles.css` (`data-tasks="cards"`) por si se retoman; `cfg.taskStyle` antiguo se acepta.
 - Ajustes › Tipografía (`cfg.typeStyle`; `data-type` en `<html>`; bloque «Tipografía» en `styles.css`):
   cinco estilos para probar, que solo cambian tres papeles (`--display` títulos/tarjetas/cifras,
   `--sans` interfaz, `--serif` frase y lo escrito); el logo «focus» siempre en Outfit. **Actual** (Outfit +

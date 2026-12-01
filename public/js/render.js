@@ -144,7 +144,7 @@ export function render(toTop = false) {
   const focusKey = active?.dataset?.p || active?.dataset?.taskText || active?.dataset?.weekText;
   const caret = active?.selectionStart;
   const view = $('#v');
-  document.documentElement.dataset.tasks = 'cards'; // siempre tarjetas (ver «Tareas como tarjetas» en styles.css); la opción «Lista» se retiró
+  document.documentElement.dataset.tasks = 'list'; // siempre lista (filas dentro de una tarjeta); las opciones «Tarjetas» y «Píldoras» se retiraron
   document.documentElement.dataset.type = ['editorial', 'geometric', 'modern', 'classic'].includes(S?.cfg?.typeStyle) ? S.cfg.typeStyle : 'current'; // ver «Tipografía» en styles.css
   view.innerHTML = VIEWS[U.tab]();
   if (!toTop) view.firstElementChild?.classList.remove('view');
@@ -228,8 +228,8 @@ export function focusRitual(key) {
  * esta semana o este mes; el nombre completo («Volver a esta semana») queda como etiqueta accesible.
  * Dos lugares, que se cambian arrastrando el botón (backNowDrag en interactions.js; cfg.backNow,
  * `data-backnow`), sin ajuste:
- *  - 'date' (por defecto): arriba a la derecha, en la fila de la fecha (junto a las flechas en Semana,
- *    Mes y Diario). Va en la cabecera fija: se ve al bajar y no cae sobre ninguna tarjeta.
+ *  - 'date' (por defecto; el nombre viene de cuando iba en la fila de la fecha): arriba a la derecha,
+ *    como burbuja justo bajo la cabecera fija. Cuelga de ella, así se mueve con la cabecera.
  *  - 'bottom': burbuja abajo a la derecha, sobre la barra de secciones.
  * Se probaron también un ícono con el número de hoy, una píldora centrada arriba y una burbuja abajo al
  * centro, y se descartaron.
@@ -247,11 +247,8 @@ function backNow() {
   return null;
 }
 /** Dónde va el botón: en la fila de la fecha ('date') o colgando de la cabecera fija (burbujas abajo). */
-function backNowSlot(head, style) {
-  if (style !== 'date') return head;
-  const panel = [...head.querySelectorAll('.plan-head-panel')].find(p => p.getAttribute('aria-hidden') !== 'true');
-  return (panel || head).querySelector('.range-nav') || head.querySelector('.page-head .subtitle') || head;
-}
+// Las dos burbujas cuelgan de la cabecera fija (arriba: justo bajo ella; abajo: fija sobre la barra).
+function backNowSlot(head) { return head; }
 // El botón vive dentro de la cabecera fija: así se mueve siempre con ella (también en el rebote del
 // iPhone). Como la vista se vuelve a dibujar, se guarda aquí y se vuelve a poner en su lugar cada vez.
 let backBtn = null;

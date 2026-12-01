@@ -850,18 +850,18 @@ function settle(id) {
 }
 
 // ——— Botón para volver a hoy: se cambia de esquina arrastrándolo ———
-// Arriba a la derecha (en la fila de la fecha, por defecto) o abajo a la derecha (sobre la barra de
-// secciones). No hay ajuste: se mantiene presionado ~0,4 s (se agranda un poco y el celular vibra) y
-// se arrastra; al soltar en la mitad de abajo queda abajo, y en la de arriba, arriba. Se guarda en la
-// cuenta (cfg.backNow). El tiempo de espera evita moverlo sin querer: un toque o un deslizamiento
-// normal sobre él funcionan como siempre (como mover el video flotante en el iPhone).
-const HOLD_MS = 400;
+// Arriba a la derecha (bajo la cabecera fija, por defecto) o abajo a la derecha (sobre la barra de
+// secciones). No hay ajuste: se arrastra hacia arriba o hacia abajo y al soltarlo queda en la otra
+// esquina si se movió al menos ~90 px (o se soltó en la otra mitad de la pantalla). Se guarda en la
+// cuenta (cfg.backNow). Sin espera: el botón no desplaza la página (touch-action: none), así que
+// arrastrarlo no compite con el desplazamiento; un toque sigue volviendo a hoy. Primero se pedía
+// mantenerlo presionado 0,4 s y costaba demasiado.
+const DRAG_START = 8, SWITCH_AT = 90;
 function backNowDrag() {
   let drag = null, swallowClick = false;
   const end = () => {
     if (!drag) return;
-    clearTimeout(drag.timer);
-    const { btn, lifted, y } = drag;
+    const { btn, lifted, y, y0 } = drag;
     drag = null;
     document.documentElement.classList.remove('bn-dragging');
     btn.classList.remove('lifted');
@@ -869,8 +869,9 @@ function backNowDrag() {
     if (!lifted) return;
     swallowClick = true;
     setTimeout(() => { swallowClick = false; }, 400);
-    const bottom = y > innerHeight / 2;
-    if (bottom === (S.cfg.backNow === 'bottom')) return;
+    const wasBottom = S.cfg.backNow === 'bottom', moved = y - y0;
+    const bottom = wasBottom ? !(moved < -SWITCH_AT || y < innerHeight / 2) : (moved > SWITCH_AT || y > innerHeight / 2);
+    if (bottom === wasBottom) return;
     if (bottom) S.cfg.backNow = 'bottom'; else delete S.cfg.backNow;
     save();
     render();
@@ -878,29 +879,23 @@ function backNowDrag() {
   document.addEventListener('pointerdown', e => {
     const btn = e.target.closest('#back-now');
     if (!btn || e.button > 0 || !canEdit()) return;
-    drag = { btn, id: e.pointerId, x: e.clientX, y: e.clientY, y0: e.clientY, lifted: false };
-    drag.timer = setTimeout(() => {
-      if (!drag) return;
-      drag.lifted = true;
-      btn.classList.add('lifted');
-      document.documentElement.classList.add('bn-dragging');
-      navigator.vibrate?.(12);
-    }, HOLD_MS);
+    drag = { btn, id: e.pointerId, y: e.clientY, y0: e.clientY, lifted: false };
   });
   document.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
-    if (!drag.lifted) {
-      // Antes de levantarlo, moverse es desplazar la página: no se arrastra.
-      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 10) { clearTimeout(drag.timer); drag = null; }
-      return;
-    }
     drag.y = e.clientY;
+    if (!drag.lifted) {
+      if (Math.abs(e.clientY - drag.y0) < DRAG_START) return;
+      drag.lifted = true;
+      drag.btn.classList.add('lifted');
+      document.documentElement.classList.add('bn-dragging');
+      navigator.vibrate?.(10);
+    }
     drag.btn.style.translate = `0 ${e.clientY - drag.y0}px`;
   });
-  // Levantado, el dedo mueve el botón y no la página.
   document.addEventListener('touchmove', e => { if (drag?.lifted) e.preventDefault(); }, { passive: false });
   document.addEventListener('pointerup', end);
-  document.addEventListener('pointercancel', e => { if (drag && !drag.lifted) { clearTimeout(drag.timer); drag = null; } else end(e); });
+  document.addEventListener('pointercancel', end);
   // Tras arrastrarlo, soltar no cuenta como toque (no vuelve a hoy).
   window.addEventListener('click', e => { if (swallowClick && e.target.closest('#back-now')) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
   document.addEventListener('contextmenu', e => { if (e.target.closest('#back-now')) e.preventDefault(); });

@@ -730,9 +730,8 @@ dialog.sheet .sheet-head { touch-action: none; }
 #back-now:active { transform: scale(.97); }
 /* Arrastrar para cambiarlo de esquina: sin menú del sistema al mantenerlo presionado; levantado, se
    agranda un poco y sigue al dedo (backNowDrag en interactions.js). */
-#back-now { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-#back-now.lifted { transform: scale(1.08); box-shadow: 0 12px 28px -8px #0000004d; transition: transform .15s var(--ease); z-index: 30; position: relative; }
-:root[data-backnow="bottom"] #back-now.lifted { position: fixed; }
+#back-now { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none; cursor: grab; }
+#back-now.lifted { transform: scale(1.08); box-shadow: 0 12px 28px -8px #0000004d; transition: transform .15s var(--ease); z-index: 30; }
 .bn-dragging, .bn-dragging * { cursor: grabbing !important; }
 @keyframes back-now-in { from { opacity: 0; translate: 0 -6px; } }
 html:has(dialog[open]) #back-now { display: none; }
@@ -899,8 +898,8 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   nav.tabbar .nav-help .icon { width: 18px; height: 18px; }
   .nav-help kbd { margin-left: auto; }
   #status { left: calc(50% + 116px); bottom: 32px; }
-  /* En computador va dentro de la cabecera, arriba a la derecha (Ajustes está en la barra lateral). */
-  #back-now { top: 40px; right: var(--gutter); box-shadow: none; }
+  /* En computador, igual: bajo la cabecera, alineado con el contenido a la derecha. */
+  #back-now { right: var(--gutter); }
 
   .narrow > .btn { width: auto; padding-inline: 24px; }
   .narrow > p.muted { text-align: left !important; margin-left: 4px !important; }
@@ -1147,17 +1146,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 
 /* ===== Botón para volver al presente: tres lugares (ver drawBackNow en render.js) ===== */
 /* Todos con el color de acción y «↺ Hoy» (la base es #back-now); solo cambian lugar y forma. */
-/* En la fila de la fecha ('date'): del alto de las flechas ‹ ›, sin sombra (es parte de la cabecera). */
-:root[data-backnow="date"] #back-now { position: static; flex: none; height: 30px; min-height: 30px; padding: 0 11px 0 9px; gap: 4px; border-radius: 10px; box-shadow: none; }
-:root[data-backnow="date"] #back-now .icon { width: 15px; height: 15px; }
-:root[data-backnow="date"] .page-head > div:has(#back-now) { flex: 1; }
-:root[data-backnow="date"] .page-head .subtitle:has(#back-now) { display: flex; align-items: center; gap: 10px; }
-:root[data-backnow="date"] .page-head .subtitle #back-now { margin-left: auto; }
-:root[data-backnow="date"] .page-head .subtitle:has(#back-now) .period { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-:root[data-backnow="date"] #back-now.enter { animation: back-now-fade .2s var(--ease); }
-@keyframes back-now-fade { from { opacity: 0; } }
-/* En celulares angostos, junto a las flechas de Plan y Diario solo va la flecha curva (si no, la fecha no cabe). */
-@media (max-width: 420px) { :root[data-backnow="date"] .range-nav #back-now { padding: 0; width: 30px; justify-content: center; } :root[data-backnow="date"] .range-nav #back-now span { display: none; } }
+/* Arriba ('date', por defecto): la base de #back-now, una burbuja colgando bajo la cabecera fija, a la derecha. */
 /* Burbuja abajo a la derecha ('bottom'), sobre la barra de secciones. */
 :root[data-backnow="bottom"] #back-now { position: fixed; top: auto; bottom: calc(max(10px, calc(env(safe-area-inset-bottom) - 12px)) + 84px); z-index: 9; min-height: 38px; padding: 0 15px 0 12px; font-size: calc(14px * var(--ts)); }
 :root[data-backnow="bottom"] #back-now { right: max(16px, calc((100vw - 640px) / 2 + 16px)); }
