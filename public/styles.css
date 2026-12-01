@@ -43,11 +43,11 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light;
 }
-/* Acento anterior (verde pino + bronce), para comparar desde Ajustes. Solo en claro. */
+/* Pino, para comparar desde Ajustes (solo en claro): el mismo acento único, pero en verde pino. Todo lo
+   que va en mostaza (acción, foco, frase del día, detalles) pasa a pino; los botones siguen en tinta. */
 :root[data-accent="pino"]:not([data-appearance="dark"]) {
   --acc: #2F5D4E; --acc-soft: #E2EBE5; --acc-line: #B9CCC1;
-  --gold: #8C6124; --gold-soft: #F2E7D4; --mood5: #2F5D4E;
-  --btn: #2F5D4E; --btn-ink: #FFFFFF;
+  --gold: #2F5D4E; --gold-soft: #E2EBE5; --mood5: #2F5D4E;
 }
 :root[data-appearance="dark"] {
   --bg: #111413; --surface: #191D1B; --sunken: #222724; --line: #2A302D; --line-strong: #39413D;

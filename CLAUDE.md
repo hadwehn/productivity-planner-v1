@@ -431,7 +431,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   (`--btn`), como el día elegido: una mostaza grande se veía café. Oscuro: negro con amarillo (también en
   los botones). Antes, en claro, verde pino para la acción y bronce para el foco: eran dos acentos y el
   verde no existía en oscuro. Para comparar unos días, Ajustes › «Color de acento» (Mostaza | Pino, de
-  cada dispositivo, `localStorage['focus-acento']`, `data-accent` en `<html>`). Si queda mostaza, quitar
+  cada dispositivo, `localStorage['focus-acento']`, `data-accent` en `<html>`). «Pino» es el **mismo
+  acento único en verde pino**: todo lo que va en mostaza (foco incluido) pasa a pino, sin bronce, y los
+  botones siguen en tinta (los fundadores no querían ambos colores combinados). Si queda mostaza, quitar
   esa opción y el bloque `data-accent="pino"` de `styles.css`. Los colores de las áreas (`--cat*`) y del
   ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
   de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente del
