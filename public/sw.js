@@ -3,7 +3,7 @@
 // guardada. Sin conexión (o si la red tarda más de 3 s) se usa la copia. Solo guarda los archivos de
 // la app y la biblioteca de Supabase del CDN; nunca los datos ni las llamadas a la nube (eso lo
 // hace app.js con su propia copia del diario).
-const CACHE = 'focus-app-v4';
+const CACHE = 'focus-app-v5';
 const CDN = 'https://cdn.jsdelivr.net/';
 const SLOW = 3000;
 

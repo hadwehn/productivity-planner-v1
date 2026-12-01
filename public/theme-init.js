@@ -9,8 +9,12 @@
   try { if (localStorage.getItem('diario-texto') === 'large') document.documentElement.setAttribute('data-text', 'large'); } catch (e) { /* almacenamiento bloqueado */ }
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#111413' : '#F4F1EB');
-  // El ícono sigue a la apariencia: pino en claro y noche (punto amarillo) en oscuro.
-  var icon = dark ? 'icons/focus-noche-192.png?v=2' : 'icons/focus-papel-192.png?v=2';
+  // Ícono: el elegido en Ajustes (de este dispositivo) o, en «Automático», papel en claro y noche en
+  // oscuro. Misma regla que appIcon en ui.js.
+  var pick = 'auto';
+  try { pick = localStorage.getItem('focus-icono') || 'auto'; } catch (e) { /* almacenamiento bloqueado */ }
+  if (pick !== 'papel' && pick !== 'pino' && pick !== 'noche') pick = dark ? 'noche' : 'papel';
+  var icon = 'icons/focus-' + pick + '-192.png?v=2';
   var links = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
   for (var i = 0; i < links.length; i++) links[i].setAttribute('href', links[i].rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon);
 })();

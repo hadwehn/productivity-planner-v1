@@ -2,7 +2,7 @@
 import { S, save, setPath } from './state.js';
 import { celebrate, celebrates } from './celebrate.js';
 import { clearBack, goBack, initBackSwipe, pushBack } from './back.js';
-import { U, applyTextSize, setAppearance, storedAppearance, runUndo, showToday, toast, toastUndo } from './ui.js';
+import { U, applyTextSize, setAppearance, setIcon, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo } from './ui.js';
 import {
   addTask, addWeekTask, dayTasks, getTask, renameTask, renameWeekTask, reorderTask, setDone, setWeekDone, toggleWeekDay,
   removeTask, dropTask, snapshot, restore,
@@ -42,8 +42,11 @@ export function drawSettings() {
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
   $$('[data-a=textsize]').forEach(b => { const on = b.dataset.k === size; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   for (const b of document.querySelectorAll('[data-a=lang]')) { const on = b.dataset.k === getLang(); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
+  const ic = storedIcon();
+  $$('[data-a=appicon]').forEach(b => { const on = b.dataset.k === ic; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   // Filas plegables: muestran lo elegido sin abrirlas.
   const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
+  fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
   fold('fold-type', { current: tr('Actual', 'Current'), editorial: 'Editorial', geometric: tr('Geométrica', 'Geometric'), modern: tr('Contemporánea', 'Contemporary'), classic: tr('Clásica estoica', 'Stoic classic') }[ty]);
   fold('fold-backnow', { date: tr('En la fecha', 'In the date row'), bottom: tr('Abajo a la derecha', 'Bottom right'), dock: tr('Abajo al centro', 'Bottom center') }[bn]);
   const shown = TODAY_PREFS().filter(([k]) => showToday(k)).length;
@@ -360,6 +363,7 @@ const ACTIONS = {
     const picker = $('#sheet [data-looks]'); // la bienvenida también permite elegirla
     if (picker) picker.outerHTML = appearancePicker();
   },
+  appicon: d => { setIcon(d.k); drawSettings(); },
   textsize: d => {
     if (d.k === 'large') S.cfg.textSize = 'large'; else delete S.cfg.textSize;
     save(); applyTextSize(); drawSettings(); render();

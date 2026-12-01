@@ -1170,6 +1170,14 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 @media (prefers-reduced-motion: reduce) { .fold-chev { transition: none; } }
 .field-hint { margin: -2px 2px 10px; font-size: calc(13px * var(--ts)); color: var(--mute); }
 .backnow-options { display: grid; gap: 8px; }
+/* Ajustes › Ícono de la app: la misma fila que «Botón para volver a hoy», con el ícono a la izquierda. */
+.icon-options { display: grid; gap: 8px; }
+.icon-opt { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); border: 1.5px solid transparent; text-align: left; }
+.icon-opt.on { border-color: var(--acc); background: var(--acc-soft); }
+.icon-opt img { width: 44px; height: 44px; border-radius: 10px; flex: none; box-shadow: 0 0 0 1px #0000001a; }
+.icon-pair { display: flex; flex: none; }
+.icon-pair img + img { margin-left: -14px; }
+.icon-opt > img { margin-right: 30px; } /* mismo ancho que el par de «Automático»: los textos quedan alineados */
 .backnow-opt { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); border: 1.5px solid transparent; text-align: left; }
 .backnow-opt.on { border-color: var(--acc); background: var(--acc-soft); }
 .bn-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }

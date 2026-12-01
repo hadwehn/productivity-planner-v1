@@ -140,13 +140,27 @@ export function applyTheme(pref = storedAppearance()) {
   const meta = $('meta[name="theme-color"]');
   if (meta) meta.content = dark ? '#111413' : '#F4F1EB';
   // Mismo cambio de ícono que hace theme-init.js al cargar (pestaña del navegador y «Añadir a inicio»).
-  const icon = dark ? 'icons/focus-noche-192.png?v=2' : 'icons/focus-papel-192.png?v=2';
+  const icon = `icons/focus-${appIcon(dark)}-192.png?v=2`;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => {
     const href = l.rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon;
     if (l.getAttribute('href') !== href) l.setAttribute('href', href);
   });
 }
 media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyTheme('auto'); });
+
+// ——— Ícono de la app: también de cada dispositivo (es el de su pantalla de inicio) ———
+// «Automático» (por defecto): papel en modo claro y noche en oscuro. El iPhone guarda el ícono al
+// «Agregar a pantalla de inicio»: para ver otro hay que quitar la app de inicio y volver a agregarla.
+const ICON_KEY = 'focus-icono';
+export const APP_ICONS = ['papel', 'pino', 'noche'];
+export function storedIcon() {
+  try { const v = localStorage.getItem(ICON_KEY); return APP_ICONS.includes(v) ? v : 'auto'; } catch { return 'auto'; }
+}
+export const appIcon = dark => { const v = storedIcon(); return v === 'auto' ? (dark ? 'noche' : 'papel') : v; };
+export function setIcon(pick) {
+  try { localStorage.setItem(ICON_KEY, APP_ICONS.includes(pick) ? pick : 'auto'); } catch { /* almacenamiento bloqueado */ }
+  applyTheme(currentPref);
+}
 
 // ——— Tamaño del texto: normal o «más grande» (se recuerda en el dispositivo para la pantalla de carga) ———
 const TEXT_KEY = 'diario-texto';

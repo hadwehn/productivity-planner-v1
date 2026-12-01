@@ -23,9 +23,10 @@ async function png(svgPath, salida, ancho) {
 }
 for (const f of svgs(marca)) await png(f, f.replace(/\.svg$/, '.png'), f.includes('/icono/') ? 1024 : f.includes('/simbolo/') ? 512 : undefined);
 
-// Íconos de la app: papel en modo claro y noche en modo oscuro (ver theme-init.js y ui.js).
+// Íconos de la app: los tres fondos (por defecto papel en claro y noche en oscuro; cada dispositivo puede
+// elegir otro en Ajustes › Ícono de la app, ver theme-init.js y ui.js).
 const icons = join(raiz, 'public', 'icons');
-for (const tema of ['papel', 'noche']) for (const tam of [180, 192, 512])
+for (const tema of ['papel', 'pino', 'noche']) for (const tam of [180, 192, 512])
   await png(join(marca, 'icono', `focus-icono-${tema}.svg`), join(icons, `focus-${tema}-${tam}.png`), tam);
 // Insignia de las notificaciones (Android usa solo la silueta): el anillo en blanco.
 const blanco = readFileSync(join(marca, 'simbolo', 'focus-anillo-noche.svg'), 'utf8').replace(/fill="#[0-9A-F]+"|stroke="#[0-9A-F]+"/gi, m => m.replace(/#[0-9A-F]+/i, '#FFFFFF'));
