@@ -144,7 +144,7 @@ export function render(toTop = false) {
   const focusKey = active?.dataset?.p || active?.dataset?.taskText || active?.dataset?.weekText;
   const caret = active?.selectionStart;
   const view = $('#v');
-  document.documentElement.dataset.tasks = S?.cfg?.taskStyle === 'cards' ? 'cards' : 'list'; // ver «Tareas como tarjetas» en styles.css
+  document.documentElement.dataset.tasks = 'cards'; // siempre tarjetas (ver «Tareas como tarjetas» en styles.css); la opción «Lista» se retiró
   document.documentElement.dataset.type = ['editorial', 'geometric', 'modern', 'classic'].includes(S?.cfg?.typeStyle) ? S.cfg.typeStyle : 'current'; // ver «Tipografía» en styles.css
   view.innerHTML = VIEWS[U.tab]();
   if (!toTop) view.firstElementChild?.classList.remove('view');

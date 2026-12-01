@@ -400,18 +400,17 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Supabase); si se promete privacidad real, hay que cifrar.
 
 **Estilo**
-- Ajustes: arriba, a la vista, lo corto (Idioma, Apariencia, Tamaño del texto, Tareas: selectores).
+- Ajustes: arriba, a la vista, lo corto (Idioma, Apariencia, Tamaño del texto: selectores).
   Lo largo va en **filas plegables** que muestran lo elegido a la derecha («Tipografía · Actual ›»):
   Tipografía, Qué ver en «Hoy» («6 de 6»), Recordatorios («8:00 · 21:00» o
   «Apagados»), Privacidad y Tus datos (`<details class="fold">`; el valor se pone en `drawSettings` y
   en `drawNotify`). Ajustes se abre siempre con todo plegado. Antes medía unos 2.500 px en el celular.
 - Apariencia (Automática / Clara / Oscura): es **de cada dispositivo** (`localStorage`), no de la
   cuenta; por defecto «Automática», que sigue el modo claro u oscuro del celular o computador.
-- Ajustes › Tareas: «Lista» (por defecto: filas dentro de una tarjeta) o «Tarjetas» (cada tarea es
-  su propia tarjeta, una sobre otra, con los mismos controles: marcar, estrella, ⋯, deslizar y, en
-  Plan, las letras de los días). Vale para Hoy y Plan y se guarda en la cuenta (`cfg.taskStyle =
-  'cards'`; `data-tasks` en `<html>`). Primero se hizo «Píldoras» (cápsulas como los hábitos) y los
-  fundadores la cambiaron por «Tarjetas»; el valor antiguo `'pills'` se acepta y pasa a `'cards'`.
+- Tareas **siempre como tarjetas** (cada tarea es su propia tarjeta, una sobre otra, con sus controles:
+  marcar, estrella, ⋯, deslizar y, en Semana, las letras de los días), en Hoy y Semana (`data-tasks="cards"`
+  en `<html>`, fijo en `render`). Hubo una opción en Ajustes («Lista» por defecto o «Tarjetas»; antes
+  «Píldoras») y los fundadores la quitaron: queda solo la tarjeta. `cfg.taskStyle` antiguo se acepta.
 - Ajustes › Tipografía (`cfg.typeStyle`; `data-type` en `<html>`; bloque «Tipografía» en `styles.css`):
   cinco estilos para probar, que solo cambian tres papeles (`--display` títulos/tarjetas/cifras,
   `--sans` interfaz, `--serif` frase y lo escrito); el logo «focus» siempre en Outfit. **Actual** (Outfit +

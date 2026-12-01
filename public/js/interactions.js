@@ -35,8 +35,6 @@ export function drawSettings() {
   $$('[data-a=appearance]').forEach(b => { const on = b.dataset.k === pref; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   const ty = ['editorial', 'geometric', 'modern', 'classic'].includes(S.cfg.typeStyle) ? S.cfg.typeStyle : 'current';
   $$('[data-a=typestyle]').forEach(b => { const on = b.dataset.k === ty; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
-  const style = S.cfg.taskStyle === 'cards' ? 'cards' : 'list';
-  $$('[data-a=taskstyle]').forEach(b => { const on = b.dataset.k === style; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
   $$('[data-a=textsize]').forEach(b => { const on = b.dataset.k === size; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   for (const b of document.querySelectorAll('[data-a=lang]')) { const on = b.dataset.k === getLang(); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
@@ -371,11 +369,6 @@ const ACTIONS = {
   // Tipografía (ver «Tipografía» en styles.css): se guarda en la cuenta y se ve al instante.
   typestyle: d => {
     if (['editorial', 'geometric', 'modern', 'classic'].includes(d.k)) S.cfg.typeStyle = d.k; else delete S.cfg.typeStyle;
-    save(); drawSettings(); render();
-  },
-  // Tareas como lista (por defecto) o como tarjetas; vale para Hoy y Plan, y se guarda en la cuenta.
-  taskstyle: d => {
-    if (d.k === 'cards') S.cfg.taskStyle = 'cards'; else delete S.cfg.taskStyle;
     save(); drawSettings(); render();
   },
   lang: d => { S.cfg.lang = d.k === 'en' ? 'en' : 'es'; save(); setLang(S.cfg.lang); renderNav(); drawSettings(); render(); },
