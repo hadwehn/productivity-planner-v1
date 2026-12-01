@@ -226,16 +226,17 @@ export function focusRitual(key) {
  * solo cuando se mira otro día, semana o mes. Siempre en el color de acción (verde en claro, amarillo en
  * oscuro) y con «↺ Hoy»: como en los calendarios del iPhone o de Google, «Hoy» vale también para volver a
  * esta semana o este mes; el nombre completo («Volver a esta semana») queda como etiqueta accesible.
- * Ajustes › «Botón para volver a hoy» cambia solo su lugar (cfg.backNow, `data-backnow`):
- *  - 'date' (por defecto): en la fila de la fecha (al final de la fecha en Hoy; junto a las flechas en
- *    Plan y Diario). Va en la cabecera fija: se ve al bajar y no cae sobre ninguna tarjeta.
+ * Dos lugares, que se cambian arrastrando el botón (backNowDrag en interactions.js; cfg.backNow,
+ * `data-backnow`), sin ajuste:
+ *  - 'date' (por defecto): arriba a la derecha, en la fila de la fecha (junto a las flechas en Semana,
+ *    Mes y Diario). Va en la cabecera fija: se ve al bajar y no cae sobre ninguna tarjeta.
  *  - 'bottom': burbuja abajo a la derecha, sobre la barra de secciones.
- *  - 'dock': burbuja abajo al centro, sobre la barra de secciones.
- * Se probaron también un ícono con el número de hoy y una píldora centrada arriba, y se descartaron.
+ * Se probaron también un ícono con el número de hoy, una píldora centrada arriba y una burbuja abajo al
+ * centro, y se descartaron.
  * Antes colgaba bajo la cabecera, a la derecha, justo en la esquina de la frase del día: parecía un
  * «volver a la frase de hoy». La flecha curva se refleja si el presente queda adelante.
  */
-const BACK_STYLES = ['bottom', 'dock'];
+const BACK_STYLES = ['bottom'];
 export const backNowStyle = () => (BACK_STYLES.includes(S?.cfg?.backNow) ? S.cfg.backNow : 'date');
 function backNow() {
   const T = today(), month = T.slice(0, 7), week = iso(monday(new Date()));
@@ -271,7 +272,7 @@ function drawBackNow() {
   if (b.k) btn.dataset.k = b.k; else delete btn.dataset.k;
   btn.innerHTML = `${icon('back', `icon${b.later ? '' : ' flip'}`)}<span>${tr('Hoy', 'Today')}</span>`;
   btn.setAttribute('aria-label', b.full);
-  btn.title = b.full;
+  btn.title = `${b.full} · ${tr('Mantén presionado y arrastra para moverlo arriba o abajo', 'Press and hold, then drag to move it up or down')}`;
 }
 
 export function focusEnd(el) {

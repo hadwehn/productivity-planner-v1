@@ -728,6 +728,12 @@ dialog.sheet .sheet-head { touch-action: none; }
 #back-now .icon { width: 16px; height: 16px; stroke-width: 2; }
 #back-now .icon.flip { transform: scaleX(-1); }
 #back-now:active { transform: scale(.97); }
+/* Arrastrar para cambiarlo de esquina: sin menú del sistema al mantenerlo presionado; levantado, se
+   agranda un poco y sigue al dedo (backNowDrag en interactions.js). */
+#back-now { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#back-now.lifted { transform: scale(1.08); box-shadow: 0 12px 28px -8px #0000004d; transition: transform .15s var(--ease); z-index: 30; position: relative; }
+:root[data-backnow="bottom"] #back-now.lifted { position: fixed; }
+.bn-dragging, .bn-dragging * { cursor: grabbing !important; }
 @keyframes back-now-in { from { opacity: 0; translate: 0 -6px; } }
 html:has(dialog[open]) #back-now { display: none; }
 @media (prefers-reduced-motion: reduce) { #back-now { animation: none; } }
@@ -1152,18 +1158,15 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 @keyframes back-now-fade { from { opacity: 0; } }
 /* En celulares angostos, junto a las flechas de Plan y Diario solo va la flecha curva (si no, la fecha no cabe). */
 @media (max-width: 420px) { :root[data-backnow="date"] .range-nav #back-now { padding: 0; width: 30px; justify-content: center; } :root[data-backnow="date"] .range-nav #back-now span { display: none; } }
-/* Burbujas abajo ('bottom' a la derecha, 'dock' al centro), sobre la barra de secciones. */
-:root[data-backnow="bottom"] #back-now, :root[data-backnow="dock"] #back-now { position: fixed; top: auto; bottom: calc(max(10px, calc(env(safe-area-inset-bottom) - 12px)) + 84px); z-index: 9; min-height: 38px; padding: 0 15px 0 12px; font-size: calc(14px * var(--ts)); }
+/* Burbuja abajo a la derecha ('bottom'), sobre la barra de secciones. */
+:root[data-backnow="bottom"] #back-now { position: fixed; top: auto; bottom: calc(max(10px, calc(env(safe-area-inset-bottom) - 12px)) + 84px); z-index: 9; min-height: 38px; padding: 0 15px 0 12px; font-size: calc(14px * var(--ts)); }
 :root[data-backnow="bottom"] #back-now { right: max(16px, calc((100vw - 640px) / 2 + 16px)); }
-:root[data-backnow="dock"] #back-now { left: 50%; right: auto; transform: translateX(-50%); }
-:root[data-backnow="dock"] #back-now:active { transform: translateX(-50%) scale(.97); }
-:root[data-backnow="bottom"].has-back-now #v, :root[data-backnow="dock"].has-back-now #v { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* al final, la burbuja no tapa la última tarea */
+:root[data-backnow="bottom"].has-back-now #v { padding-bottom: calc(160px + env(safe-area-inset-bottom)); } /* al final, la burbuja no tapa la última tarea */
 @keyframes back-now-up { from { opacity: 0; translate: 0 8px; } }
-:root[data-backnow="bottom"] #back-now.enter, :root[data-backnow="dock"] #back-now.enter { animation: back-now-up .25s var(--ease); }
+:root[data-backnow="bottom"] #back-now.enter { animation: back-now-up .25s var(--ease); }
 
 @media (min-width: 1000px) {
   :root[data-backnow="bottom"] #back-now { right: 32px; bottom: 28px; }
-  :root[data-backnow="dock"] #back-now { left: calc(50% + 116px); bottom: 28px; }
 }
 
 /* Ajustes: las tres opciones, con una vista previa esquemática de cada una. */
@@ -1202,16 +1205,6 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .bn-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .bn-text strong { font-weight: 600; font-size: calc(14px * var(--ts)); color: var(--ink); }
 .bn-text small { font-size: calc(12.5px * var(--ts)); color: var(--mute); line-height: 1.35; }
-.bn-prev { position: relative; flex: none; width: 46px; height: 74px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line-strong); overflow: hidden; }
-.bn-prev i { position: absolute; left: 4px; right: 4px; display: block; border-radius: 3px; }
-.bn-prev .bn-head { top: 4px; height: 16px; background: var(--surface); }
-.bn-prev .bn-head b { position: absolute; left: 3px; top: 9px; width: 18px; height: 3px; background: var(--line-strong); border-radius: 2px; }
-.bn-prev .bn-body { top: 24px; height: 32px; background: repeating-linear-gradient(var(--line-strong) 0 3px, transparent 3px 8px); opacity: .55; }
-.bn-prev .bn-bar { bottom: 4px; height: 8px; background: var(--surface); border-radius: 4px; }
-.bn-prev u { position: absolute; display: block; background: var(--acc); border-radius: 99px; }
-.bn-date u { right: 7px; top: 12px; width: 10px; height: 5px; border-radius: 2px; }
-.bn-bottom u { right: 5px; bottom: 15px; width: 16px; height: 6px; }
-.bn-dock u { left: 50%; bottom: 15px; width: 16px; height: 6px; transform: translateX(-50%); }
 
 /* ===== Tipografía (Ajustes › Tipografía; `data-type` en <html>, cfg.typeStyle) ===== */
 /* Cada estilo cambia solo tres papeles: --display (títulos, nombres de tarjetas, cifras), --sans (la

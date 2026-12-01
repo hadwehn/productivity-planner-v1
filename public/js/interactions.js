@@ -35,8 +35,6 @@ export function drawSettings() {
   $$('[data-a=appearance]').forEach(b => { const on = b.dataset.k === pref; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   const ty = ['editorial', 'geometric', 'modern', 'classic'].includes(S.cfg.typeStyle) ? S.cfg.typeStyle : 'current';
   $$('[data-a=typestyle]').forEach(b => { const on = b.dataset.k === ty; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
-  const bn = ['bottom', 'dock'].includes(S.cfg.backNow) ? S.cfg.backNow : 'date';
-  $$('[data-a=backnowstyle]').forEach(b => { const on = b.dataset.k === bn; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   const style = S.cfg.taskStyle === 'cards' ? 'cards' : 'list';
   $$('[data-a=taskstyle]').forEach(b => { const on = b.dataset.k === style; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
@@ -51,7 +49,6 @@ export function drawSettings() {
   fold('fold-accent', ac === 'pino' ? tr('Pino', 'Pine') : tr('Mostaza', 'Mustard'));
   fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
   fold('fold-type', { current: tr('Actual', 'Current'), editorial: 'Editorial', geometric: tr('Geométrica', 'Geometric'), modern: tr('Contemporánea', 'Contemporary'), classic: tr('Clásica estoica', 'Stoic classic') }[ty]);
-  fold('fold-backnow', { date: tr('En la fecha', 'In the date row'), bottom: tr('Abajo a la derecha', 'Bottom right'), dock: tr('Abajo al centro', 'Bottom center') }[bn]);
   const shown = TODAY_PREFS().filter(([k]) => showToday(k)).length;
   fold('fold-today', tr(`${shown} de ${TODAY_PREFS().length}`, `${shown} of ${TODAY_PREFS().length}`));
   const locked = lockEnabled();
@@ -374,11 +371,6 @@ const ACTIONS = {
   // Tipografía (ver «Tipografía» en styles.css): se guarda en la cuenta y se ve al instante.
   typestyle: d => {
     if (['editorial', 'geometric', 'modern', 'classic'].includes(d.k)) S.cfg.typeStyle = d.k; else delete S.cfg.typeStyle;
-    save(); drawSettings(); render();
-  },
-  // Dónde va el botón para volver al presente (ver drawBackNow en render.js); se guarda en la cuenta.
-  backnowstyle: d => {
-    if (['bottom', 'dock'].includes(d.k)) S.cfg.backNow = d.k; else delete S.cfg.backNow;
     save(); drawSettings(); render();
   },
   // Tareas como lista (por defecto) o como tarjetas; vale para Hoy y Plan, y se guarda en la cuenta.
@@ -864,6 +856,63 @@ function settle(id) {
   settleTimer = setTimeout(() => { U.settling = null; if (U.tab === 'today' || U.tab === 'week') renderMoving(); }, 1000);
 }
 
+// ——— Botón para volver a hoy: se cambia de esquina arrastrándolo ———
+// Arriba a la derecha (en la fila de la fecha, por defecto) o abajo a la derecha (sobre la barra de
+// secciones). No hay ajuste: se mantiene presionado ~0,4 s (se agranda un poco y el celular vibra) y
+// se arrastra; al soltar en la mitad de abajo queda abajo, y en la de arriba, arriba. Se guarda en la
+// cuenta (cfg.backNow). El tiempo de espera evita moverlo sin querer: un toque o un deslizamiento
+// normal sobre él funcionan como siempre (como mover el video flotante en el iPhone).
+const HOLD_MS = 400;
+function backNowDrag() {
+  let drag = null, swallowClick = false;
+  const end = () => {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    const { btn, lifted, y } = drag;
+    drag = null;
+    document.documentElement.classList.remove('bn-dragging');
+    btn.classList.remove('lifted');
+    btn.style.translate = '';
+    if (!lifted) return;
+    swallowClick = true;
+    setTimeout(() => { swallowClick = false; }, 400);
+    const bottom = y > innerHeight / 2;
+    if (bottom === (S.cfg.backNow === 'bottom')) return;
+    if (bottom) S.cfg.backNow = 'bottom'; else delete S.cfg.backNow;
+    save();
+    render();
+  };
+  document.addEventListener('pointerdown', e => {
+    const btn = e.target.closest('#back-now');
+    if (!btn || e.button > 0 || !canEdit()) return;
+    drag = { btn, id: e.pointerId, x: e.clientX, y: e.clientY, y0: e.clientY, lifted: false };
+    drag.timer = setTimeout(() => {
+      if (!drag) return;
+      drag.lifted = true;
+      btn.classList.add('lifted');
+      document.documentElement.classList.add('bn-dragging');
+      navigator.vibrate?.(12);
+    }, HOLD_MS);
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.lifted) {
+      // Antes de levantarlo, moverse es desplazar la página: no se arrastra.
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 10) { clearTimeout(drag.timer); drag = null; }
+      return;
+    }
+    drag.y = e.clientY;
+    drag.btn.style.translate = `0 ${e.clientY - drag.y0}px`;
+  });
+  // Levantado, el dedo mueve el botón y no la página.
+  document.addEventListener('touchmove', e => { if (drag?.lifted) e.preventDefault(); }, { passive: false });
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', e => { if (drag && !drag.lifted) { clearTimeout(drag.timer); drag = null; } else end(e); });
+  // Tras arrastrarlo, soltar no cuenta como toque (no vuelve a hoy).
+  window.addEventListener('click', e => { if (swallowClick && e.target.closest('#back-now')) { e.preventDefault(); e.stopPropagation(); swallowClick = false; } }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest('#back-now')) e.preventDefault(); });
+}
+
 export function initInteractions(isReady) {
   canEdit = isReady;
   initBackSwipe();
@@ -877,6 +926,7 @@ export function initInteractions(isReady) {
   document.addEventListener('keydown', onKeydown);
   swipeZones();
   swipeRows();
+  backNowDrag();
   sortable({ handle: '.task[data-sort]', item: '.task[data-task]', key: el => +el.dataset.task, onDrop: (a, b) => { if (!isLockedDay(U.date) && reorderTask(U.date, a, b)) render(); } });
   // Hábitos: se reordenan solo en la ventana «Reordenar» (arrastre propio, ver orderDrag en sheets.js).
 }

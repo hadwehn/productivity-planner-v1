@@ -76,7 +76,8 @@ test('se rechazan claves peligrosas, fechas inválidas, índices enormes y valor
     throws(() => checkedState(data));
   }
   { const ok = fixture(); for (const v of ['editorial', 'geometric', 'modern', 'classic']) { ok.cfg.typeStyle = v; checkedState(ok); } } // tipografías
-  { const ok = fixture(); for (const v of ['icon', 'bottom', 'dock', 'top']) { ok.cfg.backNow = v; checkedState(ok); } } // estilos del botón para volver al presente
+  { const ok = fixture(); for (const v of ['icon', 'bottom', 'dock', 'top']) { ok.cfg.backNow = v; checkedState(ok); } } // estilos del botón para volver al presente (los antiguos se aceptan)
+  { const old = fixture(); old.cfg.backNow = 'dock'; load(old); migrate(); eq(S.cfg.backNow, 'bottom', 'la burbuja al centro pasa a abajo a la derecha'); }
   { const ok = fixture(); ok.cfg.taskStyle = 'cards'; checkedState(ok); ok.cfg.taskStyle = 'pills'; checkedState(ok); } // tarjetas, y la antigua «píldoras»
   throws(() => checkedState(JSON.parse('{"h":[],"__proto__":{"polluted":true}}')));
   load(fixture());

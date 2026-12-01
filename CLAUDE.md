@@ -135,14 +135,17 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   con «↺ Hoy» (la flecha curva, reflejada si el presente queda adelante): como en los calendarios
   del iPhone y de Google, «Hoy» vale también para volver a esta semana o este mes; el nombre completo
   («Volver a esta semana») va como etiqueta accesible. Se descartaron «Ir a hoy» (no gustó) y «Volver
-  a hoy» visible (largo; la flecha ya dice «volver»). Ajustes › «Botón para volver a hoy» elige solo
-  el lugar y la forma (se guarda en la cuenta, `cfg.backNow`; `data-backnow`; `drawBackNow` en
-  `render.js`): **en la fila de la fecha** (por defecto: al final de la fecha en Hoy, junto a las
-  flechas ‹ › en Plan y Diario; en la cabecera fija, no cae sobre ninguna tarjeta), **burbuja abajo
-  a la derecha** y **burbuja abajo al centro** (las dos sobre la barra de secciones; con ellas la
-  página deja más espacio al final). Se probaron y retiraron un ícono con el número de hoy (como
-  Google Calendar) y una píldora centrada arriba (caía sobre la frase del día); quien los tenía
-  pasa a la fila de la fecha. El problema original: la burbuja colgaba bajo la cabecera a
+  a hoy» visible (largo; la flecha ya dice «volver»). **Dos lugares, sin ajuste: se cambia arrastrándolo** (como el video flotante del
+  iPhone): **arriba a la derecha**, en la fila de la fecha (por defecto; junto a las flechas ‹ › en
+  Semana, Mes y Diario; en la cabecera fija, no cae sobre ninguna tarjeta) o **abajo a la derecha**,
+  como burbuja sobre la barra de secciones. Se mantiene presionado ~0,4 s (se agranda y el celular
+  vibra) y se arrastra; al soltar en la mitad de abajo queda abajo, en la de arriba, arriba. Antes de
+  ese tiempo, mover el dedo es desplazar la página y un toque vuelve a hoy como siempre: así no se mueve
+  sin querer (`backNowDrag` en `interactions.js`; se guarda en la cuenta, `cfg.backNow = 'bottom'`;
+  `data-backnow`; `drawBackNow` en `render.js`). Antes era Ajustes › «Botón para volver a hoy» con
+  tres opciones; la burbuja abajo al centro se retiró (pasa a abajo a la derecha), igual que un ícono
+  con el número de hoy (como Google Calendar) y una píldora centrada arriba (caía sobre la frase del
+  día). El problema original: la burbuja colgaba bajo la cabecera a
   la derecha, justo en la esquina de la frase del día, y parecía un «volver a la frase de hoy».
   Se descartó un costado de la pantalla: choca con el gesto de volver desde el borde y con los ⋯.
 - En el celular la cabecera va **fija a la pantalla** (`position: fixed`), con un espacio de su alto
@@ -399,7 +402,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 **Estilo**
 - Ajustes: arriba, a la vista, lo corto (Idioma, Apariencia, Tamaño del texto, Tareas: selectores).
   Lo largo va en **filas plegables** que muestran lo elegido a la derecha («Tipografía · Actual ›»):
-  Tipografía, Botón para volver a hoy, Qué ver en «Hoy» («6 de 6»), Recordatorios («8:00 · 21:00» o
+  Tipografía, Qué ver en «Hoy» («6 de 6»), Recordatorios («8:00 · 21:00» o
   «Apagados»), Privacidad y Tus datos (`<details class="fold">`; el valor se pone en `drawSettings` y
   en `drawNotify`). Ajustes se abre siempre con todo plegado. Antes medía unos 2.500 px en el celular.
 - Apariencia (Automática / Clara / Oscura): es **de cada dispositivo** (`localStorage`), no de la

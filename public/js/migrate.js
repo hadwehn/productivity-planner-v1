@@ -82,6 +82,7 @@ function todayPreferences() {
 export function migrate() {
   if (S.cfg?.taskStyle === 'pills') S.cfg.taskStyle = 'cards'; // la opción «Píldoras» se reemplazó por «Tarjetas»
   if (['icon', 'top'].includes(S.cfg?.backNow)) delete S.cfg.backNow; // estilos retirados del botón para volver a hoy
+  if (S.cfg?.backNow === 'dock') S.cfg.backNow = 'bottom'; // la burbuja abajo al centro pasa a abajo a la derecha
   splitLegacyVisibility();
   unifyClosure();
   mergeGratitude();
