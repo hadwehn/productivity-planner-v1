@@ -133,13 +133,16 @@ function cloudStatus(kind, error) {
 // ——— Acceso ———
 // ——— Pantalla de carga ———
 // Se ve al abrir, con «focus.» animado, hasta que se sabe qué mostrar (el diario o el acceso). Queda al
-// menos ~1,1 s desde que se abrió la página, lo justo para que la palabra se escriba entera: si se
-// fuera al instante (con la copia del dispositivo abre muy rápido) sería solo un parpadeo.
-const SPLASH_MIN = 1100;
+// menos 2,6 s **desde que empezó la animación** (no desde que se abrió la página): lo justo para ver la
+// palabra escribirse, «by estoico.» y el anillo cerrarse alrededor del punto. Antes se medía desde
+// que se abrió la página y, si los archivos tardaban en llegar, la animación casi no alcanzaba a verse.
+const SPLASH_MIN = 2600;
 function hideSplash() {
   const el = $('#splash');
   if (!el || el.classList.contains('gone')) return;
-  const wait = Math.max(0, SPLASH_MIN - performance.now());
+  const anim = el.querySelector('.sl')?.getAnimations?.()[0];
+  const start = typeof anim?.startTime === 'number' ? anim.startTime : performance.now();
+  const wait = Math.max(0, start + SPLASH_MIN - performance.now());
   setTimeout(() => {
     el.classList.add('gone');
     el.addEventListener('transitionend', () => el.remove(), { once: true });

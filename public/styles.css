@@ -1260,40 +1260,5 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 .ty-classic .ty-ui { font-family: "Inter", sans-serif; }
 .ty-classic i { font: italic 14px/1.1 "Cormorant Garamond", Georgia, serif; }
 
-/* ===== Pantalla de carga ===== */
-/* Fondo del tema y «focus.» al centro: la palabra se recoge en «f.», vuelve a escribirse letra por letra
-   (el punto se corre con cada una) y aparece «by estoico.»; se repite mientras carga. Ciclo de 4 s que
-   empieza en «f.», así lo primero que se ve es la palabra escribiéndose. Con «reducir movimiento», quieta. */
-#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); transition: opacity .35s var(--ease); }
-#splash.gone { opacity: 0; pointer-events: none; }
-.splash-logo { --brand-size: 54px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.splash-word { display: flex; align-items: baseline; font: 300 var(--brand-size)/1 var(--brand); letter-spacing: -.01em; color: var(--ink); }
-.splash-word .sl { display: inline-block; overflow: hidden; max-width: 0; opacity: 0; animation: splash-l1 4s linear infinite both; }
-.splash-word .sl:nth-child(3) { animation-name: splash-l2; }
-.splash-word .sl:nth-child(4) { animation-name: splash-l3; }
-.splash-word .sl:nth-child(5) { animation-name: splash-l4; }
-.splash-dot { position: relative; color: var(--gold); font-weight: 600; }
-/* Ya escrita la palabra, el mismo anillo de las celebraciones se cierra alrededor del punto, con sus
-   destellos: el día que se cierra (ver celebrate.js). */
-.splash-ring { position: absolute; left: var(--dot-x, 44%); top: var(--dot-y, 79%); width: .46em; height: .46em; transform: translate(-50%, -50%) rotate(-90deg); overflow: visible; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; }
-.splash-ring circle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: splash-ring 4s linear infinite both; }
-.splash-dot i { position: absolute; left: var(--dot-x, 44%); top: var(--dot-y, 79%); width: .07em; height: .07em; margin: -.035em; border-radius: 50%; background: currentColor; opacity: 0; animation: splash-spark 4s linear infinite both; }
-@keyframes splash-ring { 0%, 20% { stroke-dashoffset: 100; opacity: 1; } 33% { stroke-dashoffset: 0; opacity: 1; } 48% { stroke-dashoffset: 0; opacity: 1; } 56%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes splash-spark { 0%, 32% { opacity: 0; transform: rotate(var(--a)) translateY(-.36em) scale(.6); } 36% { opacity: .9; } 47%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(-.6em) scale(1); } }
-.splash-by { font: 400 calc(var(--brand-size) * .3)/1 var(--brand); color: var(--ink-2); white-space: nowrap; opacity: 0; animation: splash-by 4s linear infinite both; }
-.splash-by .estoico { font-size: calc(var(--brand-size) * .4); }
-/* Cada letra aparece 80 ms después de la anterior; al recogerse, todas a la vez. */
-@keyframes splash-l1 { 0%, 7% { max-width: 0; opacity: 0; } 10%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
-@keyframes splash-l2 { 0%, 9% { max-width: 0; opacity: 0; } 12%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
-@keyframes splash-l3 { 0%, 11% { max-width: 0; opacity: 0; } 14%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
-@keyframes splash-l4 { 0%, 13% { max-width: 0; opacity: 0; } 16%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
-@keyframes splash-by {
-  0%, 15% { opacity: 0; }
-  26%, 80% { opacity: 1; }
-  87%, 100% { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
-  .splash-ring, .splash-dot i { display: none; }
-}
-@media (min-width: 1000px) { .splash-logo { --brand-size: 64px; } }
+/* ===== Pantalla de carga: su estilo va en línea en index.html (<style id="splash-css">), para que se
+   dibuje antes de que llegue esta hoja. ===== */

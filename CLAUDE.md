@@ -473,14 +473,19 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
   `--brand-size`), no imagen: sigue al tema solo. Fuentes incluidas en `public/fonts/` porque la
   política de seguridad de `vercel.json` solo permite fuentes propias.
-- **Pantalla de carga** (`#splash` en `index.html`, «Pantalla de carga» en `styles.css`, `hideSplash` en
+- **Pantalla de carga** (`#splash` y su estilo en `index.html`, `hideSplash` en
   `app.js`): al abrir, el fondo del tema y «focus.» al centro (punto en el acento, «by estoico.» debajo),
   según la animación que pasaron los fundadores en video: la palabra se recoge en «f.», vuelve a
   escribirse letra por letra (el punto se corre con cada una) y aparece «by estoico.»; ya escrita, **el
   anillo de las celebraciones se cierra alrededor del punto**, con sus destellos (idea de los
-  fundadores: el día que se cierra); ciclo de 4 s que empieza en «f.». Está en el HTML para verse desde el primer instante y queda al menos ~1,1 s (lo justo
-  para que la palabra se escriba): con la copia del dispositivo la app abre tan rápido que si no sería un
-  parpadeo. Luego se desvanece. Con «reducir movimiento», quieta.
+  fundadores: el día que se cierra). Ciclo de 5 s que empieza en «f.»; cada letra aparece 150 ms después
+  de la anterior (a 4 s se veía muy rápida). Su estilo va **en línea en `index.html`** (`<style
+  id="splash-css">`, con sus propios colores por tema y sus fuentes) y `styles.css` se carga **en el
+  cuerpo, después del logo**: así el logo se dibuja apenas llega la página y no queda la pantalla en
+  blanco mientras bajan los 115 KB de estilos (antes, con red lenta, había un rato en blanco y luego la
+  animación pasaba volando). Queda al menos **2,6 s desde que empieza la animación** (no desde que se
+  abrió la página): palabra, «by estoico.» y anillo. Luego se desvanece. Con «reducir movimiento»,
+  quieta. Si se cambian colores del tema, revisar también los de `#splash` en `index.html`.
 - Se probó una foto de fondo en la pantalla de inicio del celular y se descartó.
 - Se probó tapar la app con «Pon el celular en vertical» al girar el celular y se descartó: la app gira.
 
