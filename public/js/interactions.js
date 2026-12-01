@@ -195,8 +195,8 @@ const ACTIONS = {
   taskdelete: d => { doDeleteTask(U.date, +d.k); },
   overdue: () => overdueSheet(),
   // Avisos de Hoy: llevan a la revisión de la semana o a «Lo mejor del mes», ya abiertos.
-  reviewnow: navigate(d => { pushBack(); U.tab = 'week'; U.weekMode = 'week'; U.week = d.k; U.foldsFor.week = 'w' + d.k; U.review = true; U.weekIntent = false; setTimeout(() => focusRitual('review'), 60); }),
-  monthbest: navigate(d => { pushBack(); U.tab = 'week'; U.weekMode = 'month'; U.month = d.k; revealLater('#month-best', true); }),
+  reviewnow: navigate(d => { pushBack(); U.tab = 'week'; U.week = d.k; U.foldsFor.week = 'w' + d.k; U.review = true; U.weekIntent = false; setTimeout(() => focusRitual('review'), 60); }),
+  monthbest: navigate(d => { pushBack(); U.tab = 'month'; U.month = d.k; revealLater('#month-best', true); }),
   overduepick: (d, el) => overduePick(el),
   overduedone: () => overdueDone(),
 
@@ -316,8 +316,8 @@ const ACTIONS = {
   closeundo: () => undoDayClose(),
 
   // Eventos
-  eventnew: d => eventEditor(d.k || (U.tab === 'week' ? U.calDay : U.date)),
-  eventedit: d => eventEditor(d.k || (U.tab === 'week' ? U.calDay : U.date), +d.i),
+  eventnew: d => eventEditor(d.k || (U.tab === 'month' ? U.calDay : U.date)),
+  eventedit: d => eventEditor(d.k || (U.tab === 'month' ? U.calDay : U.date), +d.i),
 
   // Hábitos
   habittoggle: update(d => {
@@ -341,7 +341,6 @@ const ACTIONS = {
   habitmonth: d => habitDetail(d.id, d.month),
 
   // Semana y mes
-  planmode: navigate(d => { U.weekMode = d.k; try { localStorage.setItem('focus-plan-mode', d.k); } catch { /* almacenamiento bloqueado */ } }),
   shiftplan: update(d => { U.week = shiftDate(U.week, 7 * d.n); }),
   thisweek: update(() => { U.week = iso(monday(new Date())); }),
   weekdone: update(d => { const row = S.w[U.week]?.[d.list]?.[d.i]; if (!row) return; setWeekDone(U.week, d.list, +d.i, !row.c); if (row.c) settle(`w:${d.list}.${d.i}`); }),
@@ -403,7 +402,7 @@ const WEEK_LOCKED = new Set(['weekdone', 'weekday', 'weekdelete', 'weekmove', 'w
 function lockedAction(a, d) {
   if (DAY_LOCKED.has(a)) return isLockedDay(U.date);
   if (a === 'habittoggle' || a === 'habitday') return isLockedDay(d.date);
-  if (a === 'eventnew' || a === 'eventedit') return isLockedDay(d.k || (U.tab === 'week' ? U.calDay : U.date));
+  if (a === 'eventnew' || a === 'eventedit') return isLockedDay(d.k || (U.tab === 'month' ? U.calDay : U.date));
   if (WEEK_LOCKED.has(a)) return isLockedWeek(U.week);
   return false;
 }
@@ -528,7 +527,7 @@ function nextField(el) {
   if (next) focusEnd(next); else el.blur();
 }
 // ——— Atajos de teclado (computador): solo cuando no se está escribiendo ni hay una ventana abierta ———
-const SHORTCUT_TABS = ['today', 'week', 'habits', 'journal'];
+const SHORTCUT_TABS = ['today', 'week', 'month', 'habits', 'journal'];
 function shortcut(e) {
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (k === '?') { shortcutsSheet(); return true; }
@@ -541,7 +540,7 @@ function shortcut(e) {
   if (k === 'h') { U.date = today(); U.week = iso(monday(new Date())); U.month = U.journalMonth = today().slice(0, 7); U.calDay = today(); render(); return true; }
   if (k === 'n') {
     if (U.tab === 'habits') { ACTIONS.habitnew(); return true; }
-    if (U.tab === 'week' && U.weekMode === 'month') { ACTIONS.eventnew({}); return true; }
+    if (U.tab === 'month') { ACTIONS.eventnew({}); return true; }
     const input = U.tab === 'today' ? $('[data-form="addtask"] input') : $$('[data-form="addweek"] input')[0];
     if (!input) return false;
     input.focus(); input.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -550,8 +549,8 @@ function shortcut(e) {
   if (k === 'ArrowLeft' || k === 'ArrowRight') {
     const n = k === 'ArrowLeft' ? -1 : 1;
     if (U.tab === 'today') U.date = shiftDate(U.date, n);
-    else if (U.tab === 'week' && U.weekMode === 'week') U.week = shiftDate(U.week, 7 * n);
-    else if (U.tab === 'week') { ACTIONS.shiftmonth({ n }); return true; }
+    else if (U.tab === 'week') U.week = shiftDate(U.week, 7 * n);
+    else if (U.tab === 'month') { ACTIONS.shiftmonth({ n }); return true; }
     else if (U.tab === 'journal' && !(n > 0 && U.journalMonth >= today().slice(0, 7))) U.journalMonth = shiftMonth(U.journalMonth, n);
     else return false;
     render();
@@ -709,7 +708,7 @@ const MOVE = {
   // La semana nueva se abre en su lunes (o en hoy, si es la semana actual).
   week: n => { U.date = weekLanding(shiftDate(iso(monday(parseDate(U.date))), 7 * n)); },
   month: n => shiftMonthBy(n),
-  plan: n => { if (U.weekMode === 'month') shiftMonthBy(n); else U.week = shiftDate(U.week, 7 * n); },
+  plan: n => { if (U.tab === 'month') shiftMonthBy(n); else U.week = shiftDate(U.week, 7 * n); },
   journal: n => { U.journalMonth = shiftMonth(U.journalMonth, n); },
 };
 const canMove = (kind, n) => !(kind === 'journal' && n > 0 && U.journalMonth >= today().slice(0, 7));

@@ -14,7 +14,7 @@ import { weekQuestions } from '../public/js/prefs.js';
 import { QUOTES, quoteFor } from '../public/js/quotes.js';
 import { U } from '../public/js/ui.js';
 import { todayView } from '../public/js/views/today.js';
-import { planView } from '../public/js/views/week.js';
+import { monthPage, planView } from '../public/js/views/week.js';
 import { habitsView } from '../public/js/views/habits.js';
 import { journalView, snippet } from '../public/js/views/journal.js';
 import { shiftDate, today, weekdayOf } from '../public/js/util.js';
@@ -750,21 +750,21 @@ test('el 13 de diciembre de 2026 la frase es el saludo de cumpleaños (solo ese 
 });
 
 // ——— Vistas ———
-test('las cuatro vistas se dibujan con datos y vacías', () => {
+test('las cinco vistas se dibujan con datos y vacías', () => {
   for (const data of [fixture(), { h: [], hl: {}, m: {}, ev: {}, w: {}, d: {}, cfg: { acc: 0, hide: {}, days: {} } }]) {
     load(data);
-    Object.assign(U, { date: DAY, week: WEEK, weekMode: 'week', month: '2026-10', calDay: DAY, journalMonth: '2026-10' });
+    Object.assign(U, { date: DAY, week: WEEK, month: '2026-10', calDay: DAY, journalMonth: '2026-10' });
     ok(todayView().includes('Tareas'));
-    ok(planView().includes('Foco de la semana'));
-    U.weekMode = 'month';
-    ok(planView().includes('Foco del mes'));
+    ok(planView().includes('Foco de la semana') && !planView().includes('cal-swipe'), 'Semana, sin el calendario del mes');
+    ok(monthPage().includes('Foco del mes') && monthPage().includes('cal-swipe') && !monthPage().includes('Foco de la semana'), 'Mes, sin la semana');
+    ok(!planView().includes('data-a="planmode"'), 'sin el selector «Semana | Mes»');
     ok(habitsView().includes('Hábitos'));
     ok(journalView().includes('Diario'));
   }
 });
 test('navegación única (días vecinos asomados y flechas fijas); las cuentas con la antigua tarjeta «organizar mañana» se siguen aceptando', () => {
   load(fixture());
-  Object.assign(U, { date: DAY, week: WEEK, weekMode: 'week', month: '2026-10', calDay: DAY, journalMonth: '2026-10' });
+  Object.assign(U, { date: DAY, week: WEEK, month: '2026-10', calDay: DAY, journalMonth: '2026-10' });
   const html = todayView();
   const prevSun = shiftDate(WEEK, -1), nextMon = shiftDate(WEEK, 7);
   ok(html.includes(`data-a="shiftweek" data-n="-1" data-k="${prevSun}"`) && html.includes(`data-a="shiftweek" data-n="1" data-k="${nextMon}"`), 'los días vecinos llevan a ese mismo día (domingo anterior, lunes siguiente)');

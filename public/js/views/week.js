@@ -231,12 +231,15 @@ function headPanel(isWeek, o) {
   return `<div class="plan-head-panel"${side ? ' aria-hidden="true"' : ''}><h1 class="title">${relativeTitle(n, isWeek ? 'week' : 'month')}</h1>${row}</div>`;
 }
 
-export function planView() {
-  const isWeek = U.weekMode === 'week';
-  // Al deslizar la cabecera se ve la semana (o el mes) vecino, como la franja de días en Hoy.
+/**
+ * Semana y Mes son dos secciones de la barra (antes, «Plan» con un selector «Semana | Mes»): cada
+ * horizonte de tiempo a un toque. Comparten la cabecera: al deslizarla se ve la semana (o el mes)
+ * vecino, como la franja de días en Hoy.
+ */
+function planPage(isWeek) {
   const head = `<header class="plan-head"><div class="plan-swipe" data-swipe="plan"><div class="strip-track">${[-1, 0, 1].map(o => headPanel(isWeek, o)).join('')}</div></div>${settingsButton()}</header>`;
-  // «Volver a esta semana / este mes» es el botón flotante de abajo (render.js), igual en todas las pantallas.
-  const controls = `<div class="plan-controls">${segmented('planmode', [['week', tr('Semana', 'Week')], ['month', tr('Mes', 'Month')]], U.weekMode)}</div>`;
-  return `<div class="view">${stickyHead(head + controls)}
+  return `<div class="view">${stickyHead(head)}
     ${isWeek ? weekView() : monthView()}</div>`;
 }
+export const planView = () => planPage(true);
+export const monthPage = () => planPage(false);

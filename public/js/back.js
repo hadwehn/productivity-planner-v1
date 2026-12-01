@@ -13,8 +13,8 @@ let trail = [];
 
 /** Anota la pantalla actual para poder volver a ella. */
 export function pushBack() {
-  const { tab, date, week, month, weekMode, journalTab, journalMonth } = U;
-  trail = [...trail.slice(-(MAX - 1)), { tab, date, week, month, weekMode, journalTab, journalMonth, y: scrollY }];
+  const { tab, date, week, month, journalTab, journalMonth } = U;
+  trail = [...trail.slice(-(MAX - 1)), { tab, date, week, month, journalTab, journalMonth, y: scrollY }];
 }
 export const clearBack = () => { trail = []; };
 export const canGoBack = () => trail.length > 0;

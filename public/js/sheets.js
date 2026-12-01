@@ -315,9 +315,9 @@ export function doTaskToWeek(date, key, week) {
   render();
   const next = result.week > weekKey(today());
   const msg = result.unscheduled ? tr('Se quitó de este día · sigue en tu semana', 'Removed from this day · still in your week')
-    : next ? (result.list === 'a' ? tr('Pasó al foco de la próxima semana · está en Plan', 'Moved to next week’s focus · it’s in Plan') : tr('Pasó a la próxima semana · está en Plan', 'Moved to next week · it’s in Plan'))
-      : result.list === 'a' ? tr('Pasó al foco de la semana · está en Plan', 'Moved to this week’s focus · it’s in Plan')
-        : tr('Pasó a la semana · está en Plan', 'Moved to the week · it’s in Plan');
+    : next ? (result.list === 'a' ? tr('Pasó al foco de la próxima semana · está en Semana', 'Moved to next week’s focus · it’s in Week') : tr('Pasó a la próxima semana · está en Semana', 'Moved to next week · it’s in Week'))
+      : result.list === 'a' ? tr('Pasó al foco de la semana · está en Semana', 'Moved to this week’s focus · it’s in Week')
+        : tr('Pasó a la semana · está en Semana', 'Moved to the week · it’s in Week');
   toastUndo(msg, () => { restore(result.undo); render(); });
 }
 export function doMoveTask(date, key, target) {
@@ -657,7 +657,7 @@ export function eventEditor(date, index = null) {
       const event = to ? { t, h, c, to } : { t, h, c };
       if (isLockedDay(day)) { toast(tr('Ese día ya es parte de tu registro: elige un día de la última semana o posterior.', 'That day is part of your record: pick a day from the last week or later.')); return; }
       putEvent(date, index, day, event);
-      if (U.tab === 'week') U.calDay = day; // en Mes queda elegido el día donde quedó el evento
+      if (U.tab === 'month') U.calDay = day; // en Mes queda elegido el día donde quedó el evento
       save();
       closeSheet();
       render();
@@ -683,7 +683,7 @@ export function welcome() {
   openSheet(tr('Te damos la bienvenida a Focus', 'Welcome to Focus'), `<p style="margin:0 0 18px;color:var(--ink-2)">${tr('Un diario para organizar lo importante, sostener tus hábitos y darte un momento para pensar cómo estás viviendo.', 'A journal to organize what matters, keep your habits and give yourself a moment to think about how you are living.')}</p>
     <div class="pillars">
       <div class="pillar"><span class="ritual-icon">${icon('today')}</span><div><strong>${tr('Hoy', 'Today')}</strong><p>${tr('Empieza con una intención, elige hasta tres tareas en foco y cierra el día con una línea.', 'Start with an intention, pick up to three focus tasks and close the day with one line.')}</p></div></div>
-      <div class="pillar"><span class="ritual-icon">${icon('week')}</span><div><strong>${tr('Plan', 'Plan')}</strong><p>${tr('Tu semana y tu mes: define lo que importa y repártelo en los días con un toque.', 'Your week and month: decide what matters and spread it across the days with a tap.')}</p></div></div>
+      <div class="pillar"><span class="ritual-icon">${icon('week')}</span><div><strong>${tr('Semana y Mes', 'Week and Month')}</strong><p>${tr('Define lo que importa en la semana y repártelo en los días con un toque; en el mes, tu calendario y tus eventos.', 'Decide what matters this week and spread it across the days with a tap; in the month, your calendar and events.')}</p></div></div>
       <div class="pillar"><span class="ritual-icon">${icon('habits')}</span><div><strong>${tr('Hábitos', 'Habits')}</strong><p>${tr('Constancia, no perfección: si fallas un día, retomas al siguiente.', 'Consistency, not perfection: miss a day, pick it up the next.')}</p></div></div>
       <div class="pillar"><span class="ritual-icon evening">${icon('journal')}</span><div><strong>${tr('Diario', 'Journal')}</strong><p>${tr('Todo lo que escribes queda aquí para volver a leerlo.', 'Everything you write stays here to read again.')}</p></div></div>
     </div>${appearancePicker()}<button class="btn" data-a="welcomed">${tr('Empezar', 'Get started')}</button>`);
@@ -749,8 +749,8 @@ export function undoDayClose() {
 export function shortcutsSheet() {
   const rows = [
     [tr('Mayús + ↑ ↓', 'Shift + ↑ ↓'), tr('Sección anterior o siguiente', 'Previous or next section')],
-    ['N', tr('Nueva tarea (en Hoy y en Plan), hábito o evento', 'New task (in Today and Plan), habit or event')],
-    ['← →', tr('Día anterior o siguiente (semana o mes en Plan, mes en Diario)', 'Previous or next day (week or month in Plan, month in Journal)')],
+    ['N', tr('Nueva tarea (en Hoy y en Semana), hábito o evento (en Mes)', 'New task (in Today and Week), habit or event (in Month)')],
+    ['← →', tr('Día anterior o siguiente (semana en Semana, mes en Mes y Diario)', 'Previous or next day (week in Week, month in Month and Journal)')],
     ['H', tr('Volver a hoy', 'Back to today')],
     ['Enter', tr('Pasar a la siguiente tarea', 'Go to the next task')],
     [tr('Mayús + Enter', 'Shift + Enter'), tr('Salto de línea', 'Line break')],

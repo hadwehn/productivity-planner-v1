@@ -5,14 +5,16 @@ import { $, $$, iso, monday, today } from './util.js';
 import { icon } from './icons.js';
 import { tr } from './i18n.js';
 import { todayView } from './views/today.js';
-import { planView } from './views/week.js';
+import { monthPage, planView } from './views/week.js';
 import { habitsView } from './views/habits.js';
 import { journalView } from './views/journal.js';
 import { isUnlocked, journalTab } from './lock.js';
 import { S } from './state.js';
 
-const VIEWS = { today: todayView, week: planView, habits: habitsView, journal: journalView };
-export const TABS = () => [['journal', tr('Diario', 'Journal')], ['habits', tr('Hábitos', 'Habits')], ['week', tr('Plan', 'Plan')], ['today', tr('Hoy', 'Today')]];
+const VIEWS = { today: todayView, week: planView, month: monthPage, habits: habitsView, journal: journalView };
+// En el celular la barra va de derecha (Hoy, junto al pulgar) a izquierda: los horizontes de tiempo
+// quedan juntos y en orden, del más cercano al más lejano. En el computador, al revés (ver styles.css).
+export const TABS = () => [['journal', tr('Diario', 'Journal')], ['habits', tr('Hábitos', 'Habits')], ['month', tr('Mes', 'Month')], ['week', tr('Semana', 'Week')], ['today', tr('Hoy', 'Today')]];
 
 // Los campos crecen con su texto. Si cambia el ancho (rotación, barra de desplazamiento, ventana),
 // el texto vuelve a repartirse en líneas y hay que recalcular la altura.
@@ -100,7 +102,8 @@ const scrollMemory = {};
 const memoryKey = (tab, key = viewKey(tab)) => `${tab}|${key}`;
 export function viewKey(tab) {
   if (tab === 'today') return U.date;
-  if (tab === 'week') return U.weekMode === 'week' ? 'w' + U.week : 'm' + U.month;
+  if (tab === 'week') return 'w' + U.week;
+  if (tab === 'month') return 'm' + U.month;
   if (tab === 'journal') return `${U.journalTab}·${U.journalMonth}·${isUnlocked() ? 1 : 0}`;
   return tab;
 }
@@ -237,8 +240,8 @@ export const backNowStyle = () => (BACK_STYLES.includes(S?.cfg?.backNow) ? S.cfg
 function backNow() {
   const T = today(), month = T.slice(0, 7), week = iso(monday(new Date()));
   if (U.tab === 'today' && U.date !== T) return { a: 'date', k: T, later: U.date > T, full: tr('Volver a hoy', 'Back to today') };
-  if (U.tab === 'week' && U.weekMode === 'week' && U.week !== week) return { a: 'thisweek', later: U.week > week, full: tr('Volver a esta semana', 'Back to this week') };
-  if (U.tab === 'week' && U.weekMode !== 'week' && U.month !== month) return { a: 'thismonth', later: U.month > month, full: tr('Volver a este mes', 'Back to this month') };
+  if (U.tab === 'week' && U.week !== week) return { a: 'thisweek', later: U.week > week, full: tr('Volver a esta semana', 'Back to this week') };
+  if (U.tab === 'month' && U.month !== month) return { a: 'thismonth', later: U.month > month, full: tr('Volver a este mes', 'Back to this month') };
   if (U.tab === 'journal' && isUnlocked() && U.journalMonth !== month) return { a: 'thisjournal', later: U.journalMonth > month, full: tr('Volver a este mes', 'Back to this month') };
   return null;
 }

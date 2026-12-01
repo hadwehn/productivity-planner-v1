@@ -878,8 +878,9 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   nav.tabbar button.on { background: var(--sunken); }
   nav.tabbar button[data-k="today"] { order: 1; }
   nav.tabbar button[data-k="week"] { order: 2; }
-  nav.tabbar button[data-k="habits"] { order: 3; }
-  nav.tabbar button[data-k="journal"] { order: 4; }
+  nav.tabbar button[data-k="month"] { order: 3; }
+  nav.tabbar button[data-k="habits"] { order: 4; }
+  nav.tabbar button[data-k="journal"] { order: 5; }
   .nav-brand { display: flex; order: 0; padding: 0 6px 24px; --brand-size: 34px; --by-scale: 1.3; } /* «by estoico.» se veía muy chico */
   nav.tabbar .nav-help { display: flex; order: 9; font-size: calc(13px * var(--ts)); font-weight: 500; }
   nav.tabbar .nav-settings { order: 8; margin-top: auto; position: relative; }

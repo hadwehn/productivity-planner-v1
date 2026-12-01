@@ -4,18 +4,13 @@ import { tr } from './i18n.js';
 import { $, esc, today, iso, monday, shiftDate } from './util.js';
 import { firstDay, reviewReminder } from './rituals.js';
 
-/** Semana o Mes: lo último elegido en Plan en este dispositivo (como la apariencia, no es de la cuenta). */
-function planMode() {
-  try { return localStorage.getItem('focus-plan-mode') === 'month' ? 'month' : 'week'; } catch { return 'week'; }
-}
 export const U = {
-  tab: 'today',          // today · week · habits · journal
+  tab: 'today',          // today · week · month · habits · journal
   date: today(),         // día abierto en «Hoy»
   morning: false,        // rituales plegados por defecto
   evening: false,
   notes: false,
   week: iso(monday(new Date())),
-  weekMode: planMode(),  // week · month: Plan abre en la última que elegiste en este dispositivo
   // «Editar» un ritual ya terminado es solo un modo de la pantalla: el día (o la semana) sigue
   // cerrado. Guarda 'm:FECHA', 'e:FECHA', 'intent:LUNES' o 'review:LUNES'; se olvida al cambiar de periodo.
   editing: null,

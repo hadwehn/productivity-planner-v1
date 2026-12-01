@@ -87,7 +87,15 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 ## Decisiones ya tomadas (no deshacer sin conversarlo)
 
 **Navegación y cabeceras**
-- Pestañas: Hoy, Plan, Hábitos, Diario. En celular, barra inferior flotante **siempre del mismo
+- Pestañas (5): **Hoy, Semana, Mes, Hábitos, Diario**. Antes eran 4 con «Plan» y un selector «Semana |
+  Mes»; se separaron para que cada horizonte de tiempo esté a un toque (el mes quedaba escondido).
+  En el celular la barra va de derecha a izquierda: Diario · Hábitos · Mes · Semana · Hoy (Hoy junto al
+  pulgar; los horizontes juntos, del más cercano al más lejano). En computador, de arriba abajo: Hoy,
+  Semana, Mes, Hábitos, Diario. Internamente las pestañas son `today`, `week`, `month`, `habits`,
+  `journal` (`TABS` en `render.js`; `planView`/`monthPage` en `views/week.js`); ya no existe `weekMode`.
+  Pendiente de decidir: al quitar el selector, Semana y Mes tienen una banda vacía bajo la fecha
+  (la cabecera mantiene la misma altura que Hoy); propuesta: cabecera más baja en esas dos.
+  Antes: Hoy, Plan, Hábitos, Diario. En celular, barra inferior flotante **siempre del mismo
   tamaño**, con íconos y nombres, pegada abajo (sobre la raya de inicio del iPhone: unos 22 px del
   borde) para dejar más pantalla a la vista. Se probó achicarla al bajar (solo íconos, volvía a los 0,4 s) y
   se descartó: ganaba 25 px y generaba movimiento constante y casos raros. En computador, barra lateral,

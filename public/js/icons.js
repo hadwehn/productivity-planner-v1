@@ -1,6 +1,8 @@
 // Íconos de línea propios (24×24, trazo 1.7). Se insertan como SVG en línea.
 const P = {
   today: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  // Mes: calendario con la cuadrícula de días (la Semana lleva líneas, como una lista).
+  month: '<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><circle cx="8" cy="13.25" r=".9"/><circle cx="12" cy="13.25" r=".9"/><circle cx="16" cy="13.25" r=".9"/><circle cx="8" cy="16.75" r=".9"/><circle cx="12" cy="16.75" r=".9"/>',
   week: '<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M7.5 13.5h3M7.5 16.5h6"/>',
   habits: '<path d="M12 21c-4.4-2.6-8-6-8-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8 2.8C20 15 16.4 18.4 12 21Z"/>',
   journal: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v16H6.5A1.5 1.5 0 0 0 5 20.5v-16Z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19M9 7.5h5"/>',
