@@ -93,8 +93,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   pulgar; los horizontes juntos, del más cercano al más lejano). En computador, de arriba abajo: Hoy,
   Semana, Mes, Hábitos, Diario. Internamente las pestañas son `today`, `week`, `month`, `habits`,
   `journal` (`TABS` en `render.js`; `planView`/`monthPage` en `views/week.js`); ya no existe `weekMode`.
-  Pendiente de decidir: al quitar el selector, Semana y Mes tienen una banda vacía bajo la fecha
-  (la cabecera mantiene la misma altura que Hoy); propuesta: cabecera más baja en esas dos.
+  Al quitar el selector, Semana y Mes quedan con espacio libre bajo la fecha: los fundadores
+  prefirieron mantener **la misma altura de cabecera en las cinco** antes que acortarla en esas dos.
   Antes: Hoy, Plan, Hábitos, Diario. En celular, barra inferior flotante **siempre del mismo
   tamaño**, con íconos y nombres, pegada abajo (sobre la raya de inicio del iPhone: unos 22 px del
   borde) para dejar más pantalla a la vista. Se probó achicarla al bajar (solo íconos, volvía a los 0,4 s) y
