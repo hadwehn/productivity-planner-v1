@@ -3,7 +3,7 @@
 // guardada. Sin conexión (o si la red tarda más de 3 s) se usa la copia. Solo guarda los archivos de
 // la app y la biblioteca de Supabase del CDN; nunca los datos ni las llamadas a la nube (eso lo
 // hace app.js con su propia copia del diario).
-const CACHE = 'focus-app-v2';
+const CACHE = 'focus-app-v3';
 const CDN = 'https://cdn.jsdelivr.net/';
 const SLOW = 3000;
 
@@ -56,8 +56,8 @@ self.addEventListener('push', event => {
   try { data = event.data?.json() || {}; } catch { /* push sin contenido válido */ }
   event.waitUntil(self.registration.showNotification(data.title || 'Focus', {
     body: data.body || '',
-    icon: 'icons/estoico-productivity-icon.png',
-    badge: 'icons/estoico-productivity-icon.png',
+    icon: 'icons/focus-pino-192.png',
+    badge: 'icons/focus-insignia-96.png',
     tag: data.tag || data.key || 'focus', // la nueva reemplaza a la anterior del mismo tipo
     data: { url: data.url || './index.html', key: data.key || '' },
   }));

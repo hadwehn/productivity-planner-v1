@@ -5,21 +5,23 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Focus">
-    <link rel="apple-touch-icon" sizes="180x180" href="icons/estoico-productivity-icon.png?v=3">
-    <link rel="icon" type="image/png" href="icons/estoico-productivity-icon.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/focus-pino-180.png?v=1">
+    <link rel="icon" type="image/png" href="icons/focus-pino-192.png?v=1">
     <link rel="manifest" href="manifest.json">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
     <meta name="theme-color" content="#F4F1EB">
     <title>Focus by estoico.</title>
     <script src="theme-init.js"></script>
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <!-- Los textos llevan su versión en inglés en data-en (ver js/i18n.js). -->
 <section id="access" class="access-shell" aria-labelledby="access-title">
  <div class="access-intro">
-  <div class="access-brand"><strong class="access-product-name">FOCUS</strong><span class="access-by">by<span class="access-logo"><img class="access-wordmark wordmark-light" src="icons/estoico-icon.png?v=3" width="240" height="80" alt="estoico." decoding="async"><img class="access-wordmark wordmark-dark" src="icons/estoico-icon-dark.png?v=1" width="240" height="80" alt="estoico." decoding="async"></span></span></div>
+  <!-- Marca: Focus (el anillo y el nombre) es lo principal; «by estoico.» firma debajo (ver docs/marca.md). -->
+  <div class="brand access-brand" role="img" aria-label="Focus by estoico."><span class="brand-main"><svg class="brand-ring" viewBox="17 17 66 66" aria-hidden="true"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><strong class="brand-name">focus</strong></span><span class="brand-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div>
   <p class="access-eyebrow" data-en="A space for you">Un espacio para ti</p>
   <h1 data-en="One day <br><em>at a time.</em>">Un día <br><em>a la vez.</em></h1>
   <p class="access-lead" data-en="Make room for what matters. <br>The quality of your life depends on your habits.">Haz espacio para lo que importa. <br>La calidad de tu vida depende de tus hábitos.</p>
@@ -101,7 +103,7 @@
     </div>
    </div>
    <details class="field fold" data-fold="type"><summary><span class="fold-name" data-en="Typography">Tipografía</span><span class="fold-val" id="fold-type"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body">
-    <p class="field-hint" data-en="Try how the app’s text looks. “FOCUS” stays the same.">Prueba cómo se ven los textos de la app. «FOCUS» no cambia.</p>
+    <p class="field-hint" data-en="Try how the app’s text looks. The “focus” logo stays the same.">Prueba cómo se ven los textos de la app. El logo «focus» no cambia.</p>
     <div class="type-options" role="radiogroup" aria-label="Tipografía" data-en-label="Typography">
      <button type="button" role="radio" class="type-opt" data-a="typestyle" data-k="current"><span class="ty-prev ty-current" aria-hidden="true"><b>Buenas tardes</b><span class="ty-ui">COMPRAR PAN</span><i>Lo que importa, hoy.</i></span><span class="bn-text"><strong data-en="Current">Actual</strong><small data-en="Outfit for titles, the system font for the rest.">Outfit en títulos, la del sistema en el resto.</small></span></button>
      <button type="button" role="radio" class="type-opt" data-a="typestyle" data-k="editorial"><span class="ty-prev ty-editorial" aria-hidden="true"><b>Buenas tardes</b><span class="ty-ui">COMPRAR PAN</span><i>Lo que importa, hoy.</i></span><span class="bn-text"><strong data-en="Editorial">Editorial</strong><small data-en="A reading serif (like the logo) and a clear sans. Recommended.">Serif de lectura (como el logo) y una sin serifa clara. Recomendada.</small></span></button>

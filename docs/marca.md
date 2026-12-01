@@ -1,0 +1,78 @@
+# Marca: Focus by estoico.
+
+## Arquitectura
+
+- **estoico.** es la marca madre: la empresa y el sello de todos los productos que vengan.
+- **Focus** es el primer producto (esta app) y es lo que se muestra primero. estoico. firma debajo:
+  «focus / by estoico.».
+- Cada producto futuro tendrá su propio símbolo y su color de punto; estoico. se mantiene igual.
+
+## El símbolo de Focus: el anillo
+
+Un círculo casi cerrado con un punto en la abertura. Es el ciclo del día que propone la app:
+empiezas con intención, eliges tu foco y cierras el día con una reflexión. El punto es el final de
+la frase, el mismo de «estoico.», y conversa con la celebración de la app (un anillo que se cierra
+sobre el ✓).
+
+- Geometría (caja de 100): arco de radio 28 y trazo 10 con puntas redondas, abierto arriba a la
+  derecha (de −80° a −10°); punto de radio 6,5 en (69,8; 30,2). Ruta: `marca/herramientas/generar.py`.
+- No cerrar el anillo, no girarlo, no cambiar el punto de lugar ni ponerle sombras o degradados.
+- El punto siempre en el color de acento del fondo (ver tabla); el anillo, en la tinta.
+
+## Logos
+
+| Archivo | Uso |
+|---|---|
+| `marca/logo/focus-by-estoico-*.svg/png` | Logo completo: anillo + «focus» + «by estoico.». Lo principal. |
+| `marca/simbolo/focus-anillo-*.svg/png` | Solo el anillo (fondo transparente): avatar, favicon, sellos. |
+| `marca/icono/focus-icono-*.svg/png` | Ícono de la app (cuadrado; el sistema redondea). `-redondeado` para presentaciones. |
+| `marca/logo/estoico-*.svg/png` | estoico. sola (todo en tinta): web de la empresa, documentos. |
+| `marca/logo/estoico-punto-focus-*.svg/png` | estoico. con el punto de Focus: cuando firma el producto. |
+
+Cada uno en tres versiones: **papel** (para fondos claros), **pino** (sobre verde) y **noche** (para
+fondos oscuros). Los `-con-fondo` traen el fondo pintado.
+
+## estoico.
+
+- Cormorant Garamond (serif clásica). **«estoi» en peso 500 y color suave; «co.» en 700 y color
+  tinta**: el énfasis va en «co.» (de *company*). Siempre en minúsculas.
+- El punto: en tinta cuando estoico. va sola; en el color del producto cuando lo firma.
+- Sin azul (el logo antiguo lo usaba; se retiró para que la marca converse con la app).
+
+## Colores
+
+| Fondo | Fondo | Tinta (anillo, «focus», «co») | Suave («estoi», «by») | Punto |
+|---|---|---|---|---|
+| Papel | `#F4F1EB` | `#1E2321` | `#7A766C` | bronce `#8C6124` |
+| Pino | `#2F5D4E` | `#F4F1EB` | `#A9C2B5` | bronce claro `#E2B567` |
+| Noche | `#111413` | `#ECE8E1` | `#8C908A` | amarillo `#F2C94C` |
+
+Son los mismos de la app (`:root` en `public/styles.css`): verde pino para la acción, bronce para el
+foco, y negro con amarillo en oscuro.
+
+## Tipografía
+
+- «focus»: **Outfit** liviana (300), en minúsculas.
+- «estoico.»: **Cormorant Garamond** (500 y 700).
+- «by»: Outfit 300, en el color suave.
+- Ambas con licencia OFL, incluidas en `public/fonts/`.
+
+## En la app
+
+- Pantalla de acceso y barra lateral del computador: `.brand` (HTML + SVG en `index.html` y
+  `renderNav` en `render.js`); todo se escala con `--brand-size` y sigue al tema claro u oscuro.
+- Ícono: `public/icons/focus-pino-*.png` en modo claro y `focus-noche-*.png` en oscuro
+  (`theme-init.js` y `applyTheme` en `ui.js`); el manifiesto usa pino. Notificaciones: ícono pino e
+  insignia `focus-insignia-96.png` (silueta blanca).
+
+## Regenerar los archivos
+
+```bash
+pip install fonttools brotli uharfbuzz
+python3 marca/herramientas/generar.py
+node marca/herramientas/rasterizar.mjs
+```
+
+`generar.py` escribe los SVG con el texto convertido en trazos (no dependen de tener las fuentes) y
+`rasterizar.mjs` los pasa a PNG (logos al doble, íconos a 1024 px) y crea los íconos de
+`public/icons/`.

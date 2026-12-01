@@ -140,8 +140,11 @@ export function applyTheme(pref = storedAppearance()) {
   const meta = $('meta[name="theme-color"]');
   if (meta) meta.content = dark ? '#111413' : '#F4F1EB';
   // Mismo cambio de ícono que hace theme-init.js al cargar (pestaña del navegador y «Añadir a inicio»).
-  const icon = dark ? 'icons/estoico-productivity-icon-dark.png?v=1' : 'icons/estoico-productivity-icon.png?v=3';
-  document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => { if (l.getAttribute('href') !== icon) l.setAttribute('href', icon); });
+  const icon = dark ? 'icons/focus-noche-192.png?v=1' : 'icons/focus-pino-192.png?v=1';
+  document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => {
+    const href = l.rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon;
+    if (l.getAttribute('href') !== href) l.setAttribute('href', href);
+  });
 }
 media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyTheme('auto'); });
 

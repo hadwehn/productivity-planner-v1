@@ -62,6 +62,7 @@ HTML + CSS + JavaScript sin framework ni compilación. Módulos ES en `public/js
 | `supabase/functions/send-reminders/index.ts` | Edge Function (un solo archivo): reglas, cifrado Web Push y envío; la llama pg_cron cada 5 min. |
 | `sql/02-recordatorios.sql`, `sql/03-…` | Tablas `push_subscriptions` y `notification_log`, sus RPC, y el reloj (pg_cron). |
 | `public/herramientas/claves.html` | Genera las claves VAPID y el `CRON_SECRET` en el navegador. |
+| `marca/` | Logos, símbolo e íconos (SVG y PNG) y los scripts que los generan (`marca/herramientas/`). Guía en `docs/marca.md`. |
 
 ### Datos (`state.js`)
 
@@ -428,11 +429,18 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   fundadores prefirieron no intervenir. La barra ˄ ˅ OK sobre el teclado la pone Safari y no se puede
   quitar en la web: quitarla al llegar a la App Store (en Capacitor,
   `Keyboard.setAccessoryBarVisible({ isVisible: false })`).
-- Marca en la barra lateral del computador y en la pantalla de acceso: «FOCUS» grande (el nombre de la
-  app) y debajo, más chico, «by estoico.» con el logo (antes el logo grande con «FOCUS» chico). «FOCUS»
-  va en **Outfit liviana** (300), elegida por los fundadores entre unas 20 fuentes: sin serifa, contrasta
-  con el logo serif. Va incluida en la app (`public/fonts/outfit-latin.woff2`, variable 300–600,
-  licencia OFL) porque la política de seguridad de `vercel.json` solo permite fuentes propias.
+- **Marca** (guía completa en `docs/marca.md`; archivos en `marca/`): **estoico.** es la marca madre
+  (habrá más productos) y **Focus** es el producto, que va primero. Símbolo de Focus: **el anillo**, un
+  círculo casi cerrado con el punto en la abertura (el día que se cierra; el punto es el de «estoico.»,
+  y conversa con la celebración del anillo que se cierra). Logo: anillo + «focus» en minúsculas, en
+  **Outfit liviana** (300, elegida entre unas 20 fuentes), y debajo, más chico, «by estoico.». Antes:
+  «FOCUS» en mayúsculas con la imagen del logo antiguo (azul). «estoico.» va en Cormorant Garamond con
+  **«estoi» suave y «co.» fuerte** (el énfasis en «co.», de *company*); el punto toma el color del
+  producto que firma (bronce en Focus; amarillo en oscuro) y va en tinta cuando estoico. va sola. Sin
+  azul. Tres fondos: **papel, pino y noche**. Ícono de la app: pino en modo claro y noche en oscuro
+  (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
+  `--brand-size`), no imagen: sigue al tema solo. Fuentes incluidas en `public/fonts/` porque la
+  política de seguridad de `vercel.json` solo permite fuentes propias.
 - Se probó una foto de fondo en la pantalla de inicio del celular y se descartó.
 - Se probó tapar la app con «Pon el celular en vertical» al girar el celular y se descartó: la app gira.
 

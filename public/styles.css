@@ -1,9 +1,9 @@
 /* =========================================================================
-   Diario de productividad · Estoico.
+   Focus by estoico.
    Paleta «piedra y pino»: fondo cálido de piedra, tinta profunda, verde pino
    para la acción y bronce solo para lo que merece foco (tareas ★ y rachas).
    ========================================================================= */
-/* Outfit (licencia OFL en fonts/), la fuente de «FOCUS»: también va en títulos, nombres de tarjetas y
+/* Outfit (licencia OFL en fonts/), la fuente de «focus» (el nombre en la marca): también va en títulos, nombres de tarjetas y
    cifras (--display). Lo que se lee con calma (la frase del día, lo escrito en los rituales, el
    Diario) sigue en serif cursiva. Va incluida en la app: la política de seguridad del sitio solo
    permite fuentes propias. */
@@ -725,19 +725,25 @@ html:has(dialog[open]) #back-now { display: none; }
 .cloud-alert p { font-size: calc(14px * var(--ts)); color: var(--ink-2); }
 .cloud-alert .btn { margin-top: 8px; }
 
+/* ===== Marca ===== (ver docs/marca.md)
+   Focus es lo principal: el anillo (un día que se cierra; el punto en la abertura) y «focus» en Outfit
+   liviana, en minúsculas como «estoico.». Debajo firma la marca madre, «by estoico.», en su serif:
+   «estoi» suave y «co.» fuerte; el punto lleva el color del producto (bronce; amarillo en oscuro).
+   Todo sale de --brand-size (alto de «focus»), así se usa igual en el acceso y en la barra lateral. */
+.brand { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--brand-size) * .16); --brand-size: 40px; }
+.brand-main { display: flex; align-items: center; gap: calc(var(--brand-size) * .26); }
+.brand-ring { width: calc(var(--brand-size) * .9); height: calc(var(--brand-size) * .9); flex: none; overflow: visible; }
+.brand-ring path { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
+.brand-ring circle { fill: var(--gold); }
+.brand-name { font: 300 var(--brand-size)/.8 var(--brand); letter-spacing: -.01em; color: var(--ink); padding-bottom: calc(var(--brand-size) * .1); }
+.brand-by { font: 300 calc(var(--brand-size) * .34)/1 var(--brand); color: var(--mute); padding-left: calc(var(--brand-size) * 1.16); white-space: nowrap; }
+.estoico { font: 500 calc(var(--brand-size) * .46)/1 "Cormorant Garamond", Georgia, serif; color: var(--mute); letter-spacing: .005em; }
+.estoico b { font-weight: 700; color: var(--ink); }
+.estoico i { font-style: normal; font-weight: 700; color: var(--gold); }
+
 /* ===== Acceso ===== */
 .access-shell { min-height: 100svh; width: min(100%, 980px); margin: auto; padding: 56px 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
-.access-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 48px; }
-/* «FOCUS» grande (nombre de la app) y debajo «by estoico.», más chico, con el logo (como en la barra
-   lateral). La imagen del logo trae márgenes transparentes: los márgenes negativos la recortan. */
-.access-by { display: flex; align-items: center; gap: 7px; font-size: calc(15px * var(--ts)); color: var(--mute); padding-left: 2px; }
-.access-logo { display: flex; }
-.access-wordmark { width: 118px; height: auto; margin: -9.4px -14.5px -10.9px -13.7px; }
-/* En oscuro, logo con letras claras y «co.» en amarillo (el color secundario de ese modo). */
-.wordmark-dark { display: none; }
-:root[data-appearance="dark"] .wordmark-light { display: none; }
-:root[data-appearance="dark"] .wordmark-dark { display: block; }
-.access-product-name { font: 300 clamp(38px, 5vw, 48px)/1 var(--brand); letter-spacing: .12em; color: var(--ink); }
+.access-brand { margin-bottom: 48px; --brand-size: clamp(44px, 5.4vw, 54px); }
 .access-eyebrow { font-size: calc(12px * var(--ts)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin: 0 0 14px; }
 .access-intro h1 { font: 300 58px/1.06 var(--display); letter-spacing: -.01em; margin: 0 0 20px; }
 .access-intro h1 em { color: var(--acc); font-family: var(--serif); font-weight: 400; }
@@ -861,16 +867,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   nav.tabbar button[data-k="week"] { order: 2; }
   nav.tabbar button[data-k="habits"] { order: 3; }
   nav.tabbar button[data-k="journal"] { order: 4; }
-  /* «FOCUS» grande (nombre de la app) y debajo «by estoico.», más chico, con el logo. La imagen del
-     logo trae márgenes transparentes: los márgenes negativos la recortan a lo que se ve. */
-  .nav-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; order: 0; padding: 0 6px 24px; }
-  .nav-brand strong { font: 300 30px/1 var(--brand); letter-spacing: .12em; color: var(--ink); }
-  .nav-by { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mute); padding-left: 2px; }
-  .nav-logo { display: flex; }
-  .nav-brand img { width: 84px; height: auto; margin: -6.7px -10.3px -7.8px -9.7px; }
-  .nav-brand .wordmark-dark { display: none; }
-  :root[data-appearance="dark"] .nav-brand .wordmark-light { display: none; }
-  :root[data-appearance="dark"] .nav-brand .wordmark-dark { display: block; }
+  .nav-brand { display: flex; order: 0; padding: 0 6px 24px; --brand-size: 34px; }
   nav.tabbar .nav-help { display: flex; order: 9; font-size: calc(13px * var(--ts)); font-weight: 500; }
   nav.tabbar .nav-settings { order: 8; margin-top: auto; position: relative; }
   nav.tabbar .nav-settings .icon { stroke-linejoin: miter; stroke-miterlimit: 4; }
@@ -1192,7 +1189,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 /* ===== Tipografía (Ajustes › Tipografía; `data-type` en <html>, cfg.typeStyle) ===== */
 /* Cada estilo cambia solo tres papeles: --display (títulos, nombres de tarjetas, cifras), --sans (la
    interfaz: tareas, etiquetas, botones, texto) y --serif (lo que se lee con calma: la frase del día y
-   lo escrito). «FOCUS» (--brand) queda siempre en Outfit. La actual: Outfit + sistema + serif del sistema. */
+   lo escrito). «focus» (--brand) queda siempre en Outfit. La actual: Outfit + sistema + serif del sistema. */
 :root { --ty-ui: var(--display); } /* nombres de la barra, fecha bajo el título y franja de días */
 nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill span, .day-pill b { font-family: var(--ty-ui); }
 
@@ -1203,7 +1200,7 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 :root[data-type="editorial"] .ritual-text strong, :root[data-type="editorial"] .sheet-head h2, :root[data-type="editorial"] .entry-head strong, :root[data-type="editorial"] .empty-state h3 { font-weight: 500; letter-spacing: -.005em; }
 :root[data-type="editorial"] .subtitle .period, :root[data-type="editorial"] .plan-range b { font-weight: 600; }
 
-/* Geométrica: Outfit en todo (una sola familia, la del logo «FOCUS»); serif solo en lo escrito. */
+/* Geométrica: Outfit en todo (una sola familia, la del logo «focus»); serif solo en lo escrito. */
 :root[data-type="geometric"] { --display: "Outfit", system-ui, sans-serif; --sans: "Outfit", -apple-system, system-ui, sans-serif; --serif: "Newsreader", "Iowan Old Style", Georgia, serif; }
 :root[data-type="geometric"] .label, :root[data-type="geometric"] .quote figcaption { font-weight: 600; letter-spacing: .1em; }
 
