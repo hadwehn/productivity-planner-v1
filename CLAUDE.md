@@ -437,7 +437,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   «FOCUS» en mayúsculas con la imagen del logo antiguo (azul). «estoico.» va en Cormorant Garamond con
   **«estoi» suave y «co.» fuerte** (el énfasis en «co.», de *company*); el punto toma el color del
   producto que firma (bronce en Focus; amarillo en oscuro) y va en tinta cuando estoico. va sola. Sin
-  azul. Tres fondos: **papel, pino y noche**. Ícono de la app: pino en modo claro y noche en oscuro
+  azul. Tres fondos: **papel, pino y noche**. Ícono de la app: papel en modo claro (antes pino; los fundadores prefirieron papel) y noche en oscuro
   (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
   `--brand-size`), no imagen: sigue al tema solo. Fuentes incluidas en `public/fonts/` porque la
   política de seguridad de `vercel.json` solo permite fuentes propias.

@@ -244,7 +244,7 @@ self.addEventListener('push', event => {
   const title = data.title || 'Focus';
   event.waitUntil(self.registration.showNotification(title, {
     body: data.body || '',
-    icon: 'icons/focus-pino-192.png',
+    icon: 'icons/focus-papel-192.png',
     badge: 'icons/focus-insignia-96.png',
     tag: data.tag || data.key,          // la nueva reemplaza a la vieja del mismo tipo
     data: { url: data.url || './index.html', key: data.key },

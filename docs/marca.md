@@ -61,8 +61,8 @@ foco, y negro con amarillo en oscuro.
 
 - Pantalla de acceso y barra lateral del computador: `.brand` (HTML + SVG en `index.html` y
   `renderNav` en `render.js`); todo se escala con `--brand-size` y sigue al tema claro u oscuro.
-- Ícono: `public/icons/focus-pino-*.png` en modo claro y `focus-noche-*.png` en oscuro
-  (`theme-init.js` y `applyTheme` en `ui.js`); el manifiesto usa pino. Notificaciones: ícono pino e
+- Ícono: `public/icons/focus-papel-*.png` en modo claro y `focus-noche-*.png` en oscuro
+  (`theme-init.js` y `applyTheme` en `ui.js`); el manifiesto usa papel. Notificaciones: ícono papel e
   insignia `focus-insignia-96.png` (silueta blanca).
 
 ## Regenerar los archivos

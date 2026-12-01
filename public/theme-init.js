@@ -10,7 +10,7 @@
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#111413' : '#F4F1EB');
   // El ícono sigue a la apariencia: pino en claro y noche (punto amarillo) en oscuro.
-  var icon = dark ? 'icons/focus-noche-192.png?v=1' : 'icons/focus-pino-192.png?v=1';
+  var icon = dark ? 'icons/focus-noche-192.png?v=2' : 'icons/focus-papel-192.png?v=2';
   var links = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
   for (var i = 0; i < links.length; i++) links[i].setAttribute('href', links[i].rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon);
 })();
