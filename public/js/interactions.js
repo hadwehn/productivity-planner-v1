@@ -901,6 +901,36 @@ function backNowDrag() {
   document.addEventListener('contextmenu', e => { if (e.target.closest('#back-now')) e.preventDefault(); });
 }
 
+// ——— Mes: mantener presionado un día abre «Nuevo evento» en ese día ———
+// Como en los calendarios del celular. Un toque solo elige el día; moverse antes de tiempo (deslizar
+// el mes o la página) no hace nada. Los días ya cerrados del registro no aceptan eventos.
+const PRESS_MS = 450;
+function calendarPress() {
+  let press = null, swallow = false;
+  const cancel = () => { if (press) clearTimeout(press.timer); press = null; };
+  document.addEventListener('pointerdown', e => {
+    const day = e.target.closest?.('.cal-day[data-k]');
+    if (!day || e.button > 0 || !canEdit() || day.tabIndex === -1) return;
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    press.timer = setTimeout(() => {
+      press = null;
+      const k = day.dataset.k;
+      if (isLockedDay(k)) return;
+      swallow = true;
+      setTimeout(() => { swallow = false; }, 600);
+      navigator.vibrate?.(10);
+      U.calDay = k;
+      render();
+      eventEditor(k);
+    }, PRESS_MS);
+  });
+  document.addEventListener('pointermove', e => { if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancel(); });
+  document.addEventListener('pointerup', cancel);
+  document.addEventListener('pointercancel', cancel);
+  window.addEventListener('click', e => { if (swallow && e.target.closest?.('.cal-day')) { e.preventDefault(); e.stopPropagation(); swallow = false; } }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest?.('.cal-day')) e.preventDefault(); });
+}
+
 export function initInteractions(isReady) {
   canEdit = isReady;
   initBackSwipe();
@@ -915,6 +945,7 @@ export function initInteractions(isReady) {
   swipeZones();
   swipeRows();
   backNowDrag();
+  calendarPress();
   sortable({ handle: '.task[data-sort]', item: '.task[data-task]', key: el => +el.dataset.task, onDrop: (a, b) => { if (!isLockedDay(U.date) && reorderTask(U.date, a, b)) render(); } });
   // Hábitos: se reordenan solo en la ventana «Reordenar» (arrastre propio, ver orderDrag en sheets.js).
 }

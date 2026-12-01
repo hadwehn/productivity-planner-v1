@@ -131,7 +131,24 @@ function cloudStatus(kind, error) {
 }
 
 // ——— Acceso ———
+// ——— Pantalla de carga ———
+// Se ve al abrir, con «focus.» animado, hasta que se sabe qué mostrar (el diario o el acceso). Queda al
+// menos ~1,1 s desde que se abrió la página, lo justo para que la palabra se escriba entera: si se
+// fuera al instante (con la copia del dispositivo abre muy rápido) sería solo un parpadeo.
+const SPLASH_MIN = 1100;
+function hideSplash() {
+  const el = $('#splash');
+  if (!el || el.classList.contains('gone')) return;
+  const wait = Math.max(0, SPLASH_MIN - performance.now());
+  setTimeout(() => {
+    el.classList.add('gone');
+    el.addEventListener('transitionend', () => el.remove(), { once: true });
+    setTimeout(() => el.remove(), 600);
+  }, wait);
+}
+
 function setAccessStage(stage) {
+  if (stage !== 'loading') hideSplash();
   $('#access').dataset.error = 'false';
   const code = stage === 'code', loading = stage === 'loading';
   $('#access-title').textContent = loading ? tr('Recuperando tu diario…', 'Getting your journal…') : code ? tr('Revisa tu correo.', 'Check your email.') : tr('Tu diario te espera.', 'Your journal is waiting.');
@@ -264,6 +281,7 @@ function startPlanner(store, user, generation, fromCloud) {
   renderNav();
   $('#access').hidden = true;
   $('#planner').hidden = false;
+  hideSplash();
   setReady(true);
   openRitualForNow();
   render(true);

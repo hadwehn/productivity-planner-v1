@@ -14,7 +14,7 @@ import { S } from './state.js';
 const VIEWS = { today: todayView, week: planView, month: monthPage, habits: habitsView, journal: journalView };
 // En el celular la barra va de derecha (Hoy, junto al pulgar) a izquierda: los horizontes de tiempo
 // quedan juntos y en orden, del más cercano al más lejano. En el computador, al revés (ver styles.css).
-export const TABS = () => [['journal', tr('Diario', 'Journal')], ['habits', tr('Hábitos', 'Habits')], ['month', tr('Mes', 'Month')], ['week', tr('Semana', 'Week')], ['today', tr('Hoy', 'Today')]];
+export const TABS = () => [['habits', tr('Hábitos', 'Habits')], ['journal', tr('Diario', 'Journal')], ['month', tr('Mes', 'Month')], ['week', tr('Semana', 'Week')], ['today', tr('Hoy', 'Today')]];
 
 // Los campos crecen con su texto. Si cambia el ancho (rotación, barra de desplazamiento, ventana),
 // el texto vuelve a repartirse en líneas y hay que recalcular la altura.
@@ -74,6 +74,7 @@ export function renderNav() {
   // derecha (una tuerca sola se veía suelta); en el celular sigue la tuerca de la cabecera.
   // Marca: el anillo y «focus» (el producto) grandes; debajo, más chico, «by estoico.» (la marca madre).
   $('#nav').innerHTML = `<div class="brand nav-brand" aria-hidden="true"><span class="brand-main"><svg class="brand-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><strong class="brand-name">focus</strong></span><span class="brand-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div>`
+    + '<i class="tab-pill" aria-hidden="true"></i>'
     + TABS().map(([k, label]) => `<button data-a="go" data-k="${k}">${icon(k)}<span>${label}</span></button>`).join('')
     + `<button class="nav-help nav-settings" data-a="settings">${icon('settings')}<span>${tr('Ajustes', 'Settings')}</span><i class="sync-dot" aria-hidden="true"></i></button>`
     + `<button class="nav-help" data-a="shortcuts">${icon('keyboard')}<span>${tr('Atajos de teclado', 'Keyboard shortcuts')}</span><kbd>?</kbd></button>`;
@@ -153,6 +154,7 @@ export function render(toTop = false) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-current', on ? 'page' : 'false');
   });
+  placeTabPill();
   navDots();
   drawBackButton(view);
   fitHead(view);
@@ -304,3 +306,22 @@ export function renderMoving() {
     el.addEventListener('transitionend', () => { el.style.transition = ''; }, { once: true });
   }
 }
+
+/**
+ * La sombra de la sección activa es una sola pieza que se desliza de una sección a otra (como en
+ * WhatsApp), también al pasar el pulgar por la barra (tabSlide). Se mide sobre el botón activo; la
+ * primera vez (o tras redibujar la barra) aparece sin animación.
+ */
+export function placeTabPill() {
+  const pill = $('#nav .tab-pill'), on = $('#nav button.on');
+  if (!pill) return;
+  if (!on || !on.offsetWidth) { pill.style.opacity = '0'; return; }
+  const first = !pill.dataset.placed;
+  if (first) pill.style.transition = 'none';
+  pill.style.opacity = '1';
+  pill.style.width = `${on.offsetWidth}px`;
+  pill.style.height = `${on.offsetHeight}px`;
+  pill.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+  if (first) { pill.getBoundingClientRect(); pill.style.transition = ''; pill.dataset.placed = '1'; }
+}
+if (typeof window !== 'undefined') window.addEventListener('resize', () => { const p = $('#nav .tab-pill'); if (p) { delete p.dataset.placed; placeTabPill(); } });

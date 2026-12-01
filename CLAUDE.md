@@ -87,13 +87,16 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 ## Decisiones ya tomadas (no deshacer sin conversarlo)
 
 **Navegación y cabeceras**
-- Íconos de Mes y Semana: **cuadrícula** (Mes) y **tres columnas** (Semana), como Google Calendar. Antes
-  eran el mismo calendario con un detalle distinto adentro y en la barra no se distinguían.
+- Íconos de Mes y Semana: **cuadrícula** (Mes) y **calendario con un 7** (Semana). Antes eran el mismo
+  calendario con un detalle distinto adentro y en la barra no se distinguían; se probó Semana como tres
+  columnas (estilo Google Calendar) y los fundadores eligieron el 7.
+- La sombra de la sección activa es **una sola pieza que se desliza** de una sección a otra, como en
+  WhatsApp, también al pasar el pulgar por la barra (`placeTabPill` en `render.js`, `.tab-pill`).
 - Pestañas (5): **Hoy, Semana, Mes, Hábitos, Diario**. Antes eran 4 con «Plan» y un selector «Semana |
   Mes»; se separaron para que cada horizonte de tiempo esté a un toque (el mes quedaba escondido).
-  En el celular la barra va de derecha a izquierda: Diario · Hábitos · Mes · Semana · Hoy (Hoy junto al
-  pulgar; los horizontes juntos, del más cercano al más lejano). En computador, de arriba abajo: Hoy,
-  Semana, Mes, Hábitos, Diario. Internamente las pestañas son `today`, `week`, `month`, `habits`,
+  En el celular la barra va de izquierda a derecha: Hábitos · Diario · Mes · Semana · Hoy (Hoy junto al
+  pulgar; los horizontes juntos, del más cercano al más lejano; Diario y Hábitos se intercambiaron a
+  pedido de los fundadores). En computador, de arriba abajo: Hoy, Semana, Mes, Diario, Hábitos. Internamente las pestañas son `today`, `week`, `month`, `habits`,
   `journal` (`TABS` en `render.js`; `planView`/`monthPage` en `views/week.js`); ya no existe `weekMode`.
   Al quitar el selector, Semana y Mes quedan con espacio libre bajo la fecha: los fundadores
   prefirieron mantener **la misma altura de cabecera en las cinco** antes que acortarla en esas dos.
@@ -364,6 +367,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   mismo botón ancho de Empieza/Cierra tu día y de la semana (se probó uno chico y no era uniforme).
   Abiertos con «Completar» o «Editar», una ✕ a la izquierda sale sin guardar y deja todo como estaba
   (`U.monthSnap`, `monthcancel`): sin ella, quien abría solo para mirar no podía salir.
+- Mes: **mantener presionado un día** (~0,45 s) abre «Nuevo evento» en ese día, como en los calendarios
+  del celular; un toque solo lo elige y moverse antes cancela (`calendarPress` en `interactions.js`).
+  Bajo el calendario, **«+ Evento» va a la izquierda** y «Abrir día» a la derecha (el evento se usa más).
 - Calendario del mes: arriba, dentro de la tarjeta, el mes en mayúsculas grande y centrado («NOVIEMBRE
   2026»); se desliza con el mes. Los días con eventos llevan puntos de 6 px (uno por evento, hasta 3, del color
   de su área); el número va normal (se probó en negrita y se descartó: bastan los puntos). Se probó teñir el día, franjas para eventos de varios días y
@@ -466,6 +472,13 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
   `--brand-size`), no imagen: sigue al tema solo. Fuentes incluidas en `public/fonts/` porque la
   política de seguridad de `vercel.json` solo permite fuentes propias.
+- **Pantalla de carga** (`#splash` en `index.html`, «Pantalla de carga» en `styles.css`, `hideSplash` en
+  `app.js`): al abrir, el fondo del tema y «focus.» al centro (punto en el acento, «by estoico.» debajo),
+  según la animación que pasaron los fundadores en video: la palabra se recoge en «f.», vuelve a
+  escribirse letra por letra (el punto se corre con cada una) y aparece «by estoico.»; ciclo de 4 s que
+  empieza en «f.». Está en el HTML para verse desde el primer instante y queda al menos ~1,1 s (lo justo
+  para que la palabra se escriba): con la copia del dispositivo la app abre tan rápido que si no sería un
+  parpadeo. Luego se desvanece. Con «reducir movimiento», quieta.
 - Se probó una foto de fondo en la pantalla de inicio del celular y se descartó.
 - Se probó tapar la app con «Pon el celular en vertical» al girar el celular y se descartó: la app gira.
 

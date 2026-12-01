@@ -469,7 +469,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
    cambia los espacios entre tarjetas). */
 .cal-month { margin: 2px 0 14px; text-align: center; font-size: calc(15px * var(--ts)); font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 .cal .wd { font-size: calc(11px * var(--ts)); font-weight: 600; color: var(--mute); padding-bottom: 4px; }
-.cal-day { position: relative; aspect-ratio: 1; border-radius: 12px; font-size: calc(15px * var(--ts)); font-variant-numeric: tabular-nums; display: grid; place-items: center; }
+.cal-day { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; position: relative; aspect-ratio: 1; border-radius: 12px; font-size: calc(15px * var(--ts)); font-variant-numeric: tabular-nums; display: grid; place-items: center; }
 .cal-day.today { color: var(--acc); font-weight: 700; }
 .cal-day.on { background: var(--ink); color: var(--bg); }
 /* Días con eventos: número en negrita y puntos más grandes (uno por evento, hasta 3, del color de su área). */
@@ -577,7 +577,10 @@ nav.tabbar button .icon { width: 23px; height: 23px; }
 /* Punto de aviso (ver navDots en render.js): sobre el ícono, en el color de acción. */
 nav.tabbar button { position: relative; }
 nav.tabbar button.has-dot::after { content: ""; position: absolute; top: 4px; left: calc(50% + 17px); width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 2px var(--surface); }
-nav.tabbar button.on { color: var(--ink); background: var(--sunken); }
+nav.tabbar button.on { color: var(--ink); }
+/* La sombra de la sección activa: una sola pieza que se desliza entre secciones (placeTabPill). */
+nav.tabbar .tab-pill { position: absolute; left: 0; top: 0; border-radius: 18px; background: var(--sunken); pointer-events: none; transition: transform .32s cubic-bezier(.3, .9, .3, 1), width .32s cubic-bezier(.3, .9, .3, 1), height .32s; }
+@media (prefers-reduced-motion: reduce) { nav.tabbar .tab-pill { transition: none; } }
 /* La barra queda siempre igual, con íconos y nombres (se probó achicarla al bajar y se descartó). */
 nav.tabbar button span { display: block; }
 /* Nombres de las secciones en Outfit, como los títulos (el alto de la barra no cambia). */
@@ -881,12 +884,13 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   nav.tabbar button.has-dot::after { top: 50%; left: auto; right: 14px; transform: translateY(-50%); }
   nav.tabbar button .icon { width: 21px; height: 21px; }
   nav.tabbar button:hover { color: var(--ink); background: color-mix(in srgb, var(--sunken) 60%, transparent); }
-  nav.tabbar button.on { background: var(--sunken); }
+  nav.tabbar .tab-pill { border-radius: 12px; }
+  nav.tabbar button.on:hover { background: transparent; }
   nav.tabbar button[data-k="today"] { order: 1; }
   nav.tabbar button[data-k="week"] { order: 2; }
   nav.tabbar button[data-k="month"] { order: 3; }
-  nav.tabbar button[data-k="habits"] { order: 4; }
-  nav.tabbar button[data-k="journal"] { order: 5; }
+  nav.tabbar button[data-k="journal"] { order: 4; }
+  nav.tabbar button[data-k="habits"] { order: 5; }
   .nav-brand { display: flex; order: 0; padding: 0 6px 24px; --brand-size: 34px; --by-scale: 1.3; } /* «by estoico.» se veía muy chico */
   nav.tabbar .nav-help { display: flex; order: 9; font-size: calc(13px * var(--ts)); font-weight: 500; }
   nav.tabbar .nav-settings { order: 8; margin-top: auto; position: relative; }
@@ -1255,3 +1259,33 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 .ty-classic b { font: 500 16.5px/1.1 "Cormorant SC", Georgia, serif; letter-spacing: .02em; }
 .ty-classic .ty-ui { font-family: "Inter", sans-serif; }
 .ty-classic i { font: italic 14px/1.1 "Cormorant Garamond", Georgia, serif; }
+
+/* ===== Pantalla de carga ===== */
+/* Fondo del tema y «focus.» al centro: la palabra se recoge en «f.», vuelve a escribirse letra por letra
+   (el punto se corre con cada una) y aparece «by estoico.»; se repite mientras carga. Ciclo de 4 s que
+   empieza en «f.», así lo primero que se ve es la palabra escribiéndose. Con «reducir movimiento», quieta. */
+#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); transition: opacity .35s var(--ease); }
+#splash.gone { opacity: 0; pointer-events: none; }
+.splash-logo { --brand-size: 54px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.splash-word { display: flex; align-items: baseline; font: 300 var(--brand-size)/1 var(--brand); letter-spacing: -.01em; color: var(--ink); }
+.splash-word .sl { display: inline-block; overflow: hidden; max-width: 0; opacity: 0; animation: splash-l1 4s linear infinite both; }
+.splash-word .sl:nth-child(3) { animation-name: splash-l2; }
+.splash-word .sl:nth-child(4) { animation-name: splash-l3; }
+.splash-word .sl:nth-child(5) { animation-name: splash-l4; }
+.splash-dot { color: var(--gold); font-weight: 600; }
+.splash-by { font: 400 calc(var(--brand-size) * .3)/1 var(--brand); color: var(--ink-2); white-space: nowrap; opacity: 0; animation: splash-by 4s linear infinite both; }
+.splash-by .estoico { font-size: calc(var(--brand-size) * .4); }
+/* Cada letra aparece 80 ms después de la anterior; al recogerse, todas a la vez. */
+@keyframes splash-l1 { 0%, 7% { max-width: 0; opacity: 0; } 10%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
+@keyframes splash-l2 { 0%, 9% { max-width: 0; opacity: 0; } 12%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
+@keyframes splash-l3 { 0%, 11% { max-width: 0; opacity: 0; } 14%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
+@keyframes splash-l4 { 0%, 13% { max-width: 0; opacity: 0; } 16%, 80% { max-width: .7em; opacity: 1; } 80.5%, 100% { max-width: 0; opacity: 0; } }
+@keyframes splash-by {
+  0%, 15% { opacity: 0; }
+  26%, 80% { opacity: 1; }
+  87%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
+}
+@media (min-width: 1000px) { .splash-logo { --brand-size: 64px; } }

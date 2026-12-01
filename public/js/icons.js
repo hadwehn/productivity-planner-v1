@@ -2,10 +2,10 @@
 const P = {
   today: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   // Mes: calendario con la cuadrícula de días (la Semana lleva líneas, como una lista).
-  // Mes: cuadrícula; Semana: tres columnas (vista de días). Se distinguen por la forma, no por un detalle
-  // interior (antes eran el mismo calendario y en la barra no se diferenciaban). Como Google Calendar.
+  // Mes: cuadrícula; Semana: calendario con un 7 (siete días). Antes eran el mismo calendario con
+  // detalles distintos y en la barra no se diferenciaban; después Semana fue tres columnas.
   month: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M3.5 14.5h17M9.2 4.5v15M14.8 4.5v15"/>',
-  week: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.2 4.5v15M14.8 4.5v15"/>',
+  week: '<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M9.5 13h5l-2.8 5"/>',
   habits: '<path d="M12 21c-4.4-2.6-8-6-8-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8 2.8C20 15 16.4 18.4 12 21Z"/>',
   journal: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v16H6.5A1.5 1.5 0 0 0 5 20.5v-16Z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19M9 7.5h5"/>',
   settings: '<path d="M10.44 4.56 L10.66 1.89 L13.34 1.89 L13.56 4.56 L16.16 5.64 L18.20 3.90 L20.10 5.80 L18.36 7.84 L19.44 10.44 L22.11 10.66 L22.11 13.34 L19.44 13.56 L18.36 16.16 L20.10 18.20 L18.20 20.10 L16.16 18.36 L13.56 19.44 L13.34 22.11 L10.66 22.11 L10.44 19.44 L7.84 18.36 L5.80 20.10 L3.90 18.20 L5.64 16.16 L4.56 13.56 L1.89 13.34 L1.89 10.66 L4.56 10.44 L5.64 7.84 L3.90 5.80 L5.80 3.90 L7.84 5.64Z"/><circle cx="12" cy="12" r="3.2"/>',
