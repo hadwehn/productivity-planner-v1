@@ -7,6 +7,18 @@
   «focus / by estoico.».
 - Cada producto futuro tendrá su propio símbolo y su color de punto; estoico. se mantiene igual.
 
+## Cómo se escribe
+
+| Dónde | Se escribe |
+|---|---|
+| En cualquier texto (app, avisos, notificaciones, correos, redes) | **Focus** (mayúscula inicial, como nombre propio) |
+| Nombre a secas: pestaña del navegador, pantalla de inicio, título de notificaciones | **Focus** |
+| Nombre completo: ficha de tienda, manifiesto, pie de documentos | **Focus by estoico.** |
+| La marca madre, siempre | **estoico.** (minúsculas y con punto, también al inicio de una frase) |
+| Solo dentro del logo dibujado | «focus» en minúsculas |
+
+Nunca «FOCUS» en mayúsculas ni «Estoico». En inglés y español se escribe igual.
+
 ## El símbolo de Focus: el anillo
 
 Un círculo casi cerrado con un punto en la abertura. Es el ciclo del día que propone la app:

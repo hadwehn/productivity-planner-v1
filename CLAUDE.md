@@ -1,4 +1,4 @@
-# estoico. · Focus — guía para trabajar en este repositorio
+# Focus by estoico. — guía para trabajar en este repositorio
 
 Léelo completo al empezar cada sesión. Resume qué es la app, cómo está construida, cómo se trabaja
 y las decisiones ya tomadas (para no deshacerlas ni volver a discutirlas sin motivo).
@@ -403,7 +403,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   fundadores la cambiaron por «Tarjetas»; el valor antiguo `'pills'` se acepta y pasa a `'cards'`.
 - Ajustes › Tipografía (`cfg.typeStyle`; `data-type` en `<html>`; bloque «Tipografía» en `styles.css`):
   cinco estilos para probar, que solo cambian tres papeles (`--display` títulos/tarjetas/cifras,
-  `--sans` interfaz, `--serif` frase y lo escrito); «FOCUS» siempre en Outfit. **Actual** (Outfit +
+  `--sans` interfaz, `--serif` frase y lo escrito); el logo «focus» siempre en Outfit. **Actual** (Outfit +
   sistema + serif del sistema; por defecto), **Editorial** (Newsreader + Inter; recomendada: serif de
   lectura como el logo para la voz, sin serifa clara para la acción), **Geométrica** (Outfit en todo,
   Newsreader en lo escrito), **Contemporánea** (Instrument Serif en títulos y frase, Inter, Newsreader
@@ -422,8 +422,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   cada dispositivo, `localStorage['focus-acento']`, `data-accent` en `<html>`). Si queda mostaza, quitar
   esa opción y el bloque `data-accent="pino"` de `styles.css`. Los colores de las áreas (`--cat*`) y del
   ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
-  de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente de
-  «FOCUS», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo
+  de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente del
+  logo «focus», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo
   escrito en rituales y Diario, «a la vez.» del acceso). Las etiquetas («TAREAS», «AGENDA»…) siguen en
   la fuente del sistema, iguales a las tareas y hábitos en mayúsculas. Se probó a pedido de los fundadores y
   **puede que se vuelva a la serif en títulos** (la versión anterior, `--serif`): para volver, cambiar
@@ -435,6 +435,11 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   fundadores prefirieron no intervenir. La barra ˄ ˅ OK sobre el teclado la pone Safari y no se puede
   quitar en la web: quitarla al llegar a la App Store (en Capacitor,
   `Keyboard.setAccessoryBarVisible({ isVisible: false })`).
+- **Cómo se escribe el nombre** (en todo: textos de la app, avisos, notificaciones, documentos):
+  **Focus**, con mayúscula inicial, como cualquier nombre propio; nunca «FOCUS» ni «focus» en un texto.
+  En minúsculas solo dentro del logo dibujado. **estoico.** siempre en minúsculas y con su punto.
+  Nombre completo: **Focus by estoico.** (ficha de tienda, manifiesto, pie de documentos). Donde se ve
+  el nombre a secas (pestaña del navegador, pantalla de inicio, título de notificaciones): **Focus**.
 - **Marca** (guía completa en `docs/marca.md`; archivos en `marca/`): **estoico.** es la marca madre
   (habrá más productos) y **Focus** es el producto, que va primero. Símbolo de Focus: **el anillo**, un
   círculo casi cerrado con el punto en la abertura (el día que se cierra; el punto es el de «estoico.»,
