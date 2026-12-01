@@ -87,6 +87,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 ## Decisiones ya tomadas (no deshacer sin conversarlo)
 
 **Navegación y cabeceras**
+- Íconos de Mes y Semana: **cuadrícula** (Mes) y **tres columnas** (Semana), como Google Calendar. Antes
+  eran el mismo calendario con un detalle distinto adentro y en la barra no se distinguían.
 - Pestañas (5): **Hoy, Semana, Mes, Hábitos, Diario**. Antes eran 4 con «Plan» y un selector «Semana |
   Mes»; se separaron para que cada horizonte de tiempo esté a un toque (el mes quedaba escondido).
   En el celular la barra va de derecha a izquierda: Diario · Hábitos · Mes · Semana · Hoy (Hoy junto al
