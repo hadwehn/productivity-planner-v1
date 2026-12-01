@@ -199,6 +199,8 @@ const ACTIONS = {
   // Avisos de Hoy: llevan a la revisión de la semana o a «Lo mejor del mes», ya abiertos.
   reviewnow: navigate(d => { pushBack(); U.tab = 'week'; U.week = d.k; U.foldsFor.week = 'w' + d.k; U.review = true; U.weekIntent = false; setTimeout(() => focusRitual('review'), 60); }),
   monthbest: navigate(d => { pushBack(); U.tab = 'month'; U.month = d.k; revealLater('#month-best', true); }),
+  // «Definirlo» en Semana, cuando el mes aún no tiene foco: abre Mes en ese campo.
+  monthfocus: navigate(d => { pushBack(); U.tab = 'month'; U.month = d.k; revealLater('#month-focus', true); }),
   overduepick: (d, el) => overduePick(el),
   overduedone: () => overdueDone(),
 

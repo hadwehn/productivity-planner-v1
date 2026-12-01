@@ -7,7 +7,7 @@ import { weekHabitRate } from '../habits.js';
 import { weekQuestions } from '../prefs.js';
 import { icon } from '../icons.js';
 import { monthYear, tr, weekRange } from '../i18n.js';
-import { DAYS, DAY_SHORT, daysInMonth, esc, iso, monday, p2, parseDate, shiftDate, shiftMonth, today, weekday } from '../util.js';
+import { DAYS, DAY_SHORT, MONTHS, daysInMonth, esc, iso, monday, p2, parseDate, shiftDate, shiftMonth, today, weekday } from '../util.js';
 import { eventRow, eventsOn } from '../events.js';
 import { hasMonthText, intentState, isPastWeek, monthDone, reviewState, isLockedDay, isLockedWeek } from '../rituals.js';
 import { checkButton, field, foldable, sectionHead, segmented, settingsButton, stickyHead } from './common.js';
@@ -123,7 +123,19 @@ function weekIntent(week, thisWeek) {
 
 function weekView() {
   const week = U.week, W = `w.${week}.`, thisWeek = iso(monday(new Date())), questions = weekQuestions(week);
-  const monthFocus = Object.values(S.m[week.slice(0, 7)]?.p || {}).filter(x => typeof x === 'string' && x.trim());
+  // Foco del mes arriba de la semana: el del mes en curso (en la semana actual, el de hoy: el 1 de
+  // diciembre ya es el de diciembre aunque la semana empiece en noviembre); en otras semanas, el del
+  // mes al que pertenece la mayoría de sus días (el del jueves). Antes se tomaba el mes del lunes y en
+  // una semana entre dos meses seguía mostrando el foco del mes anterior.
+  const focusMonth = week === thisWeek ? today().slice(0, 7) : shiftDate(week, 3).slice(0, 7);
+  const monthFocus = Object.values(S.m[focusMonth]?.p || {}).filter(x => typeof x === 'string' && x.trim());
+  const monthName = tr(MONTHS[+focusMonth.slice(5) - 1], new Date(`${focusMonth}-15T12:00`).toLocaleString('en', { month: 'long' }));
+  const monthLine = monthFocus.length
+    ? `<p class="muted small month-focus-line">${tr('Foco del mes', 'Month focus')}: <span style="color:var(--ink)">${monthFocus.map(esc).join(' · ')}</span></p>`
+    : week >= thisWeek
+      // Sin foco definido para ese mes: se dice, con un enlace para definirlo en Mes.
+      ? `<p class="muted small month-focus-line">${tr(`Foco del mes: aún no defines el de ${monthName}.`, `Month focus: not set for ${monthName} yet.`)} <button class="link" data-a="monthfocus" data-k="${focusMonth}">${tr('Definirlo', 'Set it')}</button></p>`
+      : '';
   // La ayuda «Toca las letras…» va bajo la primera lista que tenga tareas con letras (pendientes y no objetivos).
   const hasLetters = list => weekTasks(week, list).some(({ row }) => !row.goal && !row.c);
   const lettersIn = hasLetters('a') ? 'a' : hasLetters('b') ? 'b' : '';
@@ -135,7 +147,7 @@ function weekView() {
     : answered ? tr(`${answered} de ${questions.length} respuestas`, `${answered} of ${questions.length} answered`)
       : state === 'future' ? tr('Disponible durante esa semana', 'Available during that week')
         : week < thisWeek ? tr('Sin revisión · puedes completarla', 'No review · you can still fill it in') : reviewDay ? tr('Buen momento para mirar tu semana · 2 minutos', 'A good moment to look at your week · 2 minutes') : tr('Tres preguntas para cerrar la semana · 2 minutos', 'Three questions to close the week · 2 minutes');
-  return `<div class="cols"><div class="col">${monthFocus.length ? `<p class="muted small" style="margin:14px 4px 0">${tr('Foco del mes', 'Month focus')}: <span style="color:var(--ink)">${monthFocus.map(esc).join(' · ')}</span></p>` : ''}
+  return `<div class="cols"><div class="col">${monthLine}
     <section class="section">${weekIntent(week, thisWeek)}${progress(week)}</section>
     ${weekList(week, 'a', `${icon('star')}${tr('Foco de la semana', 'Weekly focus')}`, tr('Tus prioridades de la semana: hasta cinco tareas, las que más importa sacar adelante esta semana.', 'Your priorities for the week: up to five tasks, the ones that matter most to get done this week.'), lettersIn === 'a')}
     ${weekList(week, 'b', tr('También esta semana', 'Also this week'), tr('Pendientes que conviene resolver, sin que sean el centro.', 'Things worth getting done, without being the center.'), lettersIn === 'b')}
@@ -198,7 +210,7 @@ function monthView() {
     <section class="section">${sectionHead(`${DAYS[weekday(sd)]} ${sd.getDate()}`, `<span class="pill-actions">${selLocked ? '' : `<button class="pill" data-a="eventnew" data-k="${sel}">${icon('plus')}${tr('Evento', 'Event')}</button>`}<button class="pill" data-a="openday" data-k="${sel}">${tr('Abrir día', 'Open day')}${icon('right')}</button></span>`)}
       ${list ? `<div class="card" style="padding:6px 8px">${list}</div>` : `<p class="empty-note" style="margin-left:4px">${tr('Sin eventos.', 'No events.')}</p>`}</section>
     </div><div class="col">
-    <section class="section">${sectionHead(tr('Foco del mes', 'Month focus'))}<div class="card">${three('p')}</div></section>
+    <section class="section" id="month-focus">${sectionHead(tr('Foco del mes', 'Month focus'))}<div class="card">${three('p')}</div></section>
     <section class="section" id="month-best">${sectionHead(tr('Lo mejor del mes', 'Best of the month'))}<div class="card">${three('h')}</div></section>
     </div></div>`;
 }

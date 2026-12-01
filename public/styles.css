@@ -846,6 +846,8 @@ dialog.sheet.center-sheet[open] { animation: center-in .26s var(--ease); }
 .plan-switch .seg { flex: none; }
 .plan-switch .seg button { min-height: 34px; padding: 0 14px; }
 .plan-switch + .quote, .quote + .notices, .quote + .section, .notices + .section { margin-top: 20px; }
+.month-focus-line { margin: 14px 4px 0; }
+.month-focus-line .link { min-height: 28px; font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .notices { margin-top: 14px; padding: 2px 14px; border-radius: var(--r-md); background: var(--gold-soft); }
 .notice { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
 .notice + .notice { border-top: 1px solid color-mix(in srgb, var(--gold) 20%, transparent); }

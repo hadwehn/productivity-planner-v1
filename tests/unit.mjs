@@ -699,6 +699,18 @@ test('«Ofrecer organizar mañana»: apagada por defecto y se enciende en Ajuste
   eq(tomorrowCard(), true);
   checkedState(JSON.parse(JSON.stringify(S)));
 });
+test('Semana: el foco del mes es el del mes en curso, aunque la semana empiece en el mes anterior', () => {
+  load(fixture());
+  const T = today(), thisWeek = weekKey(T), ym = T.slice(0, 7), prev = shiftDate(`${ym}-01`, -1).slice(0, 7);
+  Object.assign(U, { tab: 'week', week: thisWeek });
+  S.m = { [prev]: { p: { 0: 'Lo del mes pasado' } } };
+  let html = planView();
+  ok(!html.includes('Lo del mes pasado'), 'no muestra el foco del mes pasado');
+  ok(html.includes('aún no defines'), 'avisa que el mes en curso no tiene foco');
+  S.m[ym] = { p: { 0: 'Lo de este mes' } };
+  html = planView();
+  ok(html.includes('Lo de este mes') && !html.includes('aún no defines'));
+});
 test('primer día: sin uso en días anteriores', () => {
   load(fixture());
   S.d = { '2026-12-01': { i: 'Con calma' } };
