@@ -110,7 +110,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   el fondo translúcido se difumina hacia abajo (como Instagram, WhatsApp, Spotify). Cualquier cambio en
   una cabecera debe mantener esa altura (medir con texto normal y «Texto más grande»).
 - Hoy: franja de días que se desliza; en celular asoman cortados el domingo anterior y el lunes
-  siguiente (tocarlos cambia de semana). Al cambiar de semana se abre el lunes (u hoy si es la actual).
+  siguiente: tocarlos abre **ese mismo día** (el domingo anterior o el lunes siguiente: un paso
+  continuo, no de lunes a lunes). Al cambiar de semana deslizando o con las flechas se abre el lunes
+  (u hoy si es la actual).
 - Plan abre en lo último que elegiste (Semana o Mes), guardado en el dispositivo
   (`localStorage['focus-plan-mode']`, como la apariencia). Los avisos que llevan a la revisión o a
   «Lo mejor del mes» abren la vista que corresponde sin cambiar ese recuerdo.

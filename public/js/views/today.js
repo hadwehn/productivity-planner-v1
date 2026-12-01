@@ -32,14 +32,15 @@ const preview = (value, max = 90) => { const t = String(value || '').replace(/\s
 /**
  * Una semana de la franja. `offset` ≠ 0: semana vecina. En el celular su día más cercano asoma cortado
  * en el borde (el domingo anterior a la izquierda, el lunes siguiente a la derecha), para que se note
- * que la franja se desliza; tocarlo pasa a esa semana.
+ * que la franja se desliza; tocarlo abre ese mismo día (paso continuo: el domingo anterior o el
+ * lunes siguiente). Deslizar la franja o las flechas abren el lunes (u hoy si es la semana actual).
  */
 function weekPanel(mon, selected, offset) {
   const T = today(), side = offset !== 0;
   const days = DAY_SHORT.map((label, i) => {
     const d = shiftDate(mon, i), { focus, rest } = dayTasks(d), all = [...focus, ...rest];
     const mark = all.length ? `<i class="${all.every(x => x.row.c) ? 'full' : ''}"></i>` : '';
-    const attrs = side ? `data-a="shiftweek" data-n="${offset}" tabindex="-1"`
+    const attrs = side ? `data-a="shiftweek" data-n="${offset}" data-k="${d}" tabindex="-1"`
       : `data-a="date" data-k="${d}" aria-label="${DAYS[i]} ${parseDate(d).getDate()}" aria-current="${d === selected ? 'date' : 'false'}"`;
     return `<button class="day-pill${d === selected ? ' on' : ''}${d === T ? ' today' : ''}" ${attrs}><span>${label.slice(0, 1)}</span><b>${parseDate(d).getDate()}</b>${mark}</button>`;
   }).join('');

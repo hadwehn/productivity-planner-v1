@@ -158,7 +158,7 @@ const ACTIONS = {
     })(d);
     if (d.f) setTimeout(() => revealCard(d.f), 60);
   },
-  shiftweek: d => shiftWeek(+d.n),
+  shiftweek: d => shiftWeek(+d.n, d.k),
   // Al abrir un ritual se pliegan los demás y sube al primer plano (ver focusRitual en render.js).
   fold: d => {
     const opening = !U[d.k], ritual = FOCUS_CARDS.includes(d.k);
@@ -706,9 +706,9 @@ const MOVE = {
 };
 const canMove = (kind, n) => !(kind === 'journal' && n > 0 && U.journalMonth >= today().slice(0, 7));
 /** Termina el paso al vecino (con animación) y vuelve a dibujar. `el`: los paneles que se arrastraron. */
-function shiftZone(kind, n, el = $(`[data-swipe="${kind}"] > .strip-track`)) {
+function shiftZone(kind, n, el = $(`[data-swipe="${kind}"] > .strip-track`), after) {
   if (!canMove(kind, n)) { if (el?.isConnected) { place(el, 0, true); el.parentElement.classList.remove('swiping'); } return; } // el Diario no pasa de este mes
-  const go = () => { MOVE[kind](n); render(); };
+  const go = () => { MOVE[kind](n); after?.(); render(); };
   if (!el || reduceMotion()) { go(); return; }
   const width = el.firstElementChild.offsetWidth; // ancho de un panel
   el.parentElement.classList.add('swiping');
@@ -718,7 +718,9 @@ function shiftZone(kind, n, el = $(`[data-swipe="${kind}"] > .strip-track`)) {
   setTimeout(done, 350); // por si el navegador no avisa del final de la transición
   place(el, -n * width, true);
 }
-const shiftWeek = n => shiftZone('week', n);
+// Con `day` (tocar un día que asoma en el borde de la franja): se pasa a esa semana y se abre justo
+// ese día (el domingo anterior o el lunes siguiente), como un paso continuo de un día.
+const shiftWeek = (n, day) => shiftZone('week', n, undefined, day ? () => { U.date = day; } : undefined);
 function swipeZones() {
   let drag = null, swipedAt = 0, wheel = 0, wheelAt = 0;
   document.addEventListener('pointerdown', e => {

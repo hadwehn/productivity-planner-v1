@@ -766,7 +766,8 @@ test('navegación única (días vecinos asomados y flechas fijas); las cuentas c
   load(fixture());
   Object.assign(U, { date: DAY, week: WEEK, weekMode: 'week', month: '2026-10', calDay: DAY, journalMonth: '2026-10' });
   const html = todayView();
-  ok(html.includes('data-a="shiftweek" data-n="-1" tabindex="-1"') && html.includes('data-a="shiftweek" data-n="1" tabindex="-1"'), 'los días vecinos llevan a su semana');
+  const prevSun = shiftDate(WEEK, -1), nextMon = shiftDate(WEEK, 7);
+  ok(html.includes(`data-a="shiftweek" data-n="-1" data-k="${prevSun}"`) && html.includes(`data-a="shiftweek" data-n="1" data-k="${nextMon}"`), 'los días vecinos llevan a ese mismo día (domingo anterior, lunes siguiente)');
   ok(!html.includes('swipe-hint'), 'sin pista de texto');
   ok(planView().includes('range-nav') && planView().includes('data-swipe="plan"') && journalView().includes('range-nav'), 'flechas y deslizado en Plan y Diario');
   ok(!html.includes('plan-switch'), 'sin la tarjeta «¿Qué día quieres organizar?»');
