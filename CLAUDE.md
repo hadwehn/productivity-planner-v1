@@ -286,7 +286,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   «Repetir mañana» (u «Hoy» si es de un día pasado, o el día siguiente con su fecha) y «Eliminar».
   Repetir crea una copia pendiente y suelta (sin vínculo a la semana); si era del foco entra al foco
   de ese día, y si ya tiene tres, al resto con aviso (`repeatTask`). Se había descartado y los
-  fundadores lo pidieron de vuelta. En Plan, igual: una tarea semanal hecha no
+  fundadores lo pidieron de vuelta. **También las pendientes** ofrecen «Repetir mañana» (entre «Pasar a
+  otro día» y «Eliminar»): copia pendiente al día siguiente y la original se queda (ícono de repetir). En Plan, igual: una tarea semanal hecha no
   se renombra ni se lleva a días (las letras quedan solo para ver cuándo se hizo) y su menú ofrece
   solo «Eliminar».
 - Saludo de Hoy: «Buenos días» hasta las 12:00, «Buenas tardes» hasta las 20:00 y «Buenas noches»

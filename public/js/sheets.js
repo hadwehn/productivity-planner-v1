@@ -268,13 +268,16 @@ export function taskMenu(date, key) {
       ? `<button data-a="taskmove" data-k="${key}" data-date="${tomorrow}">${icon('tomorrow')}${tr('Pasar a mañana', 'Move to tomorrow')}</button>`
       // En un día futuro, «mañana» no es el día siguiente: se dice así y se muestra la fecha.
       : `<button data-a="taskmove" data-k="${key}" data-date="${tomorrow}">${icon('tomorrow')}<span class="menu-text">${tr('Pasar al día siguiente', 'Move to the next day')}<small>${shortDay(tomorrow)}</small></span></button>`;
+  // «Repetir mañana»: una copia pendiente al día siguiente (u hoy, si es de un día pasado); la tarea se
+  // queda donde está. Para las hechas y también para las pendientes (algo que se hará otra vez).
+  const again = date < T ? T : tomorrow;
+  const repeatLabel = again === shiftDate(T, 1) ? tr('Repetir mañana', 'Repeat tomorrow') : again === T ? tr('Repetir hoy', 'Repeat today')
+    : `<span class="menu-text">${tr('Repetir el día siguiente', 'Repeat the next day')}<small>${shortDay(again)}</small></span>`;
+  const repeatBtn = `<button data-a="taskrepeat" data-k="${key}" data-date="${again}">${icon('repeat')}${repeatLabel}</button>`;
   // Hecha: queda como registro (ni nombre ni foco cambian). Se puede repetir otro día o eliminar.
   if (row.c) {
-    const again = date < T ? T : tomorrow;
-    const repeat = again === shiftDate(T, 1) ? tr('Repetir mañana', 'Repeat tomorrow') : again === T ? tr('Repetir hoy', 'Repeat today')
-      : `<span class="menu-text">${tr('Repetir el día siguiente', 'Repeat the next day')}<small>${shortDay(again)}</small></span>`;
     openSheet(`<span class="caps">${esc(row.t)}</span>`, `<div class="menu">
-      <button data-a="taskrepeat" data-k="${key}" data-date="${again}">${icon('tomorrow')}${repeat}</button>
+      ${repeatBtn}
       <button class="danger" data-a="taskdelete" data-k="${key}">${icon('trash')}${tr('Eliminar', 'Delete')}</button>
     </div>`);
     return;
@@ -282,6 +285,7 @@ export function taskMenu(date, key) {
   openSheet(`<span class="caps">${esc(row.t)}</span>`, `<div class="menu">
     ${moveFirst}
     <button data-a="taskpick" data-k="${key}">${icon('calendar')}${tr('Pasar a otro día', 'Move to another day')}</button>
+    ${repeatBtn}
     <button class="danger" data-a="taskdelete" data-k="${key}">${icon('trash')}${tr('Eliminar', 'Delete')}</button>
   </div>${row.source ? `<p class="muted small" style="margin:14px 2px 0">${tr('Viene de tu semana: al marcarla como hecha también se marca allí, y si le cambias el nombre, cambia en tu semana y en los demás días.', 'This comes from your week: marking it done also marks it there, and renaming it renames it in your week and on the other days.')}</p>` : ''}`);
 }
@@ -296,7 +300,7 @@ export function taskPick(date, key) {
       <button class="btn quiet" data-a="taskweek" data-k="${key}" data-w="${nextWeek}">${icon('week')}${tr('Próxima semana (sin día)', 'Next week (no day)')}</button>
     </div>${otherDate('taskmove', `data-k="${key}"`)}`);
 }
-/** «Repetir mañana» de una tarea hecha: una copia pendiente en ese día. */
+/** «Repetir mañana» (hecha o pendiente): una copia pendiente en ese día; la original se queda. */
 export function doRepeatTask(date, key, target) {
   const result = repeatTask(date, key, target);
   closeSheet();
