@@ -3,10 +3,11 @@ const P = {
   repeat: '<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>',
   today: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
   // Mes: calendario con la cuadrícula de días (la Semana lleva líneas, como una lista).
-  // Mes: cuadrícula; Semana: calendario con un 7 (siete días). Antes eran el mismo calendario con
-  // detalles distintos y en la barra no se diferenciaban; después Semana fue tres columnas.
-  month: '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M3.5 14.5h17M9.2 4.5v15M14.8 4.5v15"/>',
-  week: '<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M9.5 13h5l-2.8 5"/>',
+  // Mes: el calendario (con los días como puntos); Semana: una franja de días, como la de Hoy. Se
+  // distinguen por la forma (una alta, otra alargada). Antes: el mismo calendario con detalles
+  // distintos, luego cuadrícula y tres columnas, luego calendario con un 7.
+  month: '<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><path d="M7.5 13h0M10.5 13h0M13.5 13h0M16.5 13h0M7.5 16.5h0M10.5 16.5h0M13.5 16.5h0" stroke-width="2.2"/>',
+  week: '<rect x="2.5" y="8" width="19" height="8" rx="2.5"/><path d="M7.1 8v8M11.8 8v8M16.5 8v8"/>',
   habits: '<path d="M12 21c-4.4-2.6-8-6-8-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 8 2.8C20 15 16.4 18.4 12 21Z"/>',
   journal: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18v16H6.5A1.5 1.5 0 0 0 5 20.5v-16Z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19M9 7.5h5"/>',
   settings: '<path d="M10.44 4.56 L10.66 1.89 L13.34 1.89 L13.56 4.56 L16.16 5.64 L18.20 3.90 L20.10 5.80 L18.36 7.84 L19.44 10.44 L22.11 10.66 L22.11 13.34 L19.44 13.56 L18.36 16.16 L20.10 18.20 L18.20 20.10 L16.16 18.36 L13.56 19.44 L13.34 22.11 L10.66 22.11 L10.44 19.44 L7.84 18.36 L5.80 20.10 L3.90 18.20 L5.64 16.16 L4.56 13.56 L1.89 13.34 L1.89 10.66 L4.56 10.44 L5.64 7.84 L3.90 5.80 L5.80 3.90 L7.84 5.64Z"/><circle cx="12" cy="12" r="3.2"/>',

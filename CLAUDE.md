@@ -87,14 +87,19 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 ## Decisiones ya tomadas (no deshacer sin conversarlo)
 
 **Navegación y cabeceras**
-- Íconos de Mes y Semana: **cuadrícula** (Mes) y **calendario con un 7** (Semana). Antes eran el mismo
-  calendario con un detalle distinto adentro y en la barra no se distinguían; se probó Semana como tres
-  columnas (estilo Google Calendar) y los fundadores eligieron el 7.
+- Íconos de Mes y Semana: **calendario** (Mes, con los días como puntos) y **franja de días** (Semana,
+  como la de Hoy): se distinguen por la forma. Antes: el mismo calendario con detalles distintos (no se
+  diferenciaban), cuadrícula y tres columnas, y calendario con un 7; los fundadores eligieron este par.
+- **Barra del celular: el Diario va aparte**, a la izquierda, en un círculo solo con su ícono (como el
+  buscador de la app Apple TV); Hábitos · Mes · Semana · Hoy van juntos en la barra. Con 5 secciones
+  juntas se veía colapsada. El círculo mide lo mismo que la altura de la barra (`placeTabPill`); al
+  estar en el Diario se marca su círculo y la sombra de la barra se oculta. En el computador ambos
+  grupos se funden en la lista de la barra lateral (`.nav-solo`, `.nav-group` con `display: contents`).
 - La sombra de la sección activa es **una sola pieza que se desliza** de una sección a otra, como en
   WhatsApp, también al pasar el pulgar por la barra (`placeTabPill` en `render.js`, `.tab-pill`).
 - Pestañas (5): **Hoy, Semana, Mes, Hábitos, Diario**. Antes eran 4 con «Plan» y un selector «Semana |
   Mes»; se separaron para que cada horizonte de tiempo esté a un toque (el mes quedaba escondido).
-  En el celular la barra va de izquierda a derecha: Hábitos · Diario · Mes · Semana · Hoy (Hoy junto al
+  En el celular, de izquierda a derecha: [Diario] · Hábitos · Mes · Semana · Hoy (Hoy junto al
   pulgar; los horizontes juntos, del más cercano al más lejano; Diario y Hábitos se intercambiaron a
   pedido de los fundadores). En computador, de arriba abajo: Hoy, Semana, Mes, Diario, Hábitos. Internamente las pestañas son `today`, `week`, `month`, `habits`,
   `journal` (`TABS` en `render.js`; `planView`/`monthPage` en `views/week.js`); ya no existe `weekMode`.
@@ -245,7 +250,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 - Rituales en primer plano (Empieza/Cierra tu día, Intención/Revisión de la semana): al abrirlos
   (o «Editar») la página los sube hasta quedar justo bajo la cabecera, el resto se atenúa y los
   otros rituales se pliegan; si están al final, se agrega espacio abajo para que suban. La
-  apertura automática de la mañana o la noche no atenúa nada (`focusRitual`).
+  apertura automática de la mañana o la noche no atenúa nada (`focusRitual`). **Lo atenuado no
+  responde** (se puede desplazar, pero no marcar un hábito ni abrir nada) y **tocar fuera de la
+  tarjeta la cierra**; la cabecera y la barra de secciones siguen funcionando (`ritualOutside` en
+  `interactions.js`). Antes se podía marcar un hábito atenuado sin darse cuenta.
 - Notas en modo enfoque: la tarjeta de Hoy muestra el comienzo de lo escrito y abre una ventana
   flotante con bordes redondeados que no ocupa toda la pantalla (en el celular, arriba y con margen
   a los lados; en computador, centrada), con la barra de formato arriba y el espacio para escribir.
@@ -446,15 +454,14 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   («TAREAS», 12 px), sin negrita y en color de tinta, para que todo se vea uniforme (decisión de los
   fundadores tras probar versalitas, mayúsculas más grandes y minúsculas). Se guardan tal como se
   escriben (`text-transform`); «Añadir tarea» se ve en texto normal.
-- Paleta: **un solo acento por modo**. Claro: papel, tinta y **mostaza** (`#8A6212`, para acción, foco,
-  checks, enlaces y detalles; oscura para cumplir AA como texto); los **botones principales van en tinta**
-  (`--btn`), como el día elegido: una mostaza grande se veía café. Oscuro: negro con amarillo (también en
-  los botones). Antes, en claro, verde pino para la acción y bronce para el foco: eran dos acentos y el
-  verde no existía en oscuro. Para comparar unos días, Ajustes › «Color de acento» (Mostaza | Pino, de
-  cada dispositivo, `localStorage['focus-acento']`, `data-accent` en `<html>`). «Pino» es el **mismo
-  acento único en verde pino**: todo lo que va en mostaza (foco incluido) pasa a pino, sin bronce, y los
-  botones siguen en tinta (los fundadores no querían ambos colores combinados). Si queda mostaza, quitar
-  esa opción y el bloque `data-accent="pino"` de `styles.css`. Los colores de las áreas (`--cat*`) y del
+- Paleta: **un solo acento, el mismo amarillo en claro y en oscuro** (`#F2C94C`), en todo lo que es
+  relleno: botones (con letra oscura), casillas marcadas, día elegido, interruptores, bordes, selección
+  (las reglas que antes eran solo del modo oscuro ahora valen en los dos). Para **textos e íconos finos**
+  en el color del acento, en claro va un amarillo oscuro (`--acc-fg`/`--gold-fg`: `#806300`, 5:1): el
+  amarillo puro como texto sobre papel da 1,4:1 y no se lee; en oscuro es el mismo amarillo. Antes, en
+  claro: mostaza (`#8A6212`) con botones en tinta, y antes verde pino + bronce. Ajustes › «Color de
+  acento» (Amarillo | Pino, de cada dispositivo, `localStorage['focus-acento']`, `data-accent`) deja
+  comparar con pino: el mismo acento único en verde, también en botones y selección (letra blanca). Los colores de las áreas (`--cat*`) y del
   ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
   de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente del
   logo «focus», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo
@@ -494,7 +501,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   fundadores: el día que se cierra) y **se cierra completo**, igual que al completar el foco del día o
   de la semana (se probó dejarlo abierto como el anillo del logo y los fundadores lo prefirieron
   cerrado). El punto va dibujado en SVG (no el carácter «.», cuya posición cambia con la fuente y el
-  teléfono) y un poco más separado de la «s», para que el anillo quede centrado en él sin tocarla. Ciclo de 5 s que empieza en «f.»; cada letra aparece 150 ms después
+  teléfono) y un poco más separado de la «s», para que el anillo quede centrado en él sin tocarla.
+  Punto, anillo y destellos van **en un mismo SVG** centrado en el punto (`.splash-mark`), con el anillo
+  en medidas reales y sin `pathLength` (Safari no lo respeta bien): antes eran piezas separadas y en el
+  iPhone el anillo se veía corrido. Ciclo de 5 s que empieza en «f.»; cada letra aparece 150 ms después
   de la anterior (a 4 s se veía muy rápida). Su estilo va **en línea en `index.html`** (`<style
   id="splash-css">`, con sus propios colores por tema y sus fuentes) y `styles.css` se carga **en el
   cuerpo, después del logo**: así el logo se dibuja apenas llega la página y no queda la pantalla en

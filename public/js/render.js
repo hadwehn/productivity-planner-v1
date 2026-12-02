@@ -74,8 +74,11 @@ export function renderNav() {
   // derecha (una tuerca sola se veía suelta); en el celular sigue la tuerca de la cabecera.
   // Marca: el anillo y «focus» (el producto) grandes; debajo, más chico, «by estoico.» (la marca madre).
   $('#nav').innerHTML = `<div class="brand nav-brand" aria-hidden="true"><span class="brand-main"><svg class="brand-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><strong class="brand-name">focus</strong></span><span class="brand-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div>`
-    + '<i class="tab-pill" aria-hidden="true"></i>'
-    + TABS().map(([k, label]) => `<button data-a="go" data-k="${k}">${icon(k)}<span>${label}</span></button>`).join('')
+    // En el celular, el Diario va aparte, a la izquierda, en un círculo solo con su ícono (como el
+    // buscador de la app Apple TV); las otras cuatro secciones, juntas en la barra. En el computador
+    // ambos grupos se funden en la lista de la barra lateral (display: contents).
+    + TABS().filter(([k]) => k === 'journal').map(([k, label]) => `<div class="nav-solo"><button data-a="go" data-k="${k}" aria-label="${label}" title="${label}">${icon(k)}<span>${label}</span></button></div>`).join('')
+    + `<div class="nav-group"><i class="tab-pill" aria-hidden="true"></i>${TABS().filter(([k]) => k !== 'journal').map(([k, label]) => `<button data-a="go" data-k="${k}">${icon(k)}<span>${label}</span></button>`).join('')}</div>`
     + `<button class="nav-help nav-settings" data-a="settings">${icon('settings')}<span>${tr('Ajustes', 'Settings')}</span><i class="sync-dot" aria-hidden="true"></i></button>`
     + `<button class="nav-help" data-a="shortcuts">${icon('keyboard')}<span>${tr('Atajos de teclado', 'Keyboard shortcuts')}</span><kbd>?</kbd></button>`;
 }
@@ -316,15 +319,20 @@ export function renderMoving() {
  * primera vez (o tras redibujar la barra) aparece sin animación.
  */
 export function placeTabPill() {
-  const pill = $('#nav .tab-pill'), on = $('#nav button.on');
+  // El círculo del Diario, tan ancho como alta es la barra (cambia con «Texto más grande»).
+  const solo = $('#nav .nav-solo'), group = $('#nav .nav-group');
+  if (solo && group) solo.style.width = getComputedStyle(group).display === 'contents' ? '' : `${group.offsetHeight}px`;
+  const pill = $('#nav .tab-pill'), on = $('#nav button.on'), host = pill?.offsetParent;
   if (!pill) return;
-  if (!on || !on.offsetWidth) { pill.style.opacity = '0'; return; }
+  // En el celular el Diario queda fuera de la barra (su círculo se marca solo); ahí la sombra se oculta.
+  if (!on || !on.offsetWidth || !host?.contains(on)) { pill.style.opacity = '0'; return; }
   const first = !pill.dataset.placed;
   if (first) pill.style.transition = 'none';
+  const r = on.getBoundingClientRect(), h = host.getBoundingClientRect();
   pill.style.opacity = '1';
-  pill.style.width = `${on.offsetWidth}px`;
-  pill.style.height = `${on.offsetHeight}px`;
-  pill.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+  pill.style.width = `${r.width}px`;
+  pill.style.height = `${r.height}px`;
+  pill.style.transform = `translate(${r.left - h.left - host.clientLeft}px, ${r.top - h.top - host.clientTop}px)`;
   if (first) { pill.getBoundingClientRect(); pill.style.transition = ''; pill.dataset.placed = '1'; }
 }
 if (typeof window !== 'undefined') window.addEventListener('resize', () => { const p = $('#nav .tab-pill'); if (p) { delete p.dataset.placed; placeTabPill(); } });

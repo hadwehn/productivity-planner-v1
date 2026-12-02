@@ -52,7 +52,7 @@ export function drawSettings() {
   $$('[data-a=appicon]').forEach(b => { const on = b.dataset.k === ic; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   // Filas plegables: muestran lo elegido sin abrirlas.
   const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
-  fold('fold-accent', ac === 'pino' ? tr('Pino', 'Pine') : tr('Mostaza', 'Mustard'));
+  fold('fold-accent', ac === 'pino' ? tr('Pino', 'Pine') : tr('Amarillo', 'Yellow'));
   fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
   const shown = TODAY_PREFS().filter(([k]) => prefOn(k)).length;
   fold('fold-today', tr(`${shown} de ${TODAY_PREFS().length}`, `${shown} of ${TODAY_PREFS().length}`));
@@ -950,6 +950,22 @@ function calendarPress() {
   document.addEventListener('contextmenu', e => { if (e.target.closest?.('.cal-day')) e.preventDefault(); });
 }
 
+// ——— Ritual en primer plano: tocar fuera lo cierra ———
+// Con Empieza/Cierra tu día o la intención/revisión de la semana abiertos, el resto se ve atenuado y no
+// responde (pointer-events en styles.css). Un toque fuera de la tarjeta la pliega, sin accionar nada más;
+// la cabecera (cambiar de día) y la barra de secciones siguen funcionando.
+function ritualOutside() {
+  document.addEventListener('click', e => {
+    const view = $('#v');
+    if (!view?.classList.contains('ritual-focus') || !view.contains(e.target)) return;
+    if (e.target.closest('.ritual.open, .sticky-head, #back-now')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const key = view.querySelector('.ritual.open .ritual-head')?.dataset.k;
+    if (key) { U[key] = false; render(); }
+  }, true);
+}
+
 export function initInteractions(isReady) {
   canEdit = isReady;
   initBackSwipe();
@@ -964,6 +980,7 @@ export function initInteractions(isReady) {
   swipeZones();
   swipeRows();
   backNowDrag();
+  ritualOutside();
   calendarPress();
   sortable({ handle: '.task[data-sort]', item: '.task[data-task]', key: el => +el.dataset.task, onDrop: (a, b) => { if (!isLockedDay(U.date) && reorderTask(U.date, a, b)) render(); } });
   // Hábitos: se reordenan solo en la ventana «Reordenar» (arrastre propio, ver orderDrag en sheets.js).

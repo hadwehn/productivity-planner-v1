@@ -23,16 +23,17 @@
   --ts: 1; /* escala del texto: 1 normal, 1.14 «Texto más grande» (Ajustes) */
   --bg: #F4F1EB; --surface: #FBFAF7; --sunken: #ECE8E0; --line: #E3DDD2; --line-strong: #D3CBBE;
   --ink: #1E2321; --ink-2: #4A504C; --mute: #69695F; /* --mute: contraste ≥ 4,5:1 (AA) sobre fondo, superficie y hundido */
-  /* Papel, tinta y mostaza: un solo acento para acción, foco y detalles, como el amarillo del modo
-     oscuro. Mostaza oscura (#8A6212) para que el texto en ese color cumpla AA (4,8:1 sobre el fondo)
-     y los botones lleven letra blanca. Lo seleccionado (día, opción) va en tinta. */
-  --acc: #8A6212; --acc-ink: #FFFFFF; --acc-soft: #F3E9D2; --acc-line: #DCC799;
-  /* Botones principales en tinta (como el día elegido): una mostaza grande se veía café. En oscuro, amarillo. */
-  --btn: #1E2321; --btn-ink: #F4F1EB;
-  --gold: #8A6212; --gold-soft: #F3E9D2;
+  /* Papel, tinta y el mismo amarillo del modo oscuro (#F2C94C), en todo lo que es relleno: botones,
+     casillas marcadas, día elegido, interruptores, bordes, con letra oscura encima (11,6:1). Para
+     textos e íconos finos en el color del acento (--acc-fg, --gold-fg) va un amarillo oscuro (#806300,
+     5:1 sobre el fondo): el amarillo puro como texto sobre papel da 1,4:1 y no se lee. Antes: mostaza
+     (#8A6212) con botones en tinta. */
+  --acc: #F2C94C; --acc-ink: #17140A; --acc-fg: #806300; --acc-soft: #FBF1D2; --acc-line: #EDD58E;
+  --btn: #F2C94C; --btn-ink: #17140A;
+  --gold: #F2C94C; --gold-fg: #806300; --gold-soft: #FBF1D2;
   --danger: #B4472C;
   --cat0: #4F6D8F; --cat1: #9C6B4E; --cat2: #4F8A66; --cat3: #8B6A9E; --cat4: #8A8A82; --cat5: #B5636E;
-  --mood1: #9E6B5B; --mood2: #B79A6A; --mood3: #A8A79A; --mood4: #6F9A80; --mood5: #8A6212;
+  --mood1: #9E6B5B; --mood2: #B79A6A; --mood3: #A8A79A; --mood4: #6F9A80; --mood5: #E0B83A;
   --shadow: 0 1px 2px #2b25180a, 0 8px 24px #2b25180d;
   --shadow-up: 0 -1px 0 #2b25180a, 0 10px 40px #2b25181f;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -43,11 +44,12 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light;
 }
-/* Pino, para comparar desde Ajustes (solo en claro): el mismo acento único, pero en verde pino. Todo lo
-   que va en mostaza (acción, foco, frase del día, detalles) pasa a pino; los botones siguen en tinta. */
+/* Pino, para comparar desde Ajustes (solo en claro): el mismo acento único, pero en verde pino, también
+   en botones y en lo seleccionado (con letra blanca encima). */
 :root[data-accent="pino"]:not([data-appearance="dark"]) {
-  --acc: #2F5D4E; --acc-soft: #E2EBE5; --acc-line: #B9CCC1;
-  --gold: #2F5D4E; --gold-soft: #E2EBE5; --mood5: #2F5D4E;
+  --acc: #2F5D4E; --acc-ink: #FFFFFF; --acc-fg: #2F5D4E; --acc-soft: #E2EBE5; --acc-line: #B9CCC1;
+  --btn: #2F5D4E; --btn-ink: #FFFFFF;
+  --gold: #2F5D4E; --gold-fg: #2F5D4E; --gold-soft: #E2EBE5; --mood5: #2F5D4E;
 }
 :root[data-appearance="dark"] {
   --bg: #111413; --surface: #191D1B; --sunken: #222724; --line: #2A302D; --line-strong: #39413D;
@@ -55,7 +57,7 @@
   /* Modo oscuro: negro con amarillo. Un solo acento (amarillo) para acción, foco y detalles. */
   --acc: #F2C94C; --acc-ink: #17140A; --acc-soft: #2A2511; --acc-line: #5C4C1C;
   --btn: #F2C94C; --btn-ink: #17140A;
-  --gold: #F2C94C; --gold-soft: #221F12;
+  --acc-fg: #F2C94C; --gold: #F2C94C; --gold-fg: #F2C94C; --gold-soft: #221F12;
   --danger: #E08A72;
   --cat0: #86A6CC; --cat1: #CF9C7E; --cat2: #84C29C; --cat3: #BFA0D2; --cat4: #A3A39B; --cat5: #E1939D;
   --mood1: #C98F7D; --mood2: #B9A27A; --mood3: #9C9B90; --mood4: #A3C7AE; --mood5: #F2C94C;
@@ -63,23 +65,23 @@
   --shadow-up: 0 -1px 0 #0006, 0 10px 40px #0008;
   color-scheme: dark;
 }
-/* En oscuro, lo seleccionado se marca en amarillo (en claro se invierte a tinta). */
-:root[data-appearance="dark"] .day-pill.on, :root[data-appearance="dark"] .cal-day.on,
-:root[data-appearance="dark"] .choice.on, :root[data-appearance="dark"] .choice:has(input:checked),
-:root[data-appearance="dark"] .today-tag { background: var(--acc); color: var(--acc-ink); }
-:root[data-appearance="dark"] .day-pill.on span, :root[data-appearance="dark"] .day-pill.on b { color: var(--acc-ink); }
-:root[data-appearance="dark"] .day-pill.on i, :root[data-appearance="dark"] .cal-day.on .marks u { background: var(--acc-ink); }
+/* Lo seleccionado se marca con el acento, en claro y en oscuro (antes, en claro, iba en tinta). */
+:root .day-pill.on, :root .cal-day.on,
+:root .choice.on, :root .choice:has(input:checked),
+:root .today-tag { background: var(--acc); color: var(--acc-ink); }
+:root .day-pill.on span, :root .day-pill.on b { color: var(--acc-ink); }
+:root .day-pill.on i, :root .cal-day.on .marks u { background: var(--acc-ink); }
 /* Hoy en amarillo, salvo cuando además está seleccionado (fondo amarillo): ahí va en tinta oscura. */
-:root[data-appearance="dark"] .day-pill.today:not(.on) b, :root[data-appearance="dark"] .cal-day.today:not(.on) { color: var(--acc); }
-:root[data-appearance="dark"] .week-dot.today span { color: var(--acc); }
-:root[data-appearance="dark"] .week-dot.today i { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
-:root[data-appearance="dark"] .heat button.today { box-shadow: inset 0 0 0 2px var(--acc); }
-:root[data-appearance="dark"] nav.tabbar button.on { color: var(--acc); }
-:root[data-appearance="dark"] .seg button.on { color: var(--acc); }
-:root[data-appearance="dark"] .pin-dots i.on { background: var(--acc); border-color: var(--acc); }
-:root[data-appearance="dark"] .wo-day.today { border-color: var(--acc); }
-:root[data-appearance="dark"] .ritual-icon.evening { background: var(--acc-soft); color: var(--acc); }
-:root[data-appearance="dark"] .focus .check.on { color: var(--acc-ink); }
+:root .day-pill.today:not(.on) b, :root .cal-day.today:not(.on) { color: var(--acc-fg); }
+:root .week-dot.today span { color: var(--acc-fg); }
+:root .week-dot.today i { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 18%, transparent); }
+:root .heat button.today { box-shadow: inset 0 0 0 2px var(--acc); }
+:root nav.tabbar button.on { color: var(--acc-fg); }
+:root .seg button.on { color: var(--acc-fg); }
+:root .pin-dots i.on { background: var(--acc); border-color: var(--acc); }
+:root .wo-day.today { border-color: var(--acc); }
+:root .ritual-icon.evening { background: var(--acc-soft); color: var(--acc-fg); }
+:root .focus .check.on { color: var(--acc-ink); }
 
 /* ===== Base ===== */
 [hidden] { display: none !important; }
@@ -159,7 +161,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 
 /* Acciones pequeñas y separadas (p. ej., «Abrir día» y «+ Evento» en el mes). */
 .pill-actions { display: flex; gap: 8px; }
-.pill { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 6px 12px; border-radius: 999px; background: var(--sunken); color: var(--acc); font-size: calc(13px * var(--ts)); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.pill { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 6px 12px; border-radius: 999px; background: var(--sunken); color: var(--acc-fg); font-size: calc(13px * var(--ts)); font-weight: 600; letter-spacing: 0; text-transform: none; }
 .pill .icon { width: 15px; height: 15px; }
 .pill:active { transform: scale(.97); }
 .range { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
@@ -170,8 +172,8 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 4px 10px; min-height: 28px; }
 .label { font-size: calc(12px * var(--ts)); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0; display: flex; align-items: center; gap: 6px; }
 .label .icon { width: 15px; height: 15px; }
-.label.gold { color: var(--gold); }
-.link { color: var(--acc); font-size: calc(14px * var(--ts)); font-weight: 550; min-height: 36px; display: inline-flex; align-items: center; gap: 4px; }
+.label.gold { color: var(--gold-fg); }
+.link { color: var(--acc-fg); font-size: calc(14px * var(--ts)); font-weight: 550; min-height: 36px; display: inline-flex; align-items: center; gap: 4px; }
 .muted { color: var(--mute); }
 .small { font-size: calc(13px * var(--ts)); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: var(--shadow); }
@@ -194,9 +196,9 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 /* Frase del día: tarjeta propia, con más presencia. */
 .quote { position: relative; margin: 20px 0 0; padding: 22px 22px 18px 24px; border-radius: var(--r-lg); background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent); overflow: hidden; }
 /* Las comillas, completas dentro de la tarjeta (antes asomaban cortadas por el borde de arriba). */
-.quote-mark { position: absolute; top: -2px; right: 16px; font: 400 96px/1 var(--serif); color: var(--gold); opacity: .18; pointer-events: none; }
+.quote-mark { position: absolute; top: -2px; right: 16px; font: 400 96px/1 var(--serif); color: var(--gold-fg); opacity: .18; pointer-events: none; }
 .quote blockquote { position: relative; margin: 0; font: italic 400 20px/1.45 var(--serif); color: var(--ink); text-wrap: pretty; }
-.quote figcaption { position: relative; margin-top: 12px; font: 650 calc(11px * var(--ts))/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.quote figcaption { position: relative; margin-top: 12px; font: 650 calc(11px * var(--ts))/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-fg); }
 .quote figcaption::before { content: "— "; }
 
 /* ===== Tira de días ===== */
@@ -254,7 +256,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .day-pill b { font: 400 calc(18px * var(--ts))/1.2 var(--display); font-variant-numeric: tabular-nums; }
 .day-pill i { position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
 .day-pill i.full { background: var(--acc); }
-.day-pill.today b { color: var(--acc); font-weight: 600; }
+.day-pill.today b { color: var(--acc-fg); font-weight: 600; }
 .day-pill.on { background: var(--ink); color: var(--bg); }
 .day-pill.on span, .day-pill.on b { color: var(--bg); }
 .day-pill.on i { background: var(--bg); opacity: .7; }
@@ -266,7 +268,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
   background: conic-gradient(var(--acc) calc(var(--p) * 1%), var(--line) 0);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px)); }
 .ring-day b.none::before { background: none; }
-.ring-day.full b { color: var(--acc); font-weight: 700; }
+.ring-day.full b { color: var(--acc-fg); font-weight: 700; }
 .ring-day.future { opacity: .45; }
 @media (hover: hover) { .ring-day:hover { background: var(--sunken); } }
 .entry-grid { display: grid; gap: 12px; }
@@ -275,8 +277,8 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 /* ===== Rituales (empezar / cerrar el día) ===== */
 .ritual { padding: 0; overflow: hidden; }
 .ritual-head { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 16px 18px; min-height: 64px; }
-.ritual-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); flex: none; }
-.ritual-icon.evening { background: var(--gold-soft); color: var(--gold); }
+.ritual-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc-fg); flex: none; }
+.ritual-icon.evening { background: var(--gold-soft); color: var(--gold-fg); }
 /* Punto «toca llenarla» sobre el ícono de la tarjeta: el mismo de la barra (ver navDots). */
 .ritual-icon { position: relative; }
 .ritual.has-dot .ritual-icon::after { content: ""; position: absolute; top: 0; right: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 2px var(--surface); }
@@ -321,7 +323,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .task-btn { width: 36px; height: 40px; display: grid; place-items: center; color: var(--mute); flex: none; border-radius: 10px; }
 @media (hover: hover) { .task-btn:hover { color: var(--ink); } }
-.task-btn.star.on { color: var(--gold); }
+.task-btn.star.on { color: var(--gold-fg); }
 .task-btn.star.on .icon { fill: currentColor; }
 /* El título «En foco» lleva la misma estrella rellena que marca las tareas en foco. */
 .group-label .label.gold .icon, .section-head .label.gold .icon { fill: currentColor; }
@@ -332,7 +334,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .task[data-sort] textarea:not(:focus) { -webkit-user-select: none; user-select: none; }
 .is-dragging .task textarea { pointer-events: none; }
 .add-row { display: flex; align-items: center; gap: 10px; padding: 6px 6px 4px; margin-top: 2px; border-top: 1px dashed var(--line); }
-.add-btn { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--acc); transition: background .15s; }
+.add-btn { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--acc-fg); transition: background .15s; }
 .add-btn:active { background: var(--sunken); }
 @media (hover: hover) { .add-btn:hover { background: var(--sunken); } }
 .add-row .add-btn .icon { color: inherit; margin: 0; }
@@ -441,7 +443,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .day-toggle.ok .icon { width: 14px; height: 14px; stroke-width: 2.4; }
 /* Marca de objetivo: con el lenguaje de las etiquetas («EN FOCO»), en verde y con la bandera
    rellena, para que se note; sin fondo ni borde, para que no parezca un botón. */
-.goal-tag { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; font-size: calc(10.5px * var(--ts)); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); }
+.goal-tag { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; font-size: calc(10.5px * var(--ts)); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--acc-fg); }
 .goal-tag .icon { width: 13px; height: 13px; stroke-width: 1.8; fill: currentColor; }
 .day-count { align-self: center; margin-left: 4px; font-size: calc(12px * var(--ts)); color: var(--mute); font-variant-numeric: tabular-nums; }
 /* Destinos de los avisos de Hoy: quedan justo bajo la cabecera fija al llevarlos a la vista. */
@@ -455,7 +457,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .look-focus { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; }
 .look-focus li { display: flex; align-items: flex-start; gap: 8px; font-size: calc(14px * var(--ts)); color: var(--ink); overflow-wrap: anywhere; }
 .look-focus li .icon, .look-focus li i { flex: none; width: 16px; height: 16px; margin-top: 2px; }
-.look-focus li .icon { color: var(--acc); stroke-width: 2.4; }
+.look-focus li .icon { color: var(--acc-fg); stroke-width: 2.4; }
 .look-focus li i { box-sizing: border-box; border: 1.5px solid var(--line-strong); border-radius: 50%; }
 .look-focus li.done span { color: var(--mute); }
 .review-q { font: 400 calc(16px * var(--ts))/1.4 var(--display); margin: 0 0 8px; }
@@ -470,7 +472,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .cal-month { margin: 2px 0 14px; text-align: center; font-size: calc(15px * var(--ts)); font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
 .cal .wd { font-size: calc(11px * var(--ts)); font-weight: 600; color: var(--mute); padding-bottom: 4px; }
 .cal-day { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; position: relative; aspect-ratio: 1; border-radius: 12px; font-size: calc(15px * var(--ts)); font-variant-numeric: tabular-nums; display: grid; place-items: center; }
-.cal-day.today { color: var(--acc); font-weight: 700; }
+.cal-day.today { color: var(--acc-fg); font-weight: 700; }
 .cal-day.on { background: var(--ink); color: var(--bg); }
 /* Días con eventos: número en negrita y puntos más grandes (uno por evento, hasta 3, del color de su área). */
 .cal-day .marks { position: absolute; bottom: 4px; left: 0; right: 0; display: flex; justify-content: center; gap: 3px; }
@@ -519,7 +521,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 
 /* ===== Código del Diario ===== */
 .lock { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 0 8px; }
-.lock-icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); margin-bottom: 14px; }
+.lock-icon { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc-fg); margin-bottom: 14px; }
 .lock-icon .icon { width: 26px; height: 26px; }
 .lock-title { font: 400 24px/1.25 var(--display); margin: 0 0 6px; }
 .lock-sub { color: var(--ink-2); font-size: calc(14px * var(--ts)); margin: 0 0 22px; max-width: 32ch; line-height: 1.5; }
@@ -551,7 +553,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .notes-toolbar { display: flex; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
 .notes-toolbar button { min-width: 42px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: calc(16px * var(--ts)); color: var(--ink-2); transition: background .15s, color .15s; }
 @media (hover: hover) { .notes-toolbar button:hover { background: var(--sunken); } }
-.notes-toolbar button[aria-pressed="true"] { background: var(--acc-soft); color: var(--acc); }
+.notes-toolbar button[aria-pressed="true"] { background: var(--acc-soft); color: var(--acc-fg); }
 .notes-toolbar button b { font-weight: 750; }
 .notes-toolbar button i { font-style: italic; font-family: var(--serif); font-size: calc(18px * var(--ts)); }
 .notes-toolbar .icon { width: 20px; height: 20px; }
@@ -571,7 +573,16 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
    desenfoque de fondo, que además cambia de ancho al desplazarse, podía quedar a mitad de pantalla.
    translateZ(0) le da su propia capa para que se mantenga pegado abajo. */
 /* Barra flotante pegada abajo, sobre la raya de inicio del iPhone (deja más pantalla a la vista). */
-nav.tabbar { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: max(10px, calc(env(safe-area-inset-bottom) - 12px)); transform: translateZ(0); -webkit-transform: translateZ(0); z-index: 10; display: flex; gap: 2px; padding: 6px; width: min(calc(100vw - 24px), 420px); background: color-mix(in srgb, var(--surface) 74%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-up); }
+nav.tabbar { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: max(10px, calc(env(safe-area-inset-bottom) - 12px)); z-index: 10; display: flex; align-items: stretch; gap: 10px; width: min(calc(100vw - 24px), 440px); }
+/* El Diario aparte, a la izquierda, en un círculo (como el buscador de Apple TV); las otras cuatro, juntas. */
+nav.tabbar .nav-group, nav.tabbar .nav-solo { transform: translateZ(0); -webkit-transform: translateZ(0); background: color-mix(in srgb, var(--surface) 74%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); border: 1px solid var(--line); box-shadow: var(--shadow-up); }
+nav.tabbar .nav-group { position: relative; flex: 1; min-width: 0; display: flex; gap: 2px; padding: 6px; border-radius: 24px; }
+nav.tabbar .nav-group button { min-width: 0; }
+nav.tabbar .nav-solo { flex: none; display: flex; padding: 6px; border-radius: 50%; }
+nav.tabbar .nav-solo button { border-radius: 50%; justify-content: center; transition: color .2s, background .25s; }
+nav.tabbar .nav-solo button span { display: none; }
+nav.tabbar .nav-solo button.on { background: var(--sunken); }
+nav.tabbar .nav-solo button.has-dot::after { left: auto; right: 10px; top: 8px; }
 nav.tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 7px; border-radius: 18px; font-size: calc(11px * var(--ts)); font-weight: 600; color: var(--mute); transition: color .2s, background .2s; }
 nav.tabbar button .icon { width: 23px; height: 23px; }
 /* Punto de aviso (ver navDots en render.js): sobre el ícono, en el color de acción. */
@@ -579,7 +590,7 @@ nav.tabbar button { position: relative; }
 nav.tabbar button.has-dot::after { content: ""; position: absolute; top: 4px; left: calc(50% + 17px); width: 6px; height: 6px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 2px var(--surface); }
 nav.tabbar button.on { color: var(--ink); }
 /* La sombra de la sección activa: una sola pieza que se desliza entre secciones (placeTabPill). */
-nav.tabbar .tab-pill { position: absolute; left: 0; top: 0; border-radius: 18px; background: var(--sunken); pointer-events: none; transition: transform .32s cubic-bezier(.3, .9, .3, 1), width .32s cubic-bezier(.3, .9, .3, 1), height .32s; }
+nav.tabbar .tab-pill { position: absolute; left: 0; top: 0; border-radius: 18px; background: var(--sunken); pointer-events: none; transition: transform .32s cubic-bezier(.3, .9, .3, 1), width .32s cubic-bezier(.3, .9, .3, 1), height .32s, opacity .2s; }
 @media (prefers-reduced-motion: reduce) { nav.tabbar .tab-pill { transition: none; } }
 /* La barra queda siempre igual, con íconos y nombres (se probó achicarla al bajar y se descartó). */
 nav.tabbar button span { display: block; }
@@ -593,7 +604,7 @@ nav.tabbar button[data-a="go"] span { font-family: var(--display); font-weight: 
 .journal-search:focus-within { border-color: var(--acc); }
 .journal-search input:focus-visible { outline: none; } /* el recuadro ya marca el foco */
 .entry mark { background: var(--gold-soft); color: var(--ink); border-radius: 3px; padding: 0 1px; }
-:root[data-appearance="dark"] .entry mark { background: var(--acc-soft); color: var(--acc); }
+:root[data-appearance="dark"] .entry mark { background: var(--acc-soft); color: var(--acc-fg); }
 /* Deslizar una tarea (celular, ver swipeRows): el contenido se corre a la izquierda y detrás aparecen
    sus acciones, que crecen con el dedo. */
 [data-swipe-row] { touch-action: pan-y; overflow-x: clip; }
@@ -615,7 +626,9 @@ nav.tabbar button[data-a="go"] span { font-family: var(--display); font-weight: 
 .range-nav button::after { inset: -7px -2px; border-radius: 0; } /* sin pisar la flecha vecina */
 .day-toggle::after { content: ""; position: absolute; inset: -7px -2px; }
 /* Ritual abierto en primer plano (ver applyRitualFocus en render.js): el resto se atenúa. */
-#v.ritual-focus .dimmed { opacity: .35; }
+/* Con un ritual abierto en primer plano, lo atenuado no responde (se puede desplazar la página, pero no
+   marcar ni abrir nada); tocar fuera de la tarjeta la cierra (ritualOutside en interactions.js). */
+#v.ritual-focus .dimmed { opacity: .35; pointer-events: none; }
 #v.dim-in .dimmed { animation: dim-in .4s var(--ease); }
 @keyframes dim-in { from { opacity: 1; } }
 /* Notas en modo enfoque: ventana flotante con bordes redondeados (no ocupa toda la pantalla); solo el
@@ -685,7 +698,7 @@ dialog.sheet .sheet-head { touch-action: none; }
 .date-grid button { display: flex; flex-direction: column; align-items: center; padding: 8px 0; border-radius: 12px; background: var(--sunken); font-size: calc(11px * var(--ts)); color: var(--mute); }
 .date-grid button b { font-size: calc(16px * var(--ts)); color: var(--ink); font-weight: 600; }
 .date-grid button:disabled { opacity: .3; }
-.date-grid button.today b { color: var(--acc); }
+.date-grid button.today b { color: var(--acc-fg); }
 .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--line); font-size: calc(15px * var(--ts)); }
 .toggle-row:last-child { border-bottom: 0; }
 /* Fila que depende de la anterior (p. ej., «Desde las» bajo «Ofrecer organizar mañana»). */
@@ -710,7 +723,7 @@ dialog.sheet .sheet-head { touch-action: none; }
 #notify-prefs > .btn { width: 100%; }
 #notify-prefs .row-actions { margin-top: 0; }
 .account { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
-.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--acc-soft); color: var(--acc); display: grid; place-items: center; font-weight: 700; flex: none; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--acc-soft); color: var(--acc-fg); display: grid; place-items: center; font-weight: 700; flex: none; }
 .account div { min-width: 0; }
 .account strong { display: block; overflow-wrap: anywhere; font-size: calc(15px * var(--ts)); }
 .account small { color: var(--mute); font-size: calc(13px * var(--ts)); }
@@ -755,26 +768,26 @@ html:has(dialog[open]) #back-now { display: none; }
 .brand-main { display: flex; align-items: center; gap: calc(var(--brand-size) * .26); }
 .brand-ring { width: calc(var(--brand-size) * .9); height: calc(var(--brand-size) * .9); flex: none; overflow: visible; }
 .brand-ring path { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
-.brand-ring circle { fill: var(--gold); }
+.brand-ring circle { fill: var(--gold-fg); }
 .brand-name { font: 300 var(--brand-size)/.8 var(--brand); letter-spacing: -.01em; color: var(--ink); padding-bottom: calc(var(--brand-size) * .1); }
 /* «by estoi» en --ink-2 (antes --mute: poco contraste, no se leía bien). --by-scale agranda solo la firma. */
 .brand-by { font: 400 calc(var(--brand-size) * .34 * var(--by-scale, 1))/1 var(--brand); color: var(--ink-2); padding-left: calc(var(--brand-size) * 1.16); white-space: nowrap; }
 .estoico { font: 500 calc(var(--brand-size) * .46 * var(--by-scale, 1))/1 "Cormorant Garamond", Georgia, serif; color: var(--ink-2); letter-spacing: .005em; }
 .estoico b { font-weight: 700; color: var(--ink); }
-.estoico i { font-style: normal; font-weight: 700; color: var(--gold); font-size: 1.3em; line-height: 0; } /* punto más grueso */
+.estoico i { font-style: normal; font-weight: 700; color: var(--gold-fg); font-size: 1.3em; line-height: 0; } /* punto más grueso */
 
 /* ===== Acceso ===== */
 .access-shell { min-height: 100svh; width: min(100%, 980px); margin: auto; padding: 56px 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
 .access-brand { margin-bottom: 48px; --brand-size: clamp(44px, 5.4vw, 54px); }
-.access-eyebrow { font-size: calc(12px * var(--ts)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); margin: 0 0 14px; }
+.access-eyebrow { font-size: calc(12px * var(--ts)); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--acc-fg); margin: 0 0 14px; }
 .access-intro h1 { font: 300 58px/1.06 var(--display); letter-spacing: -.01em; margin: 0 0 20px; }
-.access-intro h1 em { color: var(--acc); font-family: var(--serif); font-weight: 400; }
+.access-intro h1 em { color: var(--acc-fg); font-family: var(--serif); font-weight: 400; }
 .access-lead { color: var(--ink-2); font-size: calc(16px * var(--ts)); line-height: 1.7; margin: 0; max-width: 34ch; }
 .access-detail { display: flex; gap: 8px; margin-top: 30px; }
 .access-detail span { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
 .access-detail span:first-child { background: var(--acc); }
 .access-card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 32px 28px; box-shadow: var(--shadow); }
-.access-symbol { width: 44px; height: 44px; border-radius: 14px; background: var(--acc-soft); color: var(--acc); display: grid; place-items: center; margin-bottom: 22px; }
+.access-symbol { width: 44px; height: 44px; border-radius: 14px; background: var(--acc-soft); color: var(--acc-fg); display: grid; place-items: center; margin-bottom: 22px; }
 .access-symbol svg { width: 22px; height: 22px; }
 .access-card h2 { font: 300 28px/1.2 var(--display); margin: 0 0 8px; }
 .access-description { color: var(--ink-2); font-size: calc(15px * var(--ts)); line-height: 1.6; margin: 0 0 24px; }
@@ -789,7 +802,7 @@ html:has(dialog[open]) #back-now { display: none; }
 .auth-feedback:empty { display: none; }
 #access[data-error=true] .auth-feedback { color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, transparent); padding: 10px 12px; border-radius: 10px; }
 #code { font-size: 26px; letter-spacing: .25em; text-align: center; font-variant-numeric: tabular-nums; }
-.otp-address { font-size: calc(13px * var(--ts)); color: var(--acc); background: var(--acc-soft); border-radius: 10px; padding: 10px 12px; margin: 0 0 20px; overflow-wrap: anywhere; }
+.otp-address { font-size: calc(13px * var(--ts)); color: var(--acc-fg); background: var(--acc-soft); border-radius: 10px; padding: 10px 12px; margin: 0 0 20px; overflow-wrap: anywhere; }
 .access-secondary { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; font-size: calc(13px * var(--ts)); color: var(--mute); }
 .access-secondary button, .access-signout { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); font-size: calc(13px * var(--ts)); }
 .access-signout { width: 100%; }
@@ -811,7 +824,7 @@ dialog.sheet.center-sheet[open] { animation: center-in .26s var(--ease); }
 .center-sheet .sheet-head { padding-top: 16px; }
 .center-sheet .sheet-body { padding-bottom: 20px; }
 /* Ideas de hábitos (en «Nuevo hábito»). */
-.ideas-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--acc); font-weight: 600; font-size: calc(14px * var(--ts)); min-height: 36px; }
+.ideas-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--acc-fg); font-weight: 600; font-size: calc(14px * var(--ts)); min-height: 36px; }
 .ideas-toggle .icon { width: 17px; height: 17px; }
 .habit-ideas { display: grid; gap: 14px; margin-top: 10px; padding: 14px; border-radius: var(--r-md); background: var(--sunken); }
 .idea-title { display: block; margin: 0 0 8px 2px; font-size: calc(12px * var(--ts)); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
@@ -841,7 +854,7 @@ dialog.sheet.center-sheet[open] { animation: center-in .26s var(--ease); }
 .ritual-note .link { margin-left: auto; flex: none; min-height: 28px; padding: 3px 12px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: calc(12px * var(--ts)); font-weight: 500; color: var(--mute); text-decoration: none; }
 /* Hoy: selector de noche → frase → avisos → «Empieza tu día», con el mismo espacio entre cada bloque. */
 .plan-switch { display: flex; align-items: center; gap: 10px; margin-top: 20px; padding: 6px 6px 6px 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); }
-.plan-switch > .icon { width: 18px; height: 18px; color: var(--gold); }
+.plan-switch > .icon { width: 18px; height: 18px; color: var(--gold-fg); }
 .plan-switch > span { flex: 1; min-width: 0; font-size: calc(14px * var(--ts)); color: var(--ink-2); line-height: 1.3; }
 .plan-switch .seg { flex: none; }
 .plan-switch .seg button { min-height: 34px; padding: 0 14px; }
@@ -885,7 +898,12 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   .plan-head-panel .plan-range b { flex: 0 0 auto; min-width: 18em; }
   .range-nav button:hover { background: var(--line); }
 
-  nav.tabbar { left: 0; right: auto; margin: 0; top: 0; bottom: 0; transform: none; -webkit-transform: none; width: 232px; flex-direction: column; gap: 4px; padding: 26px 16px 18px; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transition: none; }
+  nav.tabbar { left: 0; right: auto; margin: 0; top: 0; bottom: 0; transform: none; -webkit-transform: none; width: 232px; flex-direction: column; align-items: stretch; gap: 4px; padding: 26px 16px 18px; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transition: none; }
+  nav.tabbar .nav-group, nav.tabbar .nav-solo { display: contents; }
+  nav.tabbar .nav-solo button { border-radius: 12px; justify-content: flex-start; }
+  nav.tabbar .nav-solo button span { display: block; }
+  nav.tabbar .nav-solo button.on { background: transparent; }
+  nav.tabbar .nav-solo button.has-dot::after { top: 50%; right: 14px; }
   nav.tabbar button { flex: none; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 11px 14px; border-radius: 12px; font-size: calc(15px * var(--ts)); font-weight: 550; }
   nav.tabbar button span { max-height: none; opacity: 1; }
   nav.tabbar button.has-dot::after { top: 50%; left: auto; right: 14px; transform: translateY(-50%); }
@@ -942,7 +960,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
   .wo-list li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wo-list li.done { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--line-strong); }
   .wo-list li:not(.ev):not(.more) { text-transform: uppercase; font-size: calc(11px * var(--ts)); font-weight: 400; letter-spacing: .07em; }
-  .wo-list li.ev { color: var(--acc); }
+  .wo-list li.ev { color: var(--acc-fg); }
   .wo-list li.more { color: var(--mute); font-size: calc(12px * var(--ts)); }
   .wo-list time { font-variant-numeric: tabular-nums; opacity: .8; }
 
@@ -1011,14 +1029,14 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .sw-line { display: block; height: 5px; flex: 1; border-radius: 3px; background: var(--si); opacity: .55; }
 .sw-line.short { flex: 0 0 55%; }
 .look-auto { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 0; color: var(--ink-2); }
-.look-auto.on { color: var(--acc); font-weight: 600; }
+.look-auto.on { color: var(--acc-fg); font-weight: 600; }
 .look-auto .icon { width: 15px; height: 15px; }
 
 /* Hoja «Día cerrado»: lista de lo que quedó pendiente. */
 .carry-list { list-style: none; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); display: grid; gap: 8px; }
 .carry-list li { display: flex; align-items: center; gap: 10px; font-size: calc(15px * var(--ts)); }
 .carry-list .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mute); flex: none; margin: 0 4px; }
-.carry-list .star-fill { width: 14px; height: 14px; color: var(--gold); fill: currentColor; flex: none; }
+.carry-list .star-fill { width: 14px; height: 14px; color: var(--gold-fg); fill: currentColor; flex: none; }
 
 /* Ritual terminado y cerrado: una línea discreta «✓ Empieza tu día · Listo» (se abre para leerlo). */
 .ritual.compact { background: transparent; box-shadow: none; border: 1px dashed var(--line); }
@@ -1027,7 +1045,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .ritual.compact .ritual-icon .icon { width: 14px; height: 14px; }
 .ritual.compact .ritual-text { display: flex; align-items: baseline; gap: 8px; }
 .ritual.compact .ritual-text strong { color: var(--ink-2); } /* misma letra que el título del ritual abierto */
-.ritual.compact .ritual-text small { margin: 0; font: 400 calc(17px * var(--ts))/1.3 var(--display); color: var(--acc); font-style: normal; } /* «Listo» en la misma letra que el título */
+.ritual.compact .ritual-text small { margin: 0; font: 400 calc(17px * var(--ts))/1.3 var(--display); color: var(--acc-fg); font-style: normal; } /* «Listo» en la misma letra que el título */
 .ritual.compact .chev .icon { width: 16px; height: 16px; }
 
 /* Diario: resumen del mes en cuatro cifras. */
@@ -1057,7 +1075,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .overdue-row { display: grid; gap: 8px; padding: 8px 0 10px; }
 .overdue-row + .overdue-row { border-top: 1px solid var(--line); padding-top: 12px; }
 .overdue-row .caps { overflow-wrap: anywhere; }
-.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--gold); fill: currentColor; }
+.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--gold-fg); fill: currentColor; }
 /* «Listo» queda siempre a la vista, aunque haya muchas pendientes. */
 .overdue-done .btn { white-space: normal; line-height: 1.25; }
 .overdue-done { position: sticky; bottom: 0; margin: 4px 0 -14px; padding: 10px 0 14px; background: var(--surface); }
@@ -1098,9 +1116,9 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 
 /* ===== Vacíos del primer uso (ver emptyState en views/common.js) ===== */
 .empty-state { text-align: center; padding: 26px 22px 22px; }
-.empty-badge { position: relative; width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc); }
+.empty-badge { position: relative; width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft); color: var(--acc-fg); }
 .empty-badge::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1px dashed currentColor; opacity: .35; }
-.empty-badge.gold { background: var(--gold-soft); color: var(--gold); }
+.empty-badge.gold { background: var(--gold-soft); color: var(--gold-fg); }
 .empty-badge .icon { width: 28px; height: 28px; stroke-width: 1.5; }
 .empty-state h3 { font: 400 calc(19px * var(--ts))/1.25 var(--display); margin: 0 0 6px; }
 .empty-state p { color: var(--mute); font-size: calc(14.5px * var(--ts)); line-height: 1.45; margin: 0 auto; max-width: 300px; }
@@ -1108,8 +1126,8 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 
 /* ===== Celebraciones sutiles (ver celebrate.js) ===== */
 /* Un anillo que se cierra alrededor del ✓ de lo que se tocó y ocho destellos breves. */
-.celebrate { position: absolute; z-index: 30; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none; color: var(--acc); animation: c-out 1.35s var(--ease) forwards; }
-.celebrate.gold { color: var(--gold); }
+.celebrate { position: absolute; z-index: 30; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none; color: var(--acc-fg); animation: c-out 1.35s var(--ease) forwards; }
+.celebrate.gold { color: var(--gold-fg); }
 .celebrate svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .celebrate .c-ring { stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: center; animation: c-ring .55s var(--ease) forwards; }
 .celebrate i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: currentColor; opacity: 0; transform: rotate(var(--a)) translateY(0); animation: c-spark .6s .5s var(--ease) forwards; }
