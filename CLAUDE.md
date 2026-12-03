@@ -369,8 +369,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   días» y deshacer (`deleteWeekTask`). Misma regla que «Convertir en objetivo» y «Pasar a la próxima».
 - Ayudas en Plan › Semana: «Toca las letras bajo cada tarea para llevarla a un día.» va bajo la
   primera lista con tareas que tengan letras; bajo «Tu semana día a día» solo «Toca un día para abrirlo.».
-- Objetivo (sin días): opción del menú ⋯ de una tarea semanal («Convertir en objetivo» / «Repartir
-  en días», debajo de la opción de foco). Guarda `goal`, oculta las letras de los días y muestra
+- Objetivo (sin días): opción del menú ⋯ de una tarea semanal («Convertir en objetivo» / «Quitar
+  objetivo», debajo de la opción de foco). Guarda `goal`, oculta las letras de los días y muestra
   la marca «Objetivo» como etiqueta verde en mayúsculas con bandera (estilo «EN FOCO», sin fondo para que no parezca botón); se marca a
   mano. Al convertirla se quitan sus copias pendientes de los días (las hechas quedan, sueltas) y
   se puede deshacer. Sigue siendo objetivo al pasar a otra semana. Una tarea semanal **ya hecha**
@@ -454,14 +454,16 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   («TAREAS», 12 px), sin negrita y en color de tinta, para que todo se vea uniforme (decisión de los
   fundadores tras probar versalitas, mayúsculas más grandes y minúsculas). Se guardan tal como se
   escriben (`text-transform`); «Añadir tarea» se ve en texto normal.
-- Paleta: **un solo acento, el mismo amarillo en claro y en oscuro** (`#F2C94C`), en todo lo que es
-  relleno: botones (con letra oscura), casillas marcadas, día elegido, interruptores, bordes, selección
-  (las reglas que antes eran solo del modo oscuro ahora valen en los dos). Para **textos e íconos finos**
-  en el color del acento, en claro va un amarillo oscuro (`--acc-fg`/`--gold-fg`: `#806300`, 5:1): el
-  amarillo puro como texto sobre papel da 1,4:1 y no se lee; en oscuro es el mismo amarillo. Antes, en
-  claro: mostaza (`#8A6212`) con botones en tinta, y antes verde pino + bronce. Ajustes › «Color de
-  acento» (Amarillo | Pino, de cada dispositivo, `localStorage['focus-acento']`, `data-accent`) deja
-  comparar con pino: el mismo acento único en verde, también en botones y selección (letra blanca). Los colores de las áreas (`--cat*`) y del
+- Paleta: **tres colores por modo, y el claro es el inverso del oscuro**: fondo, tinta y el MISMO
+  amarillo (`#F2C94C`). Nada de mostaza ni amarillo oscuro (se probaron `#8A6212` y `#806300` y los
+  fundadores los rechazaron: eran un cuarto color). El amarillo es **relleno** (botones con letra en
+  tinta, casillas, día elegido, interruptores, puntos, estrella del foco con borde de tinta, sección
+  activa en un fondo amarillo suave, subrayado de «hoy» y de «a la vez.»). Lo que en oscuro es **texto o
+  ícono amarillo, en claro va en tinta** (`--acc-fg`/`--gold-fg` = tinta): el amarillo como texto sobre
+  papel no se lee (1,4:1). Ajustes › «Estilo del modo claro» (de cada dispositivo,
+  `localStorage['focus-acento']`, `data-accent`): **Papel** (por defecto: papel cálido, tinta, amarillo),
+  **Piedra** (gris frío sacado del tono del modo oscuro, tinta, amarillo: el inverso más literal) y
+  **Pino** (papel, tinta, verde pino; también en botones y foco, letra blanca). Los colores de las áreas (`--cat*`) y del
   ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
   de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente del
   logo «focus», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo
@@ -488,7 +490,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   **Outfit liviana** (300, elegida entre unas 20 fuentes), y debajo, más chico, «by estoico.». Antes:
   «FOCUS» en mayúsculas con la imagen del logo antiguo (azul). «estoico.» va en Cormorant Garamond con
   **«estoi» suave y «co.» fuerte** (el énfasis en «co.», de *company*); el punto toma el color del
-  producto que firma (bronce en Focus; amarillo en oscuro) y va en tinta cuando estoico. va sola. Sin
+  producto que firma (en Focus, el amarillo, en claro y en oscuro) y va en tinta cuando estoico. va sola. Sin
   azul. Tres fondos: **papel, pino y noche**. Ícono de la app: por defecto papel en modo claro y noche en oscuro; Ajustes › «Ícono de la app» deja elegir Automático, Papel, Pino o Noche (de cada dispositivo, `localStorage['focus-icono']`; `storedIcon`/`appIcon` en `ui.js`; para verlo en el iPhone hay que volver a agregar la app a inicio)
   (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
   `--brand-size`), no imagen: sigue al tema solo. Fuentes incluidas en `public/fonts/` porque la

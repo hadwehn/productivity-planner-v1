@@ -156,7 +156,7 @@ export function applyTheme(pref = storedAppearance()) {
   const root = document.documentElement;
   root.dataset.appearance = dark ? 'dark' : 'light';
   const meta = $('meta[name="theme-color"]');
-  if (meta) meta.content = dark ? '#111413' : '#F4F1EB';
+  if (meta) meta.content = dark ? '#111413' : storedAccent() === 'piedra' ? '#EDEFED' : '#F4F1EB';
   // Mismo cambio de ícono que hace theme-init.js al cargar (pestaña del navegador y «Añadir a inicio»).
   const icon = `icons/focus-${appIcon(dark)}-192.png?v=2`;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => {
@@ -166,15 +166,19 @@ export function applyTheme(pref = storedAppearance()) {
 }
 media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyTheme('auto'); });
 
-// ——— Color de acento en modo claro: mostaza (por defecto) o pino (el anterior), para comparar ———
-// De este dispositivo, como la apariencia. theme-init.js lo aplica antes de pintar.
+// ——— Estilo del modo claro: papel (por defecto), piedra o pino, para comparar ———
+// De este dispositivo, como la apariencia. theme-init.js lo aplica antes de pintar. Valores antiguos
+// ('mostaza', 'amarillo') pasan a papel.
 const ACCENT_KEY = 'focus-acento';
+const ACCENTS = ['papel', 'piedra', 'pino'];
 export function storedAccent() {
-  try { return localStorage.getItem(ACCENT_KEY) === 'pino' ? 'pino' : 'mostaza'; } catch { return 'mostaza'; }
+  try { const v = localStorage.getItem(ACCENT_KEY); return ACCENTS.includes(v) ? v : 'papel'; } catch { return 'papel'; }
 }
 export function setAccent(pick) {
-  try { localStorage.setItem(ACCENT_KEY, pick === 'pino' ? 'pino' : 'mostaza'); } catch { /* almacenamiento bloqueado */ }
-  if (pick === 'pino') document.documentElement.dataset.accent = 'pino'; else delete document.documentElement.dataset.accent;
+  const v = ACCENTS.includes(pick) ? pick : 'papel';
+  try { localStorage.setItem(ACCENT_KEY, v); } catch { /* almacenamiento bloqueado */ }
+  if (v === 'papel') delete document.documentElement.dataset.accent; else document.documentElement.dataset.accent = v;
+  applyTheme(currentPref);
 }
 
 // ——— Ícono de la app: también de cada dispositivo (es el de su pantalla de inicio) ———

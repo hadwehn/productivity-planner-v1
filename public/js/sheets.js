@@ -446,7 +446,7 @@ export function weekMenu(list, i) {
   }
   const focusMove = `<button data-a="weekmove" data-list="${list}" data-i="${i}">${icon(list === 'a' ? 'starOff' : 'star')}${list === 'a' ? tr('Pasar a «También esta semana»', 'Move to “Also this week”') : tr('Pasar al foco de la semana', 'Move to weekly focus')}</button>`;
   const goalBtn = row.goal
-    ? `<button data-a="weekgoal" data-list="${list}" data-i="${i}">${icon('calendar')}${tr('Repartir en días', 'Split into days')}</button>`
+    ? `<button data-a="weekgoal" data-list="${list}" data-i="${i}">${icon('close')}${tr('Quitar objetivo', 'Remove goal')}</button>`
     : `<button data-a="weekgoal" data-list="${list}" data-i="${i}" data-on="1">${icon('flag')}${tr('Convertir en objetivo', 'Turn into a goal')}</button>`;
   // Hecha: no se renombra ni se lleva a días, pero sí puede marcarse como objetivo (o dejar de serlo)
   // y eliminarse.
@@ -483,7 +483,7 @@ export function weekAction(kind, list, i) {
     closeSheet();
     if (r.error) { toast(r.error); return; }
     render();
-    if (kind === 'ungoal') { toast(tr('Ya puedes llevarla a días concretos.', 'You can now place it on specific days.')); return; }
+    if (kind === 'ungoal') { toast(tr('Ya no es objetivo: puedes llevarla a días.', 'No longer a goal: you can place it on days.')); return; }
     const msg = r.removed === 0 ? tr('Ahora es un objetivo de la semana', 'Now it’s a goal for the week')
       : r.removed === 1 ? tr('Ahora es un objetivo. Se quitó de 1 día.', 'Now it’s a goal. Removed from 1 day.')
         : tr(`Ahora es un objetivo. Se quitó de ${r.removed} días.`, `Now it’s a goal. Removed from ${r.removed} days.`);
@@ -698,7 +698,7 @@ export function welcome() {
 
 // Elegir la apariencia en la bienvenida: dos muestras (clara y oscura) y la opción de seguir al celular.
 // Cada muestra usa colores fijos de su modo, para que se vea igual sin importar el modo actual.
-const SWATCH = { light: ['#F4F1EB', '#FBFAF7', '#1E2321', '#8A6212', '#E3DDD2'], dark: ['#111413', '#191D1B', '#ECE8E1', '#F2C94C', '#2A302D'] };
+const SWATCH = { light: ['#F4F1EB', '#FBFAF7', '#1E2321', '#F2C94C', '#E3DDD2'], dark: ['#111413', '#191D1B', '#ECE8E1', '#F2C94C', '#2A302D'] };
 function swatch(mode) {
   const [bg, card, ink, acc, line] = SWATCH[mode];
   return `<span class="swatch" style="--sb:${bg};--sc:${card};--si:${ink};--sa:${acc};--sl:${line}" aria-hidden="true">

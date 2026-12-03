@@ -55,13 +55,14 @@ fondos oscuros). Los `-con-fondo` traen el fondo pintado.
 
 | Fondo | Fondo | Tinta (anillo, «focus», «co») | Suave («estoi», «by») | Punto |
 |---|---|---|---|---|
-| Papel | `#F4F1EB` | `#1E2321` | `#4A504C` | mostaza `#8A6212` |
+| Papel | `#F4F1EB` | `#1E2321` | `#4A504C` | amarillo `#F2C94C` |
 | Pino | `#2F5D4E` | `#F4F1EB` | `#D7E3DC` | bronce claro `#E2B567` |
 | Noche | `#111413` | `#ECE8E1` | `#C3C1B9` | amarillo `#F2C94C` |
 
-Son los mismos de la app (`:root` en `public/styles.css`): en claro, papel, tinta y mostaza (un solo
-acento; los botones principales en tinta) y en oscuro, negro con amarillo. El pino queda como fondo del
-ícono y del logo, no como color de la interfaz.
+Son los mismos de la app (`:root` en `public/styles.css`): tres colores por modo, y el claro es el
+inverso del oscuro (papel, tinta y el mismo amarillo; noche, hueso y amarillo). En claro el amarillo es
+relleno o marca, nunca texto: el texto va en tinta. Sin mostaza. El pino queda como fondo del ícono y
+del logo, y como estilo alternativo del modo claro en Ajustes.
 
 ## Tipografía
 

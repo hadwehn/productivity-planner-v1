@@ -23,17 +23,19 @@
   --ts: 1; /* escala del texto: 1 normal, 1.14 «Texto más grande» (Ajustes) */
   --bg: #F4F1EB; --surface: #FBFAF7; --sunken: #ECE8E0; --line: #E3DDD2; --line-strong: #D3CBBE;
   --ink: #1E2321; --ink-2: #4A504C; --mute: #69695F; /* --mute: contraste ≥ 4,5:1 (AA) sobre fondo, superficie y hundido */
-  /* Papel, tinta y el mismo amarillo del modo oscuro (#F2C94C), en todo lo que es relleno: botones,
-     casillas marcadas, día elegido, interruptores, bordes, con letra oscura encima (11,6:1). Para
-     textos e íconos finos en el color del acento (--acc-fg, --gold-fg) va un amarillo oscuro (#806300,
-     5:1 sobre el fondo): el amarillo puro como texto sobre papel da 1,4:1 y no se lee. Antes: mostaza
-     (#8A6212) con botones en tinta. */
-  --acc: #F2C94C; --acc-ink: #17140A; --acc-fg: #806300; --acc-soft: #FBF1D2; --acc-line: #EDD58E;
-  --btn: #F2C94C; --btn-ink: #17140A;
-  --gold: #F2C94C; --gold-fg: #806300; --gold-soft: #FBF1D2;
+  /* Modo claro = el inverso del oscuro: papel, tinta y el MISMO amarillo (#F2C94C). Tres colores.
+     El amarillo va como relleno (botones, casillas, día elegido, interruptores, puntos, marcas) con
+     tinta encima (10:1). Lo que en oscuro es texto o ícono amarillo, en claro va en tinta: el amarillo
+     como texto sobre papel da 1,4:1 y no se lee, y oscurecerlo lo vuelve mostaza (se probó #8A6212 y
+     #806300 y se descartó: era un cuarto color). --acc-fg/--gold-fg = texto en «color de acento». */
+  --acc: #F2C94C; --acc-ink: #1E2321; --acc-fg: #1E2321; --acc-soft: #FBF1D2; --acc-line: #EDD58E;
+  --btn: #F2C94C; --btn-ink: #1E2321;
+  --gold: #F2C94C; --gold-fg: #1E2321; --gold-soft: #FBF1D2;
+  --star-fill: #F2C94C; /* estrella del foco: amarilla con borde de tinta */
+  --ring: #1E2321; /* contorno del foco del teclado */
   --danger: #B4472C;
   --cat0: #4F6D8F; --cat1: #9C6B4E; --cat2: #4F8A66; --cat3: #8B6A9E; --cat4: #8A8A82; --cat5: #B5636E;
-  --mood1: #9E6B5B; --mood2: #B79A6A; --mood3: #A8A79A; --mood4: #6F9A80; --mood5: #E0B83A;
+  --mood1: #9E6B5B; --mood2: #B79A6A; --mood3: #A8A79A; --mood4: #6F9A80; --mood5: #F2C94C;
   --shadow: 0 1px 2px #2b25180a, 0 8px 24px #2b25180d;
   --shadow-up: 0 -1px 0 #2b25180a, 0 10px 40px #2b25181f;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
@@ -44,12 +46,22 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light;
 }
-/* Pino, para comparar desde Ajustes (solo en claro): el mismo acento único, pero en verde pino, también
-   en botones y en lo seleccionado (con letra blanca encima). */
+/* Estilos del modo claro, para comparar desde Ajustes › «Estilo del modo claro» (de este dispositivo).
+   Cada uno es de tres colores: fondo, tinta y un acento. El oscuro no cambia.
+   Piedra: el mismo amarillo, pero el fondo y los grises salen del tono del modo oscuro (gris verdoso
+   frío) en vez del papel cálido: es el inverso más literal del oscuro y se ve más limpio. */
+:root[data-accent="piedra"]:not([data-appearance="dark"]) {
+  --bg: #EDEFED; --surface: #F9FAF9; --sunken: #E2E6E3; --line: #D7DCD8; --line-strong: #C3CAC5;
+  --ink: #111413; --ink-2: #3F4642; --mute: #5A625D;
+  --acc-ink: #111413; --acc-fg: #111413; --btn-ink: #111413; --gold-fg: #111413; --ring: #111413;
+  --acc-soft: #F8EDC8; --gold-soft: #F8EDC8;
+}
+/* Pino: papel, tinta y verde pino (también en botones, lo elegido y el foco; letra blanca encima). */
 :root[data-accent="pino"]:not([data-appearance="dark"]) {
   --acc: #2F5D4E; --acc-ink: #FFFFFF; --acc-fg: #2F5D4E; --acc-soft: #E2EBE5; --acc-line: #B9CCC1;
   --btn: #2F5D4E; --btn-ink: #FFFFFF;
   --gold: #2F5D4E; --gold-fg: #2F5D4E; --gold-soft: #E2EBE5; --mood5: #2F5D4E;
+  --star-fill: #2F5D4E; --ring: #2F5D4E;
 }
 :root[data-appearance="dark"] {
   --bg: #111413; --surface: #191D1B; --sunken: #222724; --line: #2A302D; --line-strong: #39413D;
@@ -58,6 +70,7 @@
   --acc: #F2C94C; --acc-ink: #17140A; --acc-soft: #2A2511; --acc-line: #5C4C1C;
   --btn: #F2C94C; --btn-ink: #17140A;
   --acc-fg: #F2C94C; --gold: #F2C94C; --gold-fg: #F2C94C; --gold-soft: #221F12;
+  --star-fill: #F2C94C; --ring: #F2C94C;
   --danger: #E08A72;
   --cat0: #86A6CC; --cat1: #CF9C7E; --cat2: #84C29C; --cat3: #BFA0D2; --cat4: #A3A39B; --cat5: #E1939D;
   --mood1: #C98F7D; --mood2: #B9A27A; --mood3: #9C9B90; --mood4: #A3C7AE; --mood5: #F2C94C;
@@ -99,7 +112,7 @@ input, textarea { font: inherit; font-size: calc(16px * var(--ts)); color: var(-
 textarea { resize: none; overflow: hidden; line-height: 1.5; display: block; }
 input::placeholder, textarea::placeholder { color: var(--mute); opacity: 1; }
 :focus { outline: none; }
-:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
 svg { display: block; }
 .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -313,7 +326,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .check.on { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
 .check.on .icon { animation: tick .3s var(--ease); }
 @keyframes tick { from { transform: scale(.4); opacity: 0; } }
-.focus .check { border-color: var(--gold); }
+.focus .check { border-color: var(--gold); border-width: 2px; }
 .focus .check.on { background: var(--gold); border-color: var(--gold); color: #fff; }
 .task textarea { flex: none; padding: 9px 0 8px; min-height: 40px; line-height: 1.45; }
 /* Texto de solo lectura (días pasados): misma medida que el campo editable. */
@@ -324,9 +337,9 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .task-btn { width: 36px; height: 40px; display: grid; place-items: center; color: var(--mute); flex: none; border-radius: 10px; }
 @media (hover: hover) { .task-btn:hover { color: var(--ink); } }
 .task-btn.star.on { color: var(--gold-fg); }
-.task-btn.star.on .icon { fill: currentColor; }
+.task-btn.star.on .icon { fill: var(--star-fill); }
 /* El título «En foco» lleva la misma estrella rellena que marca las tareas en foco. */
-.group-label .label.gold .icon, .section-head .label.gold .icon { fill: currentColor; }
+.group-label .label.gold .icon, .section-head .label.gold .icon { fill: var(--star-fill); }
 /* Las tareas se reordenan manteniendo presionada la tarjeta (sin manija). */
 .task[data-sort] { -webkit-touch-callout: none; }
 /* En Hoy, las tareas que no están en foco van un poco corridas a la derecha: se leen como secundarias. */
@@ -349,7 +362,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
    negrita y gris).
    Solo cambia cómo se ve: se guarda tal como se escribe. Lo que se está por escribir («Añadir
    tarea») se ve en texto normal. */
-.task textarea, .add-row input, .task-main > span:not(.task-meta), .overdue-row .caps, .habit-chip > span:not(.dot), #habitName {
+.task textarea, .add-row input, .task-main > span:not(.task-meta), .caps, .look-focus li > span, .wo-list li:not(.ev):not(.more), .habit-chip > span:not(.dot), #habitName {
   text-transform: uppercase; font-size: calc(12px * var(--ts)); font-weight: 400; letter-spacing: .08em;
 }
 .habit-top strong { text-transform: uppercase; font-size: calc(13px * var(--ts)); font-weight: 400; letter-spacing: .07em; }
@@ -768,13 +781,13 @@ html:has(dialog[open]) #back-now { display: none; }
 .brand-main { display: flex; align-items: center; gap: calc(var(--brand-size) * .26); }
 .brand-ring { width: calc(var(--brand-size) * .9); height: calc(var(--brand-size) * .9); flex: none; overflow: visible; }
 .brand-ring path { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
-.brand-ring circle { fill: var(--gold-fg); }
+.brand-ring circle { fill: var(--gold); }
 .brand-name { font: 300 var(--brand-size)/.8 var(--brand); letter-spacing: -.01em; color: var(--ink); padding-bottom: calc(var(--brand-size) * .1); }
 /* «by estoi» en --ink-2 (antes --mute: poco contraste, no se leía bien). --by-scale agranda solo la firma. */
 .brand-by { font: 400 calc(var(--brand-size) * .34 * var(--by-scale, 1))/1 var(--brand); color: var(--ink-2); padding-left: calc(var(--brand-size) * 1.16); white-space: nowrap; }
 .estoico { font: 500 calc(var(--brand-size) * .46 * var(--by-scale, 1))/1 "Cormorant Garamond", Georgia, serif; color: var(--ink-2); letter-spacing: .005em; }
 .estoico b { font-weight: 700; color: var(--ink); }
-.estoico i { font-style: normal; font-weight: 700; color: var(--gold-fg); font-size: 1.3em; line-height: 0; } /* punto más grueso */
+.estoico i { font-style: normal; font-weight: 700; color: var(--gold); font-size: 1.3em; line-height: 0; } /* punto más grueso */
 
 /* ===== Acceso ===== */
 .access-shell { min-height: 100svh; width: min(100%, 980px); margin: auto; padding: 56px 32px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
@@ -1036,7 +1049,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .carry-list { list-style: none; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); display: grid; gap: 8px; }
 .carry-list li { display: flex; align-items: center; gap: 10px; font-size: calc(15px * var(--ts)); }
 .carry-list .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mute); flex: none; margin: 0 4px; }
-.carry-list .star-fill { width: 14px; height: 14px; color: var(--gold-fg); fill: currentColor; flex: none; }
+.carry-list .star-fill { width: 14px; height: 14px; color: var(--gold-fg); fill: var(--star-fill); flex: none; }
 
 /* Ritual terminado y cerrado: una línea discreta «✓ Empieza tu día · Listo» (se abre para leerlo). */
 .ritual.compact { background: transparent; box-shadow: none; border: 1px dashed var(--line); }
@@ -1075,7 +1088,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .overdue-row { display: grid; gap: 8px; padding: 8px 0 10px; }
 .overdue-row + .overdue-row { border-top: 1px solid var(--line); padding-top: 12px; }
 .overdue-row .caps { overflow-wrap: anywhere; }
-.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--gold-fg); fill: currentColor; }
+.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--gold-fg); fill: var(--star-fill); }
 /* «Listo» queda siempre a la vista, aunque haya muchas pendientes. */
 .overdue-done .btn { white-space: normal; line-height: 1.25; }
 .overdue-done { position: sticky; bottom: 0; margin: 4px 0 -14px; padding: 10px 0 14px; background: var(--surface); }
@@ -1126,8 +1139,8 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 
 /* ===== Celebraciones sutiles (ver celebrate.js) ===== */
 /* Un anillo que se cierra alrededor del ✓ de lo que se tocó y ocho destellos breves. */
-.celebrate { position: absolute; z-index: 30; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none; color: var(--acc-fg); animation: c-out 1.35s var(--ease) forwards; }
-.celebrate.gold { color: var(--gold-fg); }
+.celebrate { position: absolute; z-index: 30; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none; color: var(--acc); animation: c-out 1.35s var(--ease) forwards; }
+.celebrate.gold { color: var(--gold); }
 .celebrate svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .celebrate .c-ring { stroke-width: 3; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: center; animation: c-ring .55s var(--ease) forwards; }
 .celebrate i { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: currentColor; opacity: 0; transform: rotate(var(--a)) translateY(0); animation: c-spark .6s .5s var(--ease) forwards; }
@@ -1211,6 +1224,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .accent-opt { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); border: 1.5px solid transparent; text-align: left; }
 .accent-opt.on { border-color: var(--acc); background: var(--acc-soft); }
 .accent-sw { display: flex; flex: none; width: 74px; }
+.accent-sw i:first-child { box-shadow: 0 0 0 1px var(--line-strong), 0 0 0 3px var(--surface); }
 .accent-sw i { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
 .accent-sw i + i { margin-left: -8px; }
 .icon-opt { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); border: 1.5px solid transparent; text-align: left; }
@@ -1287,3 +1301,15 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 
 /* ===== Pantalla de carga: su estilo va en línea en index.html (<style id="splash-css">), para que se
    dibuje antes de que llegue esta hoja. ===== */
+
+/* ===== Modo claro: el amarillo como marca, no como texto =====
+   Papel y piedra (no pino ni oscuro): la sección activa y lo que se destaca llevan el amarillo de fondo
+   o como subrayado, con la letra en tinta. */
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) nav.tabbar .tab-pill { background: var(--acc-soft); }
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) .access-intro h1 em { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--acc) 75%, transparent) 58%, color-mix(in srgb, var(--acc) 75%, transparent) 92%, transparent 92%); padding: 0 .06em; }
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) .entry mark { background: color-mix(in srgb, var(--acc) 60%, transparent); }
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) .day-pill.today:not(.on) b,
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) .date-grid button.today b { text-decoration: underline 2.5px var(--acc); text-underline-offset: 4px; }
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) .cal-day.today:not(.on) { box-shadow: inset 0 0 0 2px var(--acc); border-radius: 50%; }
+:root:not([data-appearance="dark"]):not([data-accent="pino"]) nav.tabbar .nav-solo button.on { background: var(--acc-soft); }
+@media (min-width: 1000px) { :root:not([data-appearance="dark"]):not([data-accent="pino"]) nav.tabbar .nav-solo button.on { background: transparent; } }
