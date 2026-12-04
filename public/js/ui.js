@@ -157,6 +157,7 @@ export function applyTheme(pref = storedAppearance()) {
   root.dataset.appearance = dark ? 'dark' : 'light';
   const meta = $('meta[name="theme-color"]');
   if (meta) meta.content = dark ? '#111413' : storedAccent() === 'piedra' ? '#EDEFED' : '#F4F1EB';
+  root.dataset.accent = storedAccent();
   // Mismo cambio de ícono que hace theme-init.js al cargar (pestaña del navegador y «Añadir a inicio»).
   const icon = `icons/focus-${appIcon(dark)}-192.png?v=2`;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => {
@@ -166,18 +167,29 @@ export function applyTheme(pref = storedAppearance()) {
 }
 media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyTheme('auto'); });
 
-// ——— Estilo del modo claro: papel (por defecto), piedra o pino, para comparar ———
-// De este dispositivo, como la apariencia. theme-init.js lo aplica antes de pintar. Valores antiguos
-// ('mostaza', 'amarillo') pasan a papel.
-const ACCENT_KEY = 'focus-acento';
-const ACCENTS = ['papel', 'piedra', 'pino'];
+// ——— Estilos: dos para cada modo, de tres colores cada uno (fondo, tinta y un acento) ———
+// Claro: «piedra» (por defecto: gris frío, tinta y amarillo) o «pino» (papel, tinta y verde pino).
+// Oscuro: «amarillo» (por defecto: negro, tinta clara y amarillo) o «celeste» (negro, tinta clara y
+// celeste glaciar). De este dispositivo, como la apariencia; theme-init.js los aplica antes de pintar.
+// Valores antiguos del claro ('papel', 'mostaza', 'amarillo') pasan a piedra.
+const ACCENT_KEY = 'focus-acento', DARK_KEY = 'focus-oscuro';
+const ACCENTS = ['piedra', 'pino'], DARKS = ['amarillo', 'celeste'];
 export function storedAccent() {
-  try { const v = localStorage.getItem(ACCENT_KEY); return ACCENTS.includes(v) ? v : 'papel'; } catch { return 'papel'; }
+  try { const v = localStorage.getItem(ACCENT_KEY); return ACCENTS.includes(v) ? v : 'piedra'; } catch { return 'piedra'; }
 }
 export function setAccent(pick) {
-  const v = ACCENTS.includes(pick) ? pick : 'papel';
+  const v = ACCENTS.includes(pick) ? pick : 'piedra';
   try { localStorage.setItem(ACCENT_KEY, v); } catch { /* almacenamiento bloqueado */ }
-  if (v === 'papel') delete document.documentElement.dataset.accent; else document.documentElement.dataset.accent = v;
+  document.documentElement.dataset.accent = v;
+  applyTheme(currentPref);
+}
+export function storedDark() {
+  try { const v = localStorage.getItem(DARK_KEY); return DARKS.includes(v) ? v : 'amarillo'; } catch { return 'amarillo'; }
+}
+export function setDark(pick) {
+  const v = DARKS.includes(pick) ? pick : 'amarillo';
+  try { localStorage.setItem(DARK_KEY, v); } catch { /* almacenamiento bloqueado */ }
+  if (v === 'amarillo') delete document.documentElement.dataset.dark; else document.documentElement.dataset.dark = v;
   applyTheme(currentPref);
 }
 

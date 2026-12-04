@@ -78,6 +78,14 @@
   --shadow-up: 0 -1px 0 #0006, 0 10px 40px #0008;
   color-scheme: dark;
 }
+/* Oscuro «celeste»: negro, tinta clara y celeste glaciar (#8CC4E8) como acento, en el lugar del amarillo:
+   botones y lo elegido con letra oscura encima (10:1), y como texto o ícono sobre el negro (10:1). */
+:root[data-appearance="dark"][data-dark="celeste"] {
+  --acc: #8CC4E8; --acc-ink: #0E1820; --acc-fg: #8CC4E8; --acc-soft: #14212A; --acc-line: #2B4A5D;
+  --btn: #8CC4E8; --btn-ink: #0E1820;
+  --gold: #8CC4E8; --gold-fg: #8CC4E8; --gold-soft: #131E25;
+  --star-fill: #8CC4E8; --ring: #8CC4E8; --mood5: #8CC4E8;
+}
 /* Lo seleccionado se marca con el acento, en claro y en oscuro (antes, en claro, iba en tinta). */
 :root .day-pill.on, :root .cal-day.on,
 :root .choice.on, :root .choice:has(input:checked),
@@ -591,12 +599,16 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
    desenfoque de fondo, que además cambia de ancho al desplazarse, podía quedar a mitad de pantalla.
    translateZ(0) le da su propia capa para que se mantenga pegado abajo. */
 /* Barra flotante pegada abajo, sobre la raya de inicio del iPhone (deja más pantalla a la vista). */
-nav.tabbar { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: max(10px, calc(env(safe-area-inset-bottom) - 12px)); z-index: 10; display: flex; align-items: stretch; gap: 10px; width: min(calc(100vw - 24px), 440px); }
+nav.tabbar { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: max(10px, calc(env(safe-area-inset-bottom) - 12px)); z-index: 10; display: flex; align-items: center; gap: 8px; width: min(calc(100vw - 24px), 440px); }
 /* El Diario aparte, a la izquierda, en un círculo (como el buscador de Apple TV); las otras cuatro, juntas. */
 nav.tabbar .nav-group, nav.tabbar .nav-solo { transform: translateZ(0); -webkit-transform: translateZ(0); background: color-mix(in srgb, var(--surface) 74%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); border: 1px solid var(--line); box-shadow: var(--shadow-up); }
 nav.tabbar .nav-group { position: relative; flex: 1; min-width: 0; display: flex; gap: 2px; padding: 6px; border-radius: 24px; }
 nav.tabbar .nav-group button { min-width: 0; }
-nav.tabbar .nav-solo { flex: none; display: flex; padding: 6px; border-radius: 50%; }
+/* El Diario, secundario: un círculo más chico que la barra, centrado a su altura; así las cuatro
+   secciones de la barra tienen más ancho. */
+nav.tabbar .nav-solo { flex: none; display: flex; width: 52px; height: 52px; padding: 4px; border-radius: 50%; }
+nav.tabbar .nav-solo button { padding: 0; }
+nav.tabbar .nav-solo button .icon { width: 21px; height: 21px; }
 nav.tabbar .nav-solo button { border-radius: 50%; justify-content: center; transition: color .2s, background .25s; }
 nav.tabbar .nav-solo button span { display: none; }
 nav.tabbar .nav-solo button.on { background: var(--sunken); }
@@ -918,7 +930,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 
   nav.tabbar { left: 0; right: auto; margin: 0; top: 0; bottom: 0; transform: none; -webkit-transform: none; width: 232px; flex-direction: column; align-items: stretch; gap: 4px; padding: 26px 16px 18px; border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transition: none; }
   nav.tabbar .nav-group, nav.tabbar .nav-solo { display: contents; }
-  nav.tabbar .nav-solo button { border-radius: 12px; justify-content: flex-start; }
+  nav.tabbar .nav-solo button { border-radius: 12px; justify-content: flex-start; padding: 11px 14px; }
   nav.tabbar .nav-solo button span { display: block; }
   nav.tabbar .nav-solo button.on { background: transparent; }
   nav.tabbar .nav-solo button.has-dot::after { top: 50%; right: 14px; }

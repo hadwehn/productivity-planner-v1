@@ -26,6 +26,7 @@
       :root[data-accent="pino"]:not([data-appearance="dark"]) #splash { --s-gold: #2F5D4E; }
       :root[data-appearance="dark"] { background: #111413; }
       :root[data-appearance="dark"] #splash { --s-bg: #111413; --s-ink: #ECE8E1; --s-ink2: #C3C1B9; --s-gold: #F2C94C; }
+      :root[data-appearance="dark"][data-dark="celeste"] #splash { --s-gold: #8CC4E8; }
       #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--s-bg); transition: opacity .35s cubic-bezier(.2, .8, .2, 1); }
       #splash.gone { opacity: 0; pointer-events: none; }
       /* «focus.» se recoge en «f.», se vuelve a escribir letra por letra (el punto se corre con cada una),
@@ -150,13 +151,9 @@
      <button type="button" role="tab" data-a="textsize" data-k="large" data-en="Larger">Más grande</button>
     </div>
    </div>
-   <details class="field fold" data-fold="accent"><summary><span class="fold-name" data-en="Light mode style">Estilo del modo claro</span><span class="fold-val" id="fold-accent"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body">
-    <p class="field-hint" data-en="Three colors each. Only on this device; dark mode doesn’t change. To compare for a few days.">Tres colores cada uno. Solo en este dispositivo; el modo oscuro no cambia. Para comparar unos días.</p>
-    <div class="accent-options" role="radiogroup" aria-label="Estilo del modo claro" data-en-label="Light mode style">
-     <button type="button" role="radio" class="accent-opt" data-a="accent" data-k="papel"><span class="accent-sw" aria-hidden="true"><i style="background:#F4F1EB"></i><i style="background:#1E2321"></i><i style="background:#F2C94C"></i></span><span class="bn-text"><strong data-en="Paper">Papel</strong><small data-en="Warm paper, ink and yellow. The inverse of dark mode.">Papel cálido, tinta y amarillo. El inverso del oscuro.</small></span></button>
-     <button type="button" role="radio" class="accent-opt" data-a="accent" data-k="piedra"><span class="accent-sw" aria-hidden="true"><i style="background:#EDEFED"></i><i style="background:#111413"></i><i style="background:#F2C94C"></i></span><span class="bn-text"><strong data-en="Stone">Piedra</strong><small data-en="Cool gray from dark mode, ink and yellow. Cleaner.">Gris frío del modo oscuro, tinta y amarillo. Más limpio.</small></span></button>
-     <button type="button" role="radio" class="accent-opt" data-a="accent" data-k="pino"><span class="accent-sw" aria-hidden="true"><i style="background:#F4F1EB"></i><i style="background:#1E2321"></i><i style="background:#2F5D4E"></i></span><span class="bn-text"><strong data-en="Pine">Pino</strong><small data-en="Paper, ink and pine green.">Papel, tinta y verde pino.</small></span></button>
-    </div>
+   <details class="field fold" data-fold="accent"><summary><span class="fold-name" id="style-name"></span><span class="fold-val" id="fold-accent"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body">
+    <p class="field-hint" id="style-hint"></p>
+    <div class="accent-options" id="style-options" role="radiogroup"></div>
    </div></details>
    <details class="field fold" data-fold="icon"><summary><span class="fold-name" data-en="App icon">Ícono de la app</span><span class="fold-val" id="fold-icon"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body">
     <p class="field-hint" data-en="Only on this device. To see it on your home screen, remove the app from it and add it again from Safari (Share › Add to Home Screen).">Solo en este dispositivo. Para verlo en la pantalla de inicio, quita la app de ahí y vuelve a agregarla desde Safari (Compartir › Agregar a inicio).</p>

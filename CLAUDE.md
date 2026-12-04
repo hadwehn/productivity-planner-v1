@@ -92,8 +92,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   diferenciaban), cuadrícula y tres columnas, y calendario con un 7; los fundadores eligieron este par.
 - **Barra del celular: el Diario va aparte**, a la izquierda, en un círculo solo con su ícono (como el
   buscador de la app Apple TV); Hábitos · Mes · Semana · Hoy van juntos en la barra. Con 5 secciones
-  juntas se veía colapsada. El círculo mide lo mismo que la altura de la barra (`placeTabPill`); al
-  estar en el Diario se marca su círculo y la sombra de la barra se oculta. En el computador ambos
+  juntas se veía colapsada. El círculo es **más chico que la barra** (52 px, centrado a su altura): el
+  Diario queda secundario y las cuatro secciones tienen más ancho; al estar en el Diario se marca su
+  círculo y la sombra de la barra se oculta. En el computador ambos
   grupos se funden en la lista de la barra lateral (`.nav-solo`, `.nav-group` con `display: contents`).
 - La sombra de la sección activa es **una sola pieza que se desliza** de una sección a otra, como en
   WhatsApp, también al pasar el pulgar por la barra (`placeTabPill` en `render.js`, `.tab-pill`).
@@ -471,10 +472,13 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   tinta, casillas, día elegido, interruptores, puntos, estrella del foco con sin borde (sólida, como en oscuro), sección
   activa en un fondo amarillo suave, subrayado de «hoy» y de «a la vez.»). Lo que en oscuro es **texto o
   ícono amarillo, en claro va en tinta** (`--acc-fg`/`--gold-fg` = tinta): el amarillo como texto sobre
-  papel no se lee (1,4:1). Ajustes › «Estilo del modo claro» (de cada dispositivo,
-  `localStorage['focus-acento']`, `data-accent`): **Papel** (por defecto: papel cálido, tinta, amarillo),
-  **Piedra** (gris frío sacado del tono del modo oscuro, tinta, amarillo: el inverso más literal) y
-  **Pino** (papel, tinta, verde pino; también en botones y foco, letra blanca). Los colores de las áreas (`--cat*`) y del
+  papel no se lee (1,4:1). **Dos estilos por modo**, de tres colores cada uno, en Ajustes › «Estilo del modo
+  claro/oscuro» (la fila muestra las opciones del modo que se ve ahora; de cada dispositivo).
+  Claro: **Piedra** (por defecto: gris frío sacado del tono del modo oscuro, tinta y amarillo) y **Pino**
+  (papel, tinta y verde pino, también en botones y foco, letra blanca); `localStorage['focus-acento']`,
+  `data-accent`. «Papel» (papel cálido y amarillo) se retiró; quien lo tenía pasa a Piedra. Oscuro:
+  **Amarillo** (por defecto) y **Celeste** (negro, tinta clara y celeste glaciar `#8CC4E8`, con letra
+  oscura encima); `localStorage['focus-oscuro']`, `data-dark` (`storedDark`/`setDark` en `ui.js`). Los colores de las áreas (`--cat*`) y del
   ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
   de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente del
   logo «focus», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo

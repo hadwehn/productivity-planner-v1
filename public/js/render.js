@@ -319,9 +319,6 @@ export function renderMoving() {
  * primera vez (o tras redibujar la barra) aparece sin animación.
  */
 export function placeTabPill() {
-  // El círculo del Diario, tan ancho como alta es la barra (cambia con «Texto más grande»).
-  const solo = $('#nav .nav-solo'), group = $('#nav .nav-group');
-  if (solo && group) solo.style.width = getComputedStyle(group).display === 'contents' ? '' : `${group.offsetHeight}px`;
   const pill = $('#nav .tab-pill'), on = $('#nav button.on'), host = pill?.offsetParent;
   if (!pill) return;
   // En el celular el Diario queda fuera de la barra (su círculo se marca solo); ahí la sombra se oculta.

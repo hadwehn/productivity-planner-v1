@@ -2,7 +2,7 @@
 import { S, save, setPath } from './state.js';
 import { celebrate, celebrates } from './celebrate.js';
 import { clearBack, goBack, initBackSwipe, pushBack } from './back.js';
-import { U, applyTextSize, planHour, rememberPlan, setAccent, setAppearance, setIcon, storedAccent, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo, tomorrowCard } from './ui.js';
+import { U, applyTextSize, planHour, rememberPlan, setAccent, setDark, storedDark, setAppearance, setIcon, storedAccent, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo, tomorrowCard } from './ui.js';
 import {
   addTask, addWeekTask, dayTasks, getTask, renameTask, renameWeekTask, reorderTask, setDone, setWeekDone, toggleWeekDay,
   removeTask, dropTask, snapshot, restore, weekTasks,
@@ -46,13 +46,23 @@ export function drawSettings() {
   const size = S.cfg.textSize === 'large' ? 'large' : 'normal';
   $$('[data-a=textsize]').forEach(b => { const on = b.dataset.k === size; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
   for (const b of document.querySelectorAll('[data-a=lang]')) { const on = b.dataset.k === getLang(); b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); }
-  const ac = storedAccent();
-  $$('[data-a=accent]').forEach(b => { const on = b.dataset.k === ac; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+  // Estilo: dos opciones según el modo que se ve ahora (claro u oscuro), de tres colores cada una.
+  const dark = document.documentElement.dataset.appearance === 'dark';
+  const styles = dark
+    ? [['amarillo', '#111413', '#ECE8E1', '#F2C94C', tr('Amarillo', 'Yellow'), tr('Negro, tinta clara y amarillo.', 'Black, light ink and yellow.')],
+      ['celeste', '#111413', '#ECE8E1', '#8CC4E8', tr('Celeste', 'Glacier blue'), tr('Negro, tinta clara y celeste glaciar.', 'Black, light ink and glacier blue.')]]
+    : [['piedra', '#EDEFED', '#111413', '#F2C94C', tr('Piedra', 'Stone'), tr('Gris frío, tinta y amarillo.', 'Cool gray, ink and yellow.')],
+      ['pino', '#F4F1EB', '#1E2321', '#2F5D4E', tr('Pino', 'Pine'), tr('Papel, tinta y verde pino.', 'Paper, ink and pine green.')]];
+  const ac = dark ? storedDark() : storedAccent();
+  $('#style-name').textContent = dark ? tr('Estilo del modo oscuro', 'Dark mode style') : tr('Estilo del modo claro', 'Light mode style');
+  $('#style-hint').textContent = tr(`Tres colores cada uno. Solo en este dispositivo. El modo ${dark ? 'claro' : 'oscuro'} tiene sus propias opciones.`, `Three colors each. Only on this device. ${dark ? 'Light' : 'Dark'} mode has its own options.`);
+  $('#style-options').setAttribute('aria-label', $('#style-name').textContent);
+  $('#style-options').innerHTML = styles.map(([k, bg, ink, acc, name, note]) => `<button type="button" role="radio" class="accent-opt${k === ac ? ' on' : ''}" aria-checked="${k === ac}" data-a="${dark ? 'darkstyle' : 'accent'}" data-k="${k}"><span class="accent-sw" aria-hidden="true"><i style="background:${bg}"></i><i style="background:${ink}"></i><i style="background:${acc}"></i></span><span class="bn-text"><strong>${name}</strong><small>${note}</small></span></button>`).join('');
   const ic = storedIcon();
   $$('[data-a=appicon]').forEach(b => { const on = b.dataset.k === ic; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   // Filas plegables: muestran lo elegido sin abrirlas.
   const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
-  fold('fold-accent', { papel: tr('Papel', 'Paper'), piedra: tr('Piedra', 'Stone'), pino: tr('Pino', 'Pine') }[ac]);
+  fold('fold-accent', styles.find(([k]) => k === ac)?.[4] || '');
   fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
   const shown = TODAY_PREFS().filter(([k]) => prefOn(k)).length;
   fold('fold-today', tr(`${shown} de ${TODAY_PREFS().length}`, `${shown} of ${TODAY_PREFS().length}`));
@@ -381,6 +391,7 @@ const ACTIONS = {
   },
   appicon: d => { setIcon(d.k); drawSettings(); },
   accent: d => { setAccent(d.k); drawSettings(); render(); },
+  darkstyle: d => { setDark(d.k); drawSettings(); render(); },
   textsize: d => {
     if (d.k === 'large') S.cfg.textSize = 'large'; else delete S.cfg.textSize;
     save(); applyTextSize(); drawSettings(); render();

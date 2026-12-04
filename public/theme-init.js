@@ -6,9 +6,11 @@
   var dark = pref === 'dark' || (pref === 'auto' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-appearance', dark ? 'dark' : 'light');
   try { if (localStorage.getItem('diario-idioma') === 'en') document.documentElement.lang = 'en'; } catch (e) { /* almacenamiento bloqueado */ }
-  var accent = 'papel'; // estilo del modo claro (ver storedAccent en ui.js)
-  try { accent = localStorage.getItem('focus-acento') || 'papel'; } catch (e) { /* almacenamiento bloqueado */ }
-  if (accent === 'pino' || accent === 'piedra') document.documentElement.setAttribute('data-accent', accent);
+  var accent = 'piedra'; // estilo del modo claro: piedra (por defecto) o pino (ver storedAccent en ui.js)
+  try { accent = localStorage.getItem('focus-acento') === 'pino' ? 'pino' : 'piedra'; } catch (e) { /* almacenamiento bloqueado */ }
+  document.documentElement.setAttribute('data-accent', accent);
+  // Estilo del modo oscuro: amarillo (por defecto) o celeste (ver storedDark en ui.js).
+  try { if (localStorage.getItem('focus-oscuro') === 'celeste') document.documentElement.setAttribute('data-dark', 'celeste'); } catch (e) { /* almacenamiento bloqueado */ }
   try { if (localStorage.getItem('diario-texto') === 'large') document.documentElement.setAttribute('data-text', 'large'); } catch (e) { /* almacenamiento bloqueado */ }
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', dark ? '#111413' : accent === 'piedra' ? '#EDEFED' : '#F4F1EB');
