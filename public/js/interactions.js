@@ -523,7 +523,12 @@ function onFocusOut(e) {
   else if (el.dataset.weekText) { const [list, i] = el.dataset.weekText.split('.'); weekAction('delete', list, +i); }
 }
 
-// ——— Enter pasa al siguiente campo; Mayús+Enter salta de línea ———
+// ——— Enter ———
+// En una tarea (del día o de la semana), Enter termina de escribir: se sale del campo. En lo que se
+// escribe en los rituales, en el celular pasa al campo siguiente (la tecla dice «Siguiente») y en el
+// computador también solo termina: saltar al elemento siguiente con Enter molestaba. Mayús+Enter
+// salta de línea.
+const touchOnly = () => typeof matchMedia === 'function' && !matchMedia('(hover: hover) and (pointer: fine)').matches;
 function nextField(el) {
   const scope = el.closest('.tasks') || $('#v');
   const fields = $$('textarea, input:not([type=checkbox])', scope).filter(f => f.offsetParent !== null);
@@ -580,7 +585,37 @@ function onKeydown(e) {
   if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !(el instanceof HTMLTextAreaElement)) return;
   if (!(el.dataset.p || el.dataset.taskText || el.dataset.weekText)) return;
   e.preventDefault();
-  nextField(el);
+  if (el.dataset.p && touchOnly()) nextField(el); else el.blur();
+}
+
+// ——— Con el teclado del celular abierto, el campo en que se escribe queda a la vista ———
+// Al tocar un campo que aparece abajo (p. ej., «Lo mejor del mes» tras «Completar»), el teclado se abría
+// y lo tapaba: la página no subía porque el campo se enfocaba antes de que el teclado ocupara su
+// lugar. Ahora, al enfocar un campo y cada vez que cambia el alto visible (se abre el teclado), se
+// sube lo justo para que quede sobre el teclado y bajo la cabecera fija. Las ventanas (hojas) tienen su
+// propio ajuste (ver notesSheet).
+function keepFieldVisible() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const fix = () => {
+    const el = document.activeElement;
+    if (!el || !(el.matches?.('input, textarea, [contenteditable]')) || el.closest('dialog') || el.type === 'checkbox') return;
+    const r = el.getBoundingClientRect(), head = $('#v .sticky-head')?.getBoundingClientRect().bottom || 0;
+    const top = Math.max(vv.offsetTop, head) + 12, bottom = vv.offsetTop + vv.height - 16;
+    // Si el campo es más alto que el espacio libre, basta con que se vea su comienzo.
+    const delta = r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : r.top < top ? r.top - top : 0;
+    if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: 'smooth' });
+  };
+  // Mientras el teclado está abierto se agrega su alto como espacio al final de la página: si el campo
+  // está abajo del todo, sin ese espacio no hay hacia dónde subir.
+  const room = () => {
+    const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
+    document.documentElement.style.setProperty('--kb-room', kb > 80 ? `${kb}px` : '0px');
+  };
+  let timer = 0;
+  const soon = wait => { clearTimeout(timer); timer = setTimeout(fix, wait); };
+  document.addEventListener('focusin', () => soon(350));
+  vv.addEventListener('resize', () => { room(); soon(80); });
 }
 
 // ——— Deslizar una tarea (celular) ———
@@ -980,6 +1015,7 @@ export function initInteractions(isReady) {
   swipeZones();
   swipeRows();
   backNowDrag();
+  keepFieldVisible();
   ritualOutside();
   calendarPress();
   sortable({ handle: '.task[data-sort]', item: '.task[data-task]', key: el => +el.dataset.task, onDrop: (a, b) => { if (!isLockedDay(U.date) && reorderTask(U.date, a, b)) render(); } });

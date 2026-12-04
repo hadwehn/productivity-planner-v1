@@ -435,6 +435,17 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Supabase); si se promete privacidad real, hay que cifrar.
 
 **Estilo**
+- Estrellas del foco: **amarillas y sólidas, sin borde**, en claro y en oscuro (relleno y contorno del
+  mismo color). Se probó un borde de tinta en claro por contraste y no gustó: se veía feo e incoherente
+  con el oscuro; rellena, el amarillo se distingue bien sobre el papel. «EN FOCO» sigue en tinta.
+- **Teclado del celular**: al enfocar un campo y cada vez que el teclado cambia el alto visible, la
+  página sube lo justo para que el campo quede sobre el teclado y bajo la cabecera; mientras está
+  abierto se agrega su alto como espacio al final (`--kb-room`), para que los campos de abajo del todo
+  (p. ej., «Lo mejor del mes») también puedan subir (`keepFieldVisible` en `interactions.js`). Las
+  ventanas (hojas) tienen su propio ajuste.
+- **Enter**: en una tarea (día o semana) termina de escribir y sale del campo. En lo que se escribe en
+  los rituales pasa al campo siguiente solo en el celular (la tecla dice «Siguiente»); en el
+  computador también solo termina (saltar al elemento siguiente molestaba). Mayús+Enter salta de línea.
 - Ajustes: arriba, a la vista, lo corto (Idioma, Apariencia, Tamaño del texto: selectores).
   Lo largo va en **filas plegables** que muestran lo elegido a la derecha («Tipografía · Actual ›»):
   Qué ver en «Hoy» («6 de 7»), Recordatorios («8:00 · 21:00» o
@@ -457,7 +468,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 - Paleta: **tres colores por modo, y el claro es el inverso del oscuro**: fondo, tinta y el MISMO
   amarillo (`#F2C94C`). Nada de mostaza ni amarillo oscuro (se probaron `#8A6212` y `#806300` y los
   fundadores los rechazaron: eran un cuarto color). El amarillo es **relleno** (botones con letra en
-  tinta, casillas, día elegido, interruptores, puntos, estrella del foco con borde de tinta, sección
+  tinta, casillas, día elegido, interruptores, puntos, estrella del foco con sin borde (sólida, como en oscuro), sección
   activa en un fondo amarillo suave, subrayado de «hoy» y de «a la vez.»). Lo que en oscuro es **texto o
   ícono amarillo, en claro va en tinta** (`--acc-fg`/`--gold-fg` = tinta): el amarillo como texto sobre
   papel no se lee (1,4:1). Ajustes › «Estilo del modo claro» (de cada dispositivo,

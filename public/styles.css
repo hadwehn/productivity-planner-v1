@@ -31,7 +31,7 @@
   --acc: #F2C94C; --acc-ink: #1E2321; --acc-fg: #1E2321; --acc-soft: #FBF1D2; --acc-line: #EDD58E;
   --btn: #F2C94C; --btn-ink: #1E2321;
   --gold: #F2C94C; --gold-fg: #1E2321; --gold-soft: #FBF1D2;
-  --star-fill: #F2C94C; /* estrella del foco: amarilla con borde de tinta */
+  --star-fill: #F2C94C; /* estrella del foco: amarilla sólida, sin borde (como en oscuro) */
   --ring: #1E2321; /* contorno del foco del teclado */
   --danger: #B4472C;
   --cat0: #4F6D8F; --cat1: #9C6B4E; --cat2: #4F8A66; --cat3: #8B6A9E; --cat4: #8A8A82; --cat5: #B5636E;
@@ -98,6 +98,9 @@
 
 /* ===== Base ===== */
 [hidden] { display: none !important; }
+/* Espacio del teclado del celular al final de la página, para que el campo enfocado pueda subir sobre él
+   (keepFieldVisible en interactions.js). */
+body::after { content: ""; display: block; height: var(--kb-room, 0px); }
 /* Sin barra de desplazamiento visible (la página y las hojas se siguen desplazando igual). */
 html, body, dialog.sheet { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, dialog.sheet::-webkit-scrollbar { display: none; width: 0; height: 0; }
@@ -336,10 +339,12 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .task-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .task-btn { width: 36px; height: 40px; display: grid; place-items: center; color: var(--mute); flex: none; border-radius: 10px; }
 @media (hover: hover) { .task-btn:hover { color: var(--ink); } }
-.task-btn.star.on { color: var(--gold-fg); }
-.task-btn.star.on .icon { fill: var(--star-fill); }
+/* Estrella marcada: sólida, del mismo color por dentro y en el contorno (sin borde de tinta, que no
+   gustó). Rellena, el amarillo se distingue bien sobre el papel aunque como texto no se leería. */
+.task-btn.star.on { color: var(--star-fill); }
+.task-btn.star.on .icon { fill: var(--star-fill); stroke: var(--star-fill); }
 /* El título «En foco» lleva la misma estrella rellena que marca las tareas en foco. */
-.group-label .label.gold .icon, .section-head .label.gold .icon { fill: var(--star-fill); }
+.group-label .label.gold .icon, .section-head .label.gold .icon { fill: var(--star-fill); stroke: var(--star-fill); }
 /* Las tareas se reordenan manteniendo presionada la tarjeta (sin manija). */
 .task[data-sort] { -webkit-touch-callout: none; }
 /* En Hoy, las tareas que no están en foco van un poco corridas a la derecha: se leen como secundarias. */
@@ -1049,7 +1054,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .carry-list { list-style: none; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); display: grid; gap: 8px; }
 .carry-list li { display: flex; align-items: center; gap: 10px; font-size: calc(15px * var(--ts)); }
 .carry-list .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mute); flex: none; margin: 0 4px; }
-.carry-list .star-fill { width: 14px; height: 14px; color: var(--gold-fg); fill: var(--star-fill); flex: none; }
+.carry-list .star-fill { width: 14px; height: 14px; color: var(--star-fill); fill: var(--star-fill); flex: none; }
 
 /* Ritual terminado y cerrado: una línea discreta «✓ Empieza tu día · Listo» (se abre para leerlo). */
 .ritual.compact { background: transparent; box-shadow: none; border: 1px dashed var(--line); }
@@ -1088,7 +1093,7 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .overdue-row { display: grid; gap: 8px; padding: 8px 0 10px; }
 .overdue-row + .overdue-row { border-top: 1px solid var(--line); padding-top: 12px; }
 .overdue-row .caps { overflow-wrap: anywhere; }
-.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--gold-fg); fill: var(--star-fill); }
+.overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--star-fill); fill: var(--star-fill); }
 /* «Listo» queda siempre a la vista, aunque haya muchas pendientes. */
 .overdue-done .btn { white-space: normal; line-height: 1.25; }
 .overdue-done { position: sticky; bottom: 0; margin: 4px 0 -14px; padding: 10px 0 14px; background: var(--surface); }
