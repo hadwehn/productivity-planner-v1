@@ -56,7 +56,7 @@ fondos oscuros). Los `-con-fondo` traen el fondo pintado.
 | Fondo | Fondo | Tinta (anillo, «focus», «co») | Suave («estoi», «by») | Punto |
 |---|---|---|---|---|
 | Papel | `#F4F1EB` | `#1E2321` | `#4A504C` | amarillo `#F2C94C` |
-| Pino | `#2F5D4E` | `#F4F1EB` | `#D7E3DC` | bronce claro `#E2B567` |
+| Pino | `#2F5D4E` | `#F4F1EB` | `#D7E3DC` | amarillo `#F2C94C` |
 | Noche | `#111413` | `#ECE8E1` | `#C3C1B9` | amarillo `#F2C94C` |
 
 Son los mismos de la app (`:root` en `public/styles.css`): tres colores por modo, y el claro es el

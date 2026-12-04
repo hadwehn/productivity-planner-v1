@@ -352,7 +352,7 @@ const ACTIONS = {
     if (!row) return;
     setWeekDone(U.week, d.list, +d.i, !row.c);
     if (row.c) settle(`w:${d.list}.${d.i}`);
-    // Foco de la semana completo: el mismo premio que el foco del día (aviso y anillo en bronce).
+    // Foco de la semana completo: el mismo premio que el foco del día (aviso y anillo).
     if (row.c && d.list === 'a' && weekTasks(U.week, 'a').every(t => t.row.c)) {
       toast(tr('Foco de la semana completo. Bien hecho.', 'This week’s focus is done. Well done.'));
       setTimeout(() => celebrate(`[data-a="weekdone"][data-list="a"][data-i="${d.i}"]`, 'gold'), 30); // tras dibujar

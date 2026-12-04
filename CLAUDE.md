@@ -78,7 +78,7 @@ dispositivo, en `localStorage`.
 `focus-last-user`). Al abrir se muestra al instante desde esa copia y después se pone al día: si
 aquí hay cambios sin subir, se suben (si también cambió la nube, aparece el aviso de conflicto de
 siempre, sin mezclar); si no, se toma la versión de la nube. Sin conexión se usa con normalidad
-(«Sin conexión · se guardará al volver», punto bronce en Ajustes) y lo pendiente se sube solo al
+(«Sin conexión · se guardará al volver», punto amarillo en Ajustes) y lo pendiente se sube solo al
 volver la conexión. Si recuperar la sesión tarda más de 3 s o no hay red, se abre con la última
 cuenta de este dispositivo. Un dispositivo nuevo necesita conectarse una vez. Cerrar sesión borra
 la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia no está cifrada
@@ -177,8 +177,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Tocar la barra de secciones borra el camino de vuelta. Mientras haya a dónde volver, a la
   izquierda del título aparece una flecha «‹» en un círculo (como en Spotify) que hace lo mismo y
   sirve también con el mouse (`drawBackButton`); va dentro del título, así la cabecera no crece.
-- Celebraciones sutiles (`celebrate.js`): al completar el foco del día o **el foco de la semana** (en
-  bronce, sobre la tarea que lo completó; antes la semana no lo tenía), marcar el último hábito que tocaba ese día, cerrar el día y cerrar la semana:
+- Celebraciones sutiles (`celebrate.js`): al completar el foco del día o **el foco de la semana** (sobre
+  la tarea que lo completó; antes la semana no lo tenía), marcar el último hábito que tocaba ese día, cerrar el día y cerrar la semana:
   un anillo que se cierra alrededor del ✓ de lo que se tocó y unos destellos breves (≈1 s). Sin sonido
   ni confeti; el aviso de texto de siempre se mantiene. La hoja de pendientes al cerrar el día
   espera a que termine. Se omite con «reducir movimiento» del sistema.
@@ -504,7 +504,8 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   producto que firma (en Focus, el amarillo, en claro y en oscuro) y va en tinta cuando estoico. va sola. Sin
   azul. Tres fondos: **papel, pino y noche**. Ícono de la app: por defecto papel en modo claro y noche en oscuro; Ajustes › «Ícono de la app» deja elegir Automático, Papel, Pino o Noche (de cada dispositivo, `localStorage['focus-icono']`; `storedIcon`/`appIcon` en `ui.js`; para verlo en el iPhone hay que volver a agregar la app a inicio)
   (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
-  `--brand-size`), no imagen: sigue al tema solo. Fuentes incluidas en `public/fonts/` porque la
+  `--brand-size`), no imagen: sigue al tema solo. En los archivos de marca (`marca/`, íconos de la app) el punto también es
+  el amarillo `#F2C94C` en los tres fondos (en pino era un dorado `#E2B567`, que se veía mostaza). Fuentes incluidas en `public/fonts/` porque la
   política de seguridad de `vercel.json` solo permite fuentes propias.
 - **Pantalla de carga** (`#splash` y su estilo en `index.html`, `hideSplash` en
   `app.js`): al abrir, el fondo del tema y «focus.» al centro (punto en el acento, «by estoico.» debajo),

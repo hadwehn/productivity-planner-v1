@@ -16,7 +16,7 @@ SALIDA = os.path.join(RAIZ, 'marca')
 # Paleta: papel, pino y noche (las mismas de la app, ver :root en public/styles.css).
 TEMAS = {
     'papel':  dict(fondo='#F4F1EB', tinta='#1E2321', suave='#4A504C', punto='#F2C94C'),
-    'pino':   dict(fondo='#2F5D4E', tinta='#F4F1EB', suave='#D7E3DC', punto='#E2B567'),
+    'pino':   dict(fondo='#2F5D4E', tinta='#F4F1EB', suave='#D7E3DC', punto='#F2C94C'),
     'noche':  dict(fondo='#111413', tinta='#ECE8E1', suave='#C3C1B9', punto='#F2C94C'),
 }
 

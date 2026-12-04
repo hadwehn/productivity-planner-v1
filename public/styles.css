@@ -1,7 +1,7 @@
 /* =========================================================================
    Focus by estoico.
-   Paleta «piedra y pino»: fondo cálido de piedra, tinta profunda, verde pino
-   para la acción y bronce solo para lo que merece foco (tareas ★ y rachas).
+   Paleta de tres colores por modo: fondo, tinta y amarillo (#F2C94C). El modo
+   claro es el inverso del oscuro (ver :root).
    ========================================================================= */
 /* Outfit (licencia OFL en fonts/), la fuente de «focus» (el nombre en la marca): también va en títulos, nombres de tarjetas y
    cifras (--display). Lo que se lee con calma (la frase del día, lo escrito en los rituales, el
@@ -171,7 +171,7 @@ main { --gutter: 20px; max-width: 640px; margin: 0 auto; padding: 0 var(--gutter
 .sync-dot { position: absolute; right: 7px; top: 8px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--bg); background: transparent; }
 :root[data-sync=pending] .sync-dot, :root[data-sync=saving] .sync-dot { background: var(--gold); animation: breathe 1.2s ease-in-out infinite; }
 :root[data-sync=error] .sync-dot, :root[data-sync=conflict] .sync-dot, :root[data-sync=warning] .sync-dot { background: var(--danger); }
-/* Sin conexión: punto quieto en bronce (no es un error; se guardará al volver). */
+/* Sin conexión: punto quieto en amarillo (no es un error; se guardará al volver). */
 :root[data-sync=offline] .sync-dot { background: var(--gold); }
 @keyframes breathe { 50% { opacity: .3; } }
 
@@ -780,7 +780,7 @@ html:has(dialog[open]) #back-now { display: none; }
 /* ===== Marca ===== (ver docs/marca.md)
    Focus es lo principal: el anillo (un día que se cierra; el punto en la abertura) y «focus» en Outfit
    liviana, en minúsculas como «estoico.». Debajo firma la marca madre, «by estoico.», en su serif:
-   «estoi» suave y «co.» fuerte; el punto lleva el color del producto (bronce; amarillo en oscuro).
+   «estoi» suave y «co.» fuerte; el punto lleva el color del producto (amarillo, en claro y en oscuro).
    Todo sale de --brand-size (alto de «focus»), así se usa igual en el acceso y en la barra lateral. */
 .brand { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--brand-size) * .16); --brand-size: 40px; }
 .brand-main { display: flex; align-items: center; gap: calc(var(--brand-size) * .26); }
