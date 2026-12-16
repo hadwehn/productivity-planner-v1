@@ -1,7 +1,7 @@
 // Hojas inferiores: opciones de tarea, pendientes, hábito, evento, bienvenida.
 // Todas usan el mismo <dialog id="sheet">; los ajustes tienen su propio diálogo en index.html.
 import { S, save } from './state.js';
-import { U, storedAppearance, toast, toastUndo } from './ui.js';
+import { U, toast, toastUndo } from './ui.js';
 import {
   dayTasks, dropTask, getTask, isFocusKey, moveTask, moveWeekTaskToNext, overdue, removeTask,
   deleteWeekTask, isWeekend, offerMonday, repeatTask, restore, settleOverdue, setWeekGoal, taskToWeek, weekForDay, weekKey, snapshot, toggleFocus, toggleWeekFocus,
@@ -682,35 +682,6 @@ export function eventEditor(date, index = null) {
     });
     if (!current) setTimeout(() => $('#eventTitle', dlg)?.focus(), 50);
   });
-}
-
-// ——— Bienvenida (primera vez) ———
-export function welcome() {
-  if (S.cfg.welcomed) return;
-  openSheet(tr('Te damos la bienvenida a Focus', 'Welcome to Focus'), `<p style="margin:0 0 18px;color:var(--ink-2)">${tr('Un diario para organizar lo importante, sostener tus hábitos y darte un momento para pensar cómo estás viviendo.', 'A journal to organize what matters, keep your habits and give yourself a moment to think about how you are living.')}</p>
-    <div class="pillars">
-      <div class="pillar"><span class="ritual-icon">${icon('today')}</span><div><strong>${tr('Hoy', 'Today')}</strong><p>${tr('Empieza con una intención, elige hasta tres tareas en foco y cierra el día con una línea.', 'Start with an intention, pick up to three focus tasks and close the day with one line.')}</p></div></div>
-      <div class="pillar"><span class="ritual-icon">${icon('week')}</span><div><strong>${tr('Semana y Mes', 'Week and Month')}</strong><p>${tr('Define lo que importa en la semana y repártelo en los días con un toque; en el mes, tu calendario y tus eventos.', 'Decide what matters this week and spread it across the days with a tap; in the month, your calendar and events.')}</p></div></div>
-      <div class="pillar"><span class="ritual-icon">${icon('habits')}</span><div><strong>${tr('Hábitos', 'Habits')}</strong><p>${tr('Constancia, no perfección: si fallas un día, retomas al siguiente.', 'Consistency, not perfection: miss a day, pick it up the next.')}</p></div></div>
-      <div class="pillar"><span class="ritual-icon evening">${icon('journal')}</span><div><strong>${tr('Diario', 'Journal')}</strong><p>${tr('Todo lo que escribes queda aquí para volver a leerlo.', 'Everything you write stays here to read again.')}</p></div></div>
-    </div>${appearancePicker()}<button class="btn" data-a="welcomed">${tr('Empezar', 'Get started')}</button>`);
-}
-
-// Elegir la apariencia en la bienvenida: dos muestras (clara y oscura) y la opción de seguir al celular.
-// Cada muestra usa colores fijos de su modo, para que se vea igual sin importar el modo actual.
-const SWATCH = { light: ['#F4F1EB', '#FBFAF7', '#1E2321', '#F2C94C', '#E3DDD2'], dark: ['#111413', '#191D1B', '#ECE8E1', '#F2C94C', '#2A302D'] };
-function swatch(mode) {
-  const [bg, card, ink, acc, line] = SWATCH[mode];
-  return `<span class="swatch" style="--sb:${bg};--sc:${card};--si:${ink};--sa:${acc};--sl:${line}" aria-hidden="true">
-    <i class="sw-title"></i><span class="sw-card"><i class="sw-check"></i><i class="sw-line"></i></span><span class="sw-card"><i class="sw-check on"></i><i class="sw-line short"></i></span></span>`;
-}
-export function appearancePicker() {
-  const pref = storedAppearance();
-  const card = (k, label) => `<button type="button" class="look${pref === k ? ' on' : ''}" data-a="appearance" data-k="${k}" aria-pressed="${pref === k}">${swatch(k)}<span>${label}</span></button>`;
-  return `<div class="look-picker" data-looks><span class="field-label">${tr('¿Cómo prefieres verla?', 'How would you like it to look?')}</span>
-    <div class="looks">${card('light', tr('Clara', 'Light'))}${card('dark', tr('Oscura', 'Dark'))}</div>
-    <button type="button" class="link look-auto${pref === 'auto' ? ' on' : ''}" data-a="appearance" data-k="auto" aria-pressed="${pref === 'auto'}">${pref === 'auto' ? icon('check') : ''}${matchMedia?.('(pointer: coarse)').matches ? tr('Igual que mi celular', 'Same as my phone') : tr('Igual que mi computador', 'Same as my computer')}</button>
-    <p class="prompt-hint" style="text-align:center;margin-top:2px">${tr('Puedes cambiarla cuando quieras en Ajustes.', 'You can change it anytime in Settings.')}</p></div>`;
 }
 
 // ——— Al cerrar el día: ¿pasar lo pendiente a mañana? ———

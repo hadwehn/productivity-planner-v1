@@ -711,6 +711,14 @@ test('Semana: el foco del mes es el del mes en curso, aunque la semana empiece e
   html = planView();
   ok(html.includes('Lo de este mes') && !html.includes('aún no defines'));
 });
+test('bienvenida: se guarda en la cuenta y las pistas vistas se validan', () => {
+  const ok = fixture(); ok.cfg.welcomed = true; ok.cfg.tips = ['week', 'month']; checkedState(ok);
+  for (const bad of [d => { d.cfg.welcomed = 'sí'; }, d => { d.cfg.tips = 'week'; }, d => { d.cfg.tips = ['<script>']; }, d => { d.cfg.tips = [3]; }]) {
+    const data = fixture(); bad(data);
+    let failed = false; try { checkedState(data); } catch { failed = true; }
+    ok && eq(failed, true, 'se rechaza');
+  }
+});
 test('primer día: sin uso en días anteriores', () => {
   load(fixture());
   S.d = { '2026-12-01': { i: 'Con calma' } };

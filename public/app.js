@@ -7,7 +7,7 @@ import { dropOldOverdue, undatedToDay } from './js/tasks.js';
 import { U, applyTextSize, applyTheme, openOnPlannedDay, openRitualForNow, rollDay, storedAppearance, toast } from './js/ui.js';
 import { render, renderNav, navDots } from './js/render.js';
 import { initInteractions } from './js/interactions.js';
-import { welcome } from './js/sheets.js';
+import { startOnboarding } from './js/onboarding.js';
 import { relock, setAuth } from './js/lock.js';
 import { setLang, storedLang, tr } from './js/i18n.js';
 import { initNotes } from './js/views/notes.js';
@@ -298,7 +298,7 @@ function startPlanner(store, user, generation, fromCloud) {
     if (generation !== authGeneration) return;
     // Si se abrió desde una notificación, se va a lo que pide; si no, la bienvenida (solo la primera vez).
     const link = pendingLink();
-    if (link) openLink(link); else welcome();
+    if (link) openLink(link); else startOnboarding();
     void keepPushAlive();
     const notices = [];
     if (fromSomeday) notices.push(fromSomeday === 1 ? tr('Una tarea de «Algún día» pasó a hoy.', 'A “Someday” task moved to today.')

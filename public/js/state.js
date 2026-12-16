@@ -174,6 +174,8 @@ export function checkedState(raw) {
   if (!['modern', 'soft'].includes(o.cfg.theme)) fail('Estilo incorrecto.');
   for (const v of Object.values(o.cfg.hide)) if (typeof v !== 'boolean') fail('Visibilidad incorrecta.');
   if (o.cfg.lang !== undefined && !['es', 'en'].includes(o.cfg.lang)) fail('Idioma incorrecto.');
+  if (o.cfg.welcomed !== undefined && typeof o.cfg.welcomed !== 'boolean') fail('Bienvenida incorrecta.');
+  if (o.cfg.tips !== undefined && (!Array.isArray(o.cfg.tips) || o.cfg.tips.length > 20 || o.cfg.tips.some(k => typeof k !== 'string' || !/^[a-z]{1,16}$/.test(k)))) fail('Pistas incorrectas.');
   if (o.cfg.textSize !== undefined && o.cfg.textSize !== 'large') fail('Tamaño de texto incorrecto.');
   if (o.cfg.taskStyle !== undefined && !['cards', 'pills'].includes(o.cfg.taskStyle)) fail('Estilo de tareas incorrecto.');
   if (o.cfg.typeStyle !== undefined && !['editorial', 'geometric', 'modern', 'classic'].includes(o.cfg.typeStyle)) fail('Tipografía incorrecta.');

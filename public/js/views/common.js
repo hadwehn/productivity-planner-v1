@@ -1,5 +1,5 @@
 // Piezas compartidas por las vistas.
-import { get } from '../state.js';
+import { S, get } from '../state.js';
 import { esc } from '../util.js';
 import { icon } from '../icons.js';
 import { tr } from '../i18n.js';
@@ -46,3 +46,12 @@ export const foldable = ({ key, open, iconName, iconCls = '', title, summary, wr
  */
 export const emptyState = ({ iconName, tone = '', title, text, action = '' }) =>
   `<div class="card empty-state"><span class="empty-badge${tone ? ` ${tone}` : ''}" aria-hidden="true">${icon(iconName)}</span><h3>${title}</h3><p>${text}</p>${action}</div>`;
+
+/**
+ * Pista de una sola vez: lo que no entra en la bienvenida se enseña en su momento, la primera vez que
+ * se llega ahí (Semana, Mes, Diario y los gestos de las tareas). Breve, con «Entendido» para que no
+ * vuelva. Solo para quien pasó por la bienvenida (cfg.tips existe); las vistas se guardan en la cuenta.
+ */
+export const tipCard = (key, iconName, text) => (Array.isArray(S.cfg?.tips) && !S.cfg.tips.includes(key)
+  ? `<div class="tip" role="note"><span class="tip-icon" aria-hidden="true">${icon(iconName)}</span><p>${text}</p><button type="button" class="link" data-a="tipdone" data-k="${key}">${tr('Entendido', 'Got it')}</button></div>`
+  : '');

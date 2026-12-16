@@ -56,6 +56,7 @@ HTML + CSS + JavaScript sin framework ni compilación. Módulos ES en `public/js
 | `public/js/sheets.js` | Hojas inferiores (menús, mover tarea, pendientes, hábitos, eventos, atajos). |
 | `public/js/views/*.js` | Pantallas: `today.js` (Hoy), `week.js` (Plan: semana y mes), `habits.js`, `journal.js` (Diario), `notes.js` (editor de notas). |
 | `public/js/ui.js` | Estado de la interfaz (no se guarda), avisos, tema. |
+| `public/js/onboarding.js` | Bienvenida «Vive tu primer día» (cinco pasos) para cuentas nuevas; las pistas de una sola vez están en `tipCard` (`views/common.js`). |
 | `public/js/back.js` | Volver deslizando desde el borde izquierdo (camino de vuelta y gesto). |
 | `sql/01-schema.sql` | Base en Supabase: tabla `planner_states` (un JSON por usuario) y RPC `save_planner`. |
 | `public/js/push.js` | Recordatorios: Ajustes › Recordatorios, suscripción Web Push y abrir la tarjeta al tocar la notificación. |
@@ -194,6 +195,28 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   donde está. Tocar la sección activa sube al inicio; en Hoy, si estás en otro día, vuelve a hoy
   (`rememberScroll`/`savedScroll` y `render` en `render.js`).
 - Sin zoom en el celular. Sin barra de desplazamiento visible.
+
+**Bienvenida (onboarding)**
+- **«Vive tu primer día»**, no un manual: cinco pasos breves en los que se entiende la idea de Focus y
+  se deja hecho lo esencial de verdad. 1) «Un día a la vez»: el ciclo Empieza → Enfócate → Cierra,
+  con el anillo de la marca dibujándose. 2) «¿Cómo quieres vivir hoy?»: escribe su intención (con ideas
+  de un toque). 3) «¿Qué es lo más importante hoy?»: hasta tres tareas con ★ (por qué tres: si todo es
+  prioridad, nada lo es). 4) «Hoy es el centro. Lo demás lo alimenta»: Hoy, Semana, Mes, Hábitos y
+  Diario en una línea cada uno. 5) «Esta noche, cierra el día», con «Recordármelo cada día» si el
+  dispositivo permite recordatorios (o cómo activarlos en el iPhone). Al terminar llega a Hoy con su
+  intención y su foco puestos, «Empieza tu día» hecho y el anillo de las celebraciones: aprende usándolo.
+- Con volver atrás y avanzar (lo escrito no se pierde), «Omitir» en cada paso (y Esc). Si se omite a
+  mitad, lo escrito igual se guarda. Pantalla completa en el celular; ventana centrada en el computador.
+  En el celular el teclado no se abre solo (taparía la explicación); en el computador, sí.
+- Lo demás se enseña **en su momento, una sola vez** (`tipCard` en `views/common.js`; «Entendido» la
+  quita): los gestos de las tareas (deslizar, mantener presionado, ⋯) bajo la lista de Hoy cuando ya
+  hay tareas; Semana (las letras de los días); Mes (mantener presionado un día para crear un evento);
+  Diario (todo lo escrito queda ahí). Solo para quien pasó por la bienvenida.
+- Se guarda **en la cuenta** (`cfg.welcomed`; pistas vistas en `cfg.tips`, validadas en `checkedState`):
+  no vuelve a aparecer en ningún dispositivo. Ajustes › «Cómo funciona Focus» (bajo «Sincronizar
+  ahora») la vuelve a abrir y vuelve a mostrar las pistas. Las cuentas que ya existían tienen
+  `welcomed` y no la ven sola. Reemplazó a la bienvenida anterior (una hoja con las cuatro secciones y
+  la elección de apariencia; la apariencia queda en «Automática» y se cambia en Ajustes).
 
 **Hoy**
 - Orden en celular: frase del día (siempre visible) → avisos (ayer sin cerrar, pendientes, cerrar

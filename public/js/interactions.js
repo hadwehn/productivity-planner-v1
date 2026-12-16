@@ -13,7 +13,8 @@ import {
   habitEditor, overdueDone, overduePick, overdueSheet, shortcutsSheet, taskMenu, taskPick, doTaskToWeek, doRepeatTask,
   weekAction, weekMenu,
 } from './sheets.js';
-import { appearancePicker, carryDone, carryOverSheet, openSheet, undoDayClose } from './sheets.js';
+import { carryDone, carryOverSheet, openSheet, undoDayClose } from './sheets.js';
+import { startOnboarding } from './onboarding.js';
 import {
   forgotHTML, keypad, lockEnabled, lockMode, pressDelete, pressDigit, relock, sendForgotCode, startFlow, verifyForgotCode,
 } from './lock.js';
@@ -123,7 +124,8 @@ const ACTIONS = {
     b.closest('dialog')?.close();
     if (written) toast(tr('Notas guardadas', 'Notes saved'));
   },
-  welcomed: () => { S.cfg.welcomed = true; save(); closeSheet(); },
+  tipdone: d => { S.cfg.tips = [...new Set([...(S.cfg.tips || []), d.k])]; save(); render(); },
+  onboarding: () => { $('#settings').close(); startOnboarding({ force: true }); },
   export: () => document.dispatchEvent(new CustomEvent('planner:download')),
 
   // Código del Diario
@@ -386,8 +388,6 @@ const ACTIONS = {
   // Ajustes
   appearance: d => {
     setAppearance(d.k); drawSettings();
-    const picker = $('#sheet [data-looks]'); // la bienvenida también permite elegirla
-    if (picker) picker.outerHTML = appearancePicker();
   },
   appicon: d => { setIcon(d.k); drawSettings(); },
   accent: d => { setAccent(d.k); drawSettings(); render(); },

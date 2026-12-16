@@ -757,11 +757,6 @@ dialog.sheet .sheet-head { touch-action: none; }
 .account div { min-width: 0; }
 .account strong { display: block; overflow-wrap: anywhere; font-size: calc(15px * var(--ts)); }
 .account small { color: var(--mute); font-size: calc(13px * var(--ts)); }
-.pillars { display: grid; gap: 14px; margin: 6px 0 22px; }
-.pillar { display: flex; gap: 14px; align-items: flex-start; }
-.pillar .ritual-icon { margin-top: 2px; }
-.pillar strong { display: block; font-size: calc(15px * var(--ts)); }
-.pillar p { margin: 2px 0 0; color: var(--ink-2); font-size: calc(14px * var(--ts)); line-height: 1.5; }
 
 /* ===== Avisos ===== */
 #status { width: max-content; position: fixed; left: 50%; bottom: calc(max(10px, calc(env(safe-area-inset-bottom) - 12px)) + 84px); /* justo sobre la barra */ transform: translate(-50%, 10px); z-index: 30; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 32px); padding: 12px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: calc(14px * var(--ts)); box-shadow: var(--shadow-up); opacity: 0; pointer-events: none; transition: opacity .2s, transform .25s var(--ease); }
@@ -1046,21 +1041,6 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .moods.read .mood { cursor: default; }
 
 /* Bienvenida: elegir apariencia con muestras. */
-.look-picker { margin: 0 0 18px; }
-.look-picker > .field-label { display: block; font-size: calc(13px * var(--ts)); font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
-.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.look { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 8px 10px; border-radius: 16px; border: 1.5px solid var(--line); font-size: calc(14px * var(--ts)); font-weight: 600; color: var(--ink-2); transition: border-color .2s; }
-.look.on { border-color: var(--acc); color: var(--ink); }
-.swatch { display: grid; gap: 5px; width: 100%; padding: 9px; border-radius: 11px; background: var(--sb); border: 1px solid var(--sl); box-sizing: border-box; }
-.sw-title { display: block; width: 46%; height: 7px; border-radius: 4px; background: var(--si); opacity: .85; }
-.sw-card { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 7px; background: var(--sc); border: 1px solid var(--sl); }
-.sw-check { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--sa); flex: none; }
-.sw-check.on { background: var(--sa); }
-.sw-line { display: block; height: 5px; flex: 1; border-radius: 3px; background: var(--si); opacity: .55; }
-.sw-line.short { flex: 0 0 55%; }
-.look-auto { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 0; color: var(--ink-2); }
-.look-auto.on { color: var(--acc-fg); font-weight: 600; }
-.look-auto .icon { width: 15px; height: 15px; }
 
 /* Hoja «Día cerrado»: lista de lo que quedó pendiente. */
 .carry-list { list-style: none; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); display: grid; gap: 8px; }
@@ -1330,3 +1310,83 @@ nav.tabbar button[data-a="go"] span, .subtitle .period, .plan-range b, .day-pill
 :root:not([data-appearance="dark"]):not([data-accent="pino"]) .cal-day.today:not(.on) { box-shadow: inset 0 0 0 2px var(--acc); border-radius: 50%; }
 :root:not([data-appearance="dark"]):not([data-accent="pino"]) nav.tabbar .nav-solo button.on { background: var(--acc-soft); }
 @media (min-width: 1000px) { :root:not([data-appearance="dark"]):not([data-accent="pino"]) nav.tabbar .nav-solo button.on { background: transparent; } }
+
+/* ===== Bienvenida «Vive tu primer día» (ver onboarding.js) ===== */
+/* Pantalla completa en el celular; ventana centrada en el computador. Arriba: volver, avance y
+   «Omitir»; al pie, un solo botón. Mismos colores, fuentes y componentes que el resto de la app. */
+dialog.onboarding { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: var(--bg); color: var(--ink); }
+dialog.onboarding::backdrop { background: #10131266; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+dialog.onboarding[open] { animation: ob-in .35s var(--ease); }
+@keyframes ob-in { from { opacity: 0; } }
+.ob-frame { display: flex; flex-direction: column; height: 100%; max-width: 520px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.ob-top { display: grid; grid-template-columns: 44px 1fr 72px; align-items: center; min-height: 48px; }
+.ob-top > .icon-btn { justify-self: start; }
+.ob-skip { justify-self: end; color: var(--mute); font-size: calc(15px * var(--ts)); min-height: 44px; }
+.ob-dots { display: flex; justify-content: center; gap: 6px; }
+.ob-dots i { width: 6px; height: 6px; border-radius: 99px; background: var(--line-strong); transition: width .3s var(--ease), background .3s; }
+.ob-dots i.done { background: var(--ink-2); }
+.ob-dots i.on { width: 20px; background: var(--acc); }
+.ob-body { flex: 1; overflow-y: auto; padding: 18px 2px 12px; animation: ob-step .35s var(--ease); scrollbar-width: none; }
+.ob-body::-webkit-scrollbar { display: none; }
+@keyframes ob-step { from { opacity: 0; transform: translateY(8px); } }
+.ob-foot { padding-top: 12px; }
+.ob-foot .btn .icon { width: 18px; height: 18px; }
+.ob-hero { text-align: left; }
+.ob-ring { width: 52px; height: 52px; margin: 8px 0 18px; overflow: visible; }
+.ob-ring path { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 150; stroke-dashoffset: 150; animation: ob-ring 1.1s .2s var(--ease) forwards; }
+.ob-ring circle { fill: var(--star-fill); opacity: 0; animation: ob-dot .4s 1.1s var(--ease) forwards; }
+@keyframes ob-ring { to { stroke-dashoffset: 0; } }
+@keyframes ob-dot { to { opacity: 1; } }
+.ob-title { font: 300 calc(34px * var(--ts))/1.12 var(--display); letter-spacing: -.01em; margin: 0 0 12px; }
+.ob-title em { font: italic 400 1em var(--serif); }
+.ob-lead { color: var(--ink-2); font-size: calc(16px * var(--ts)); line-height: 1.5; margin: 0 0 14px; }
+.ob-note { color: var(--mute); font-size: calc(14px * var(--ts)); line-height: 1.5; margin: 14px 0 0; }
+.ob-step { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: calc(12px * var(--ts)); font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.ob-step .icon { width: 16px; height: 16px; }
+/* El ciclo y el mapa: un ícono en un círculo y dos líneas; el ciclo, unido por una línea vertical. */
+.ob-cycle, .ob-map { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 18px; }
+.ob-cycle { position: relative; }
+.ob-cycle::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 1.5px; background: var(--line-strong); }
+.ob-cycle li, .ob-map li { position: relative; display: flex; align-items: center; gap: 14px; }
+.ob-node { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+.ob-cycle .ob-node { background: var(--acc-soft); border-color: var(--acc-line); }
+.ob-node .icon { width: 21px; height: 21px; }
+.ob-cycle li div, .ob-map li div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ob-cycle strong, .ob-map strong { font: 500 calc(17px * var(--ts))/1.3 var(--display); }
+.ob-cycle span, .ob-map li div span { color: var(--ink-2); font-size: calc(14.5px * var(--ts)); line-height: 1.45; }
+.ob-map { gap: 14px; }
+.ob-map .ob-node { width: 40px; height: 40px; }
+/* Campos: los mismos de los rituales (fondo hundido, bordes redondeados). */
+.ob-input { display: block; width: 100%; box-sizing: border-box; background: var(--sunken); border-radius: var(--r-md); padding: 13px 14px; font-size: calc(16px * var(--ts)); line-height: 1.5; resize: none; }
+.ob-input.serif { font: italic 20px/1.45 var(--serif); }
+.ob-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ob-chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: calc(14px * var(--ts)); }
+.ob-chip:active { background: var(--sunken); }
+.ob-tasks { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.ob-tasks li { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px 0 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--line); animation: ob-step .3s var(--ease); }
+.ob-tasks li span { flex: 1; min-width: 0; overflow-wrap: anywhere; text-transform: uppercase; font-size: calc(12px * var(--ts)); letter-spacing: .08em; }
+.ob-star { width: 18px; height: 18px; flex: none; fill: var(--star-fill); stroke: var(--star-fill); }
+.ob-add { display: flex; gap: 8px; }
+.ob-add .ob-input { flex: 1; }
+.ob-plus { flex: none; width: 52px; border-radius: var(--r-md); background: var(--btn); color: var(--btn-ink); display: grid; place-items: center; }
+.ob-plus .icon { width: 20px; height: 20px; stroke-width: 2; }
+.ob-remind { margin-top: 18px; }
+.ob-remind .icon { width: 18px; height: 18px; }
+.ob-ok { display: flex; align-items: flex-start; gap: 8px; margin: 18px 0 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--acc-soft); font-size: calc(14px * var(--ts)); line-height: 1.45; }
+.ob-ok .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+@media (min-width: 700px) {
+  dialog.onboarding { width: min(520px, calc(100% - 48px)); height: fit-content; max-height: calc(100dvh - 48px); display: none; margin: auto; border-radius: 26px; box-shadow: var(--shadow-up); background: var(--surface); }
+  dialog.onboarding[open] { display: flex; }
+  dialog.onboarding .ob-frame { flex: 1; height: auto; padding: 16px 32px 26px; }
+  dialog.onboarding .ob-body { flex: 1 1 auto; min-height: 380px; }
+  dialog.onboarding:focus { outline: none; }
+  .ob-node, .ob-tasks li, .ob-chip { background: var(--bg); }
+}
+@media (prefers-reduced-motion: reduce) { dialog.onboarding[open], .ob-body, .ob-tasks li { animation: none; } .ob-ring path { animation: none; stroke-dashoffset: 0; } .ob-ring circle { animation: none; opacity: 1; } }
+
+/* Pista de una sola vez (tipCard en views/common.js). */
+.tip { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--acc-soft); border: 1px solid var(--acc-line); }
+.tip-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); }
+.tip-icon .icon { width: 17px; height: 17px; }
+.tip p { flex: 1; margin: 0; font-size: calc(14px * var(--ts)); line-height: 1.45; color: var(--ink); }
+.tip .link { flex: none; align-self: center; font-weight: 600; font-size: calc(14px * var(--ts)); color: var(--ink); min-height: 36px; }

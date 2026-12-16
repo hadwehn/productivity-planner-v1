@@ -10,7 +10,7 @@ import { monthYear, tr, weekRange } from '../i18n.js';
 import { DAYS, DAY_SHORT, MONTHS, daysInMonth, esc, iso, monday, p2, parseDate, shiftDate, shiftMonth, today, weekday } from '../util.js';
 import { eventRow, eventsOn } from '../events.js';
 import { hasMonthText, intentState, isPastWeek, monthDone, reviewState, isLockedDay, isLockedWeek } from '../rituals.js';
-import { checkButton, field, foldable, sectionHead, segmented, settingsButton, stickyHead } from './common.js';
+import { checkButton, field, foldable, sectionHead, segmented, settingsButton, stickyHead, tipCard } from './common.js';
 
 function overview(week, side = false) {
   const T = today();
@@ -147,7 +147,8 @@ function weekView() {
     : answered ? tr(`${answered} de ${questions.length} respuestas`, `${answered} of ${questions.length} answered`)
       : state === 'future' ? tr('Disponible durante esa semana', 'Available during that week')
         : week < thisWeek ? tr('Sin revisión · puedes completarla', 'No review · you can still fill it in') : reviewDay ? tr('Buen momento para mirar tu semana', 'A good moment to look at your week') : tr('Tres preguntas para cerrar la semana', 'Three questions to close the week');
-  return `<div class="cols"><div class="col">${monthLine}
+  const tip = tipCard('week', 'week', tr('Anota aquí lo que quieres lograr esta semana. Toca las letras bajo una tarea (L M M J V S D) para llevarla a un día: ese día aparecerá en Hoy.', 'Write down what you want to get done this week. Tap the letters under a task (M T W T F S S) to send it to a day: it will show up in Today.'));
+  return `<div class="cols"><div class="col">${tip}${monthLine}
     <section class="section">${weekIntent(week, thisWeek)}${progress(week)}</section>
     ${weekList(week, 'a', `${icon('star')}${tr('Foco de la semana', 'Weekly focus')}`, tr('Tus prioridades de la semana: hasta cinco tareas, las que más importa sacar adelante esta semana.', 'Your priorities for the week: up to five tasks, the ones that matter most to get done this week.'), lettersIn === 'a')}
     ${weekList(week, 'b', tr('También esta semana', 'Also this week'), tr('Pendientes que conviene resolver, sin que sean el centro.', 'Things worth getting done, without being the center.'), lettersIn === 'b')}
@@ -206,6 +207,7 @@ function monthView() {
     return `<div class="numbered">${fields}</div><div class="month-foot">${cancel}${foot}</div>`;
   };
   return `<div class="cols"><div class="col">
+    ${tipCard('month', 'month', tr('Tu calendario. Toca un día para ver sus eventos; mantenlo presionado para crear uno. Más abajo, el foco del mes.', 'Your calendar. Tap a day to see its events; press and hold to create one. Further down, the month’s focus.'))}
     <div class="card cal-card"><div class="cal-swipe" data-swipe="month" aria-label="${tr('Calendario del mes. Desliza para cambiar de mes.', 'Month calendar. Swipe to change month.')}"><div class="strip-track">${panels}</div></div></div>
     <section class="section">${sectionHead(`${DAYS[weekday(sd)]} ${sd.getDate()}`, `<span class="pill-actions">${selLocked ? '' : `<button class="pill" data-a="eventnew" data-k="${sel}">${icon('plus')}${tr('Evento', 'Event')}</button>`}<button class="pill" data-a="openday" data-k="${sel}">${tr('Abrir día', 'Open day')}${icon('right')}</button></span>`)}
       ${list ? `<div class="card" style="padding:6px 8px">${list}</div>` : `<p class="empty-note" style="margin-left:4px">${tr('Sin eventos.', 'No events.')}</p>`}</section>

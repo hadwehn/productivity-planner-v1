@@ -45,7 +45,8 @@ public/
     quotes.js · categories.js · icons.js
     ui.js         estado de interfaz, avisos y tema · render.js  dibujo de la vista
     interactions.js  toques, escritura, Enter entre campos y arrastrar
-    sheets.js     hojas: opciones de tarea, pendientes, hábito, evento, bienvenida
+    sheets.js     hojas: opciones de tarea, pendientes, hábito, evento
+    onboarding.js bienvenida «Vive tu primer día» (primer ingreso y Ajustes)
     views/        today, week (y mes), habits, journal, notes
 backup/version-original/   copia íntegra de la versión anterior
 ```

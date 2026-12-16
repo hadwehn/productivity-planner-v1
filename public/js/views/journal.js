@@ -5,7 +5,7 @@ import { MOOD_LEVELS, moodColor, moodName } from '../categories.js';
 import { icon } from '../icons.js';
 import { dayMonth, monthYear, plural, tr } from '../i18n.js';
 import { DAYS, DAY_SHORT, daysInMonth, esc, iso, p2, parseDate, shiftDate, shiftMonth, today, weekday } from '../util.js';
-import { emptyState, sectionHead, segmented, settingsButton, stickyHead } from './common.js';
+import { emptyState, sectionHead, segmented, settingsButton, stickyHead, tipCard } from './common.js';
 import { dayTasks } from '../tasks.js';
 import { isDone, isDue } from '../habits.js';
 import { isUnlocked, showUnlock } from '../lock.js';
@@ -211,5 +211,6 @@ export function journalView() {
   const body = U.journalTab === 'entries'
     ? `${searchBox()}<div id="journal-results">${journalEntries()}</div>`
     : `<div class="cols"><div class="col">${m === T.slice(0, 7) ? memory(T) : ''}${monthSummary(m, T)}</div><div class="col">${moodMonth(m)}</div></div>`;
-  return `<div class="view">${stickyHead(head + tabs)}${body}</div>`;
+  const tip = tipCard('journal', 'journal', tr('Aquí queda todo lo que escribes en Focus: intenciones, gratitud, reflexiones y notas. Mira cómo te fue en el mes o busca en «Escritos».', 'Everything you write in Focus stays here: intentions, gratitude, reflections and notes. See how your month went, or search in “Entries”.'));
+  return `<div class="view">${stickyHead(head + tabs)}${tip}${body}</div>`;
 }
