@@ -326,6 +326,17 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   otro día, «Notas · Martes 24».
 - Frase del día alineada a la izquierda, con «— Autor» debajo y las comillas decorativas arriba a la
   derecha (en computador, frase y autor en una línea, también con las comillas). Se probó centrada y sin guion, y se descartó.
+- Repertorio de la frase del día (`quotes.js`): **107 frases**, en español (`QUOTES`) e inglés
+  (`QUOTES_EN`) alineadas por posición; `quoteFor` las recorre todas antes de repetir. A las 40
+  originales se sumaron 67 elegidas con los fundadores (diciembre de 2026): sobre todo Ryan Holiday
+  (23), estoicos (Séneca, Marco Aurelio, Epicteto, Musonio Rufo, Zenón), Mark Manson (11, sin
+  groserías), James Clear, Frankl y Emerson. Regla: **cada frase verificada** con su texto exacto en
+  inglés y su autor real en Goodreads o Wikiquote (nada de memoria; de Wikiquote nunca las secciones
+  «Misattributed»/«Disputed»; de Holiday solo sus palabras, no cuando cita a otros). Algunas son un
+  recorte exacto del original. El español es traducción propia, natural, de menos de ~140
+  caracteres. El orden está intercalado: nunca dos del mismo autor seguidas ni Holiday junto a
+  Manson. Dos frases de Holiday que propusieron los fundadores («la repetición lleva a la
+  confianza…», «cuando obras por miedo… jamás irás primero») no se pudieron verificar y quedaron fuera.
 - Opción «Frase en días futuros» (encendida por defecto).
 - **Registro cerrado a los 7 días** (`isLockedDay`/`isLockedWeek` en `rituals.js`): un día de hace más
   de 7 días ya es parte del registro. Se lee, y lo escrito (Empieza/Cierra tu día, ánimo y Notas) se
