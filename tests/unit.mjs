@@ -11,7 +11,7 @@ import {
 import { consistency, isDue, saveHabit, streak, toggle, weekCount, weekHabitRate } from '../public/js/habits.js';
 import { firstDay, usedBetween, monthReminder, reviewReminder, finishMonth, hasMonthText, monthDone, reopenMonth, isLockedDay, isLockedWeek } from '../public/js/rituals.js';
 import { weekQuestions } from '../public/js/prefs.js';
-import { QUOTES, quoteFor } from '../public/js/quotes.js';
+import { QUOTES, QUOTES_EN, quoteFor } from '../public/js/quotes.js';
 import { U, tomorrowCard } from '../public/js/ui.js';
 import { todayView } from '../public/js/views/today.js';
 import { monthPage, planView } from '../public/js/views/week.js';
@@ -773,9 +773,13 @@ test('cada frase tiene autor y la del día es estable', () => {
   eq(quoteFor(DAY), quoteFor(DAY));
 });
 
-test('el 13 de diciembre de 2026 la frase es el saludo de cumpleaños (solo ese año)', () => {
-  eq(quoteFor('2026-12-13')[0], '¡Feliz cumpleaños, Nader!');
-  ok(QUOTES.includes(quoteFor('2027-12-13')), 'otro año vuelve la frase normal');
+test('frases: español e inglés alineados y nunca el mismo autor dos días seguidos', () => {
+  eq(QUOTES_EN.length, QUOTES.length);
+  const holidayManson = (a, b) => a !== b && [a, b].every(x => x === 'Ryan Holiday' || x === 'Mark Manson');
+  QUOTES.forEach(([, a], i) => {
+    const b = QUOTES[(i + 1) % QUOTES.length][1];
+    ok(a !== b && !holidayManson(a, b), `frases ${i} y ${i + 1}: ${a} y ${b}`);
+  });
 });
 
 // ——— Vistas ———
