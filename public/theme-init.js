@@ -6,20 +6,18 @@
   var dark = pref === 'dark' || (pref === 'auto' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-appearance', dark ? 'dark' : 'light');
   try { if (localStorage.getItem('diario-idioma') === 'en') document.documentElement.lang = 'en'; } catch (e) { /* almacenamiento bloqueado */ }
-  var accent = 'piedra'; // estilo del modo claro: piedra (por defecto) o pino (ver storedAccent en ui.js)
-  try { accent = localStorage.getItem('focus-acento') === 'pino' ? 'pino' : 'piedra'; } catch (e) { /* almacenamiento bloqueado */ }
-  document.documentElement.setAttribute('data-accent', accent);
-  // Estilo del modo oscuro: amarillo (por defecto) o celeste (ver storedDark en ui.js).
-  try { if (localStorage.getItem('focus-oscuro') === 'celeste') document.documentElement.setAttribute('data-dark', 'celeste'); } catch (e) { /* almacenamiento bloqueado */ }
+  // Un solo estilo por modo: claro (piedra: gris frío, tinta y amarillo) y oscuro (negro, tinta clara y
+  // amarillo). Se probaron dos por modo (pino y celeste) y se quedó el amarillo en ambos.
+  document.documentElement.setAttribute('data-accent', 'piedra');
   try { if (localStorage.getItem('diario-texto') === 'large') document.documentElement.setAttribute('data-text', 'large'); } catch (e) { /* almacenamiento bloqueado */ }
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#111413' : accent === 'piedra' ? '#EDEFED' : '#F4F1EB');
+  if (meta) meta.setAttribute('content', dark ? '#111413' : '#EDEFED');
   // Ícono: el elegido en Ajustes (de este dispositivo) o, en «Automático», papel en claro y noche en
   // oscuro. Misma regla que appIcon en ui.js.
   var pick = 'auto';
   try { pick = localStorage.getItem('focus-icono') || 'auto'; } catch (e) { /* almacenamiento bloqueado */ }
   if (pick !== 'papel' && pick !== 'pino' && pick !== 'noche') pick = dark ? 'noche' : 'papel';
-  var icon = 'icons/focus-' + pick + '-192.png?v=2';
+  var icon = 'icons/focus-' + pick + '-192.png?v=3';
   var links = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
   for (var i = 0; i < links.length; i++) links[i].setAttribute('href', links[i].rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon);
 })();

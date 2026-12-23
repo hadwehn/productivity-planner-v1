@@ -14,7 +14,7 @@ import { S } from './state.js';
 const VIEWS = { today: todayView, week: planView, month: monthPage, habits: habitsView, journal: journalView };
 // En el celular la barra va de derecha (Hoy, junto al pulgar) a izquierda: los horizontes de tiempo
 // quedan juntos y en orden, del más cercano al más lejano. En el computador, al revés (ver styles.css).
-export const TABS = () => [['habits', tr('Hábitos', 'Habits')], ['journal', tr('Diario', 'Journal')], ['month', tr('Mes', 'Month')], ['week', tr('Semana', 'Week')], ['today', tr('Hoy', 'Today')]];
+export const TABS = () => [['journal', tr('Diario', 'Journal')], ['habits', tr('Hábitos', 'Habits')], ['month', tr('Mes', 'Month')], ['week', tr('Semana', 'Week')], ['today', tr('Hoy', 'Today')]];
 
 // Los campos crecen con su texto. Si cambia el ancho (rotación, barra de desplazamiento, ventana),
 // el texto vuelve a repartirse en líneas y hay que recalcular la altura.
@@ -74,11 +74,9 @@ export function renderNav() {
   // derecha (una tuerca sola se veía suelta); en el celular sigue la tuerca de la cabecera.
   // Marca: el anillo y «focus» (el producto) grandes; debajo, más chico, «by estoico.» (la marca madre).
   $('#nav').innerHTML = `<div class="brand nav-brand" aria-hidden="true"><span class="brand-main"><svg class="brand-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><strong class="brand-name">focus</strong></span><span class="brand-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div>`
-    // En el celular, el Diario va aparte, a la izquierda, en un círculo solo con su ícono (como el
-    // buscador de la app Apple TV); las otras cuatro secciones, juntas en la barra. En el computador
-    // ambos grupos se funden en la lista de la barra lateral (display: contents).
-    + TABS().filter(([k]) => k === 'journal').map(([k, label]) => `<div class="nav-solo"><button data-a="go" data-k="${k}" aria-label="${label}" title="${label}">${icon(k)}<span>${label}</span></button></div>`).join('')
-    + `<div class="nav-group"><i class="tab-pill" aria-hidden="true"></i>${TABS().filter(([k]) => k !== 'journal').map(([k, label]) => `<button data-a="go" data-k="${k}">${icon(k)}<span>${label}</span></button>`).join('')}</div>`
+    // En el celular, las cinco secciones juntas en la barra, del mismo tamaño (se probó el Diario aparte,
+    // en un círculo, y se descartó). En el computador se funden en la lista de la barra lateral.
+    + `<div class="nav-group"><i class="tab-pill" aria-hidden="true"></i>${TABS().map(([k, label]) => `<button data-a="go" data-k="${k}">${icon(k)}<span>${label}</span></button>`).join('')}</div>`
     + `<button class="nav-help nav-settings" data-a="settings">${icon('settings')}<span>${tr('Ajustes', 'Settings')}</span><i class="sync-dot" aria-hidden="true"></i></button>`
     + `<button class="nav-help" data-a="shortcuts">${icon('keyboard')}<span>${tr('Atajos de teclado', 'Keyboard shortcuts')}</span><kbd>?</kbd></button>`;
 }
@@ -321,7 +319,6 @@ export function renderMoving() {
 export function placeTabPill() {
   const pill = $('#nav .tab-pill'), on = $('#nav button.on'), host = pill?.offsetParent;
   if (!pill) return;
-  // En el celular el Diario queda fuera de la barra (su círculo se marca solo); ahí la sombra se oculta.
   if (!on || !on.offsetWidth || !host?.contains(on)) { pill.style.opacity = '0'; return; }
   const first = !pill.dataset.placed;
   if (first) pill.style.transition = 'none';

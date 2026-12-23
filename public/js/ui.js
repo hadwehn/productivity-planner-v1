@@ -156,42 +156,16 @@ export function applyTheme(pref = storedAppearance()) {
   const root = document.documentElement;
   root.dataset.appearance = dark ? 'dark' : 'light';
   const meta = $('meta[name="theme-color"]');
-  if (meta) meta.content = dark ? '#111413' : storedAccent() === 'piedra' ? '#EDEFED' : '#F4F1EB';
-  root.dataset.accent = storedAccent();
+  if (meta) meta.content = dark ? '#111413' : '#EDEFED';
+  root.dataset.accent = 'piedra'; // un solo estilo por modo (ver theme-init.js)
   // Mismo cambio de ícono que hace theme-init.js al cargar (pestaña del navegador y «Añadir a inicio»).
-  const icon = `icons/focus-${appIcon(dark)}-192.png?v=2`;
+  const icon = `icons/focus-${appIcon(dark)}-192.png?v=3`;
   document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => {
     const href = l.rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon;
     if (l.getAttribute('href') !== href) l.setAttribute('href', href);
   });
 }
 media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyTheme('auto'); });
-
-// ——— Estilos: dos para cada modo, de tres colores cada uno (fondo, tinta y un acento) ———
-// Claro: «piedra» (por defecto: gris frío, tinta y amarillo) o «pino» (papel, tinta y verde pino).
-// Oscuro: «amarillo» (por defecto: negro, tinta clara y amarillo) o «celeste» (negro, tinta clara y
-// celeste glaciar). De este dispositivo, como la apariencia; theme-init.js los aplica antes de pintar.
-// Valores antiguos del claro ('papel', 'mostaza', 'amarillo') pasan a piedra.
-const ACCENT_KEY = 'focus-acento', DARK_KEY = 'focus-oscuro';
-const ACCENTS = ['piedra', 'pino'], DARKS = ['amarillo', 'celeste'];
-export function storedAccent() {
-  try { const v = localStorage.getItem(ACCENT_KEY); return ACCENTS.includes(v) ? v : 'piedra'; } catch { return 'piedra'; }
-}
-export function setAccent(pick) {
-  const v = ACCENTS.includes(pick) ? pick : 'piedra';
-  try { localStorage.setItem(ACCENT_KEY, v); } catch { /* almacenamiento bloqueado */ }
-  document.documentElement.dataset.accent = v;
-  applyTheme(currentPref);
-}
-export function storedDark() {
-  try { const v = localStorage.getItem(DARK_KEY); return DARKS.includes(v) ? v : 'amarillo'; } catch { return 'amarillo'; }
-}
-export function setDark(pick) {
-  const v = DARKS.includes(pick) ? pick : 'amarillo';
-  try { localStorage.setItem(DARK_KEY, v); } catch { /* almacenamiento bloqueado */ }
-  if (v === 'amarillo') delete document.documentElement.dataset.dark; else document.documentElement.dataset.dark = v;
-  applyTheme(currentPref);
-}
 
 // ——— Ícono de la app: también de cada dispositivo (es el de su pantalla de inicio) ———
 // «Automático» (por defecto): papel en modo claro y noche en oscuro. El iPhone guarda el ícono al

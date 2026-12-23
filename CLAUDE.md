@@ -91,17 +91,15 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 - Íconos de Mes y Semana: **calendario** (Mes, con los días como puntos) y **franja de días** (Semana,
   como la de Hoy): se distinguen por la forma. Antes: el mismo calendario con detalles distintos (no se
   diferenciaban), cuadrícula y tres columnas, y calendario con un 7; los fundadores eligieron este par.
-- **Barra del celular: el Diario va aparte**, a la izquierda, en un círculo solo con su ícono (como el
-  buscador de la app Apple TV); Hábitos · Mes · Semana · Hoy van juntos en la barra. Con 5 secciones
-  juntas se veía colapsada. El círculo es **más chico que la barra** (52 px, centrado a su altura): el
-  Diario queda secundario y las cuatro secciones tienen más ancho; al estar en el Diario se marca su
-  círculo y la sombra de la barra se oculta. En el computador ambos
-  grupos se funden en la lista de la barra lateral (`.nav-solo`, `.nav-group` con `display: contents`).
+- **Barra del celular: las cinco secciones juntas y del mismo tamaño** (Diario · Hábitos · Mes · Semana ·
+  Hoy). Se probó el Diario aparte, a la izquierda, en un círculo solo con su ícono (como el buscador de
+  Apple TV, para que la barra no se viera colapsada) y los fundadores lo descartaron: preferían la barra
+  pareja. En el computador se funden en la lista de la barra lateral (`.nav-group` con `display: contents`).
 - La sombra de la sección activa es **una sola pieza que se desliza** de una sección a otra, como en
   WhatsApp, también al pasar el pulgar por la barra (`placeTabPill` en `render.js`, `.tab-pill`).
 - Pestañas (5): **Hoy, Semana, Mes, Hábitos, Diario**. Antes eran 4 con «Plan» y un selector «Semana |
   Mes»; se separaron para que cada horizonte de tiempo esté a un toque (el mes quedaba escondido).
-  En el celular, de izquierda a derecha: [Diario] · Hábitos · Mes · Semana · Hoy (Hoy junto al
+  En el celular, de izquierda a derecha: Diario · Hábitos · Mes · Semana · Hoy (Hoy junto al
   pulgar; los horizontes juntos, del más cercano al más lejano; Diario y Hábitos se intercambiaron a
   pedido de los fundadores). En computador, de arriba abajo: Hoy, Semana, Mes, Diario, Hábitos. Internamente las pestañas son `today`, `week`, `month`, `habits`,
   `journal` (`TABS` en `render.js`; `planView`/`monthPage` en `views/week.js`); ya no existe `weekMode`.
@@ -495,13 +493,11 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   tinta, casillas, día elegido, interruptores, puntos, estrella del foco con sin borde (sólida, como en oscuro), sección
   activa en un fondo amarillo suave, subrayado de «hoy» y de «a la vez.»). Lo que en oscuro es **texto o
   ícono amarillo, en claro va en tinta** (`--acc-fg`/`--gold-fg` = tinta): el amarillo como texto sobre
-  papel no se lee (1,4:1). **Dos estilos por modo**, de tres colores cada uno, en Ajustes › «Estilo del modo
-  claro/oscuro» (la fila muestra las opciones del modo que se ve ahora; de cada dispositivo).
-  Claro: **Piedra** (por defecto: gris frío sacado del tono del modo oscuro, tinta y amarillo) y **Pino**
-  (papel, tinta y verde pino, también en botones y foco, letra blanca); `localStorage['focus-acento']`,
-  `data-accent`. «Papel» (papel cálido y amarillo) se retiró; quien lo tenía pasa a Piedra. Oscuro:
-  **Amarillo** (por defecto) y **Celeste** (negro, tinta clara y celeste glaciar `#8CC4E8`, con letra
-  oscura encima); `localStorage['focus-oscuro']`, `data-dark` (`storedDark`/`setDark` en `ui.js`). Los colores de las áreas (`--cat*`) y del
+  papel no se lee (1,4:1). **Un solo estilo por modo, con el amarillo en ambos**: claro, «piedra» (gris frío
+  sacado del tono del modo oscuro, tinta y amarillo; `data-accent="piedra"` fijo en `theme-init.js`) y
+  oscuro (negro, tinta clara y amarillo). Se probaron dos por modo desde Ajustes (claro: Piedra y Pino,
+  papel con verde pino; oscuro: Amarillo y Celeste `#8CC4E8`) y los fundadores se quedaron con el
+  amarillo; la opción se quitó. «Papel» (papel cálido y amarillo) se había retirado antes. Los colores de las áreas (`--cat*`) y del
   ánimo son datos, no acento. Títulos, el periodo bajo el título y la franja de días de Hoy, nombres de tarjetas, títulos
   de hojas, cifras y los nombres de la barra de secciones en **Outfit** (la fuente del
   logo «focus», `--display`); la serif cursiva queda para lo que se lee con calma (frase del día, lo
@@ -534,25 +530,20 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   `--brand-size`), no imagen: sigue al tema solo. En los archivos de marca (`marca/`, íconos de la app) el punto también es
   el amarillo `#F2C94C` en los tres fondos (en pino era un dorado `#E2B567`, que se veía mostaza). Fuentes incluidas en `public/fonts/` porque la
   política de seguridad de `vercel.json` solo permite fuentes propias.
-- **Pantalla de carga** (`#splash` y su estilo en `index.html`, `hideSplash` en
-  `app.js`): al abrir, el fondo del tema y «focus.» al centro (punto en el acento, «by estoico.» debajo),
-  según la animación que pasaron los fundadores en video: la palabra se recoge en «f.», vuelve a
-  escribirse letra por letra (el punto se corre con cada una) y aparece «by estoico.»; ya escrita, **el
-  anillo de las celebraciones se cierra alrededor del punto**, con sus destellos (idea de los
-  fundadores: el día que se cierra) y **se cierra completo**, igual que al completar el foco del día o
-  de la semana (se probó dejarlo abierto como el anillo del logo y los fundadores lo prefirieron
-  cerrado). El punto va dibujado en SVG (no el carácter «.», cuya posición cambia con la fuente y el
-  teléfono) y un poco más separado de la «s», para que el anillo quede centrado en él sin tocarla.
-  Punto, anillo y destellos van **en un mismo SVG** centrado en el punto (`.splash-mark`), con el anillo
-  en medidas reales y sin `pathLength` (Safari no lo respeta bien): antes eran piezas separadas y en el
-  iPhone el anillo se veía corrido. Ciclo de 5 s que empieza en «f.»; cada letra aparece 150 ms después
-  de la anterior (a 4 s se veía muy rápida). Su estilo va **en línea en `index.html`** (`<style
-  id="splash-css">`, con sus propios colores por tema y sus fuentes) y `styles.css` se carga **en el
-  cuerpo, después del logo**: así el logo se dibuja apenas llega la página y no queda la pantalla en
-  blanco mientras bajan los 115 KB de estilos (antes, con red lenta, había un rato en blanco y luego la
-  animación pasaba volando). Queda al menos **2,6 s desde que empieza la animación** (no desde que se
-  abrió la página): palabra, «by estoico.» y anillo. Luego se desvanece. Con «reducir movimiento»,
-  quieta. Si se cambian colores del tema, revisar también los de `#splash` en `index.html`.
+- **Pantalla de carga** (`#splash` y su estilo en `index.html`, `hideSplash` en `app.js`): al abrir, el
+  fondo del tema y **el logo completo** al centro (el anillo y «focus», con «by estoico.» debajo, como en
+  la barra lateral), según la animación que pasaron los fundadores en video: la palabra se recoge en
+  «f», vuelve a escribirse letra por letra y aparece «by estoico.». El anillo queda quieto. Antes iba
+  «focus.» con su punto y, ya escrita, el anillo de las celebraciones se cerraba alrededor del punto;
+  los fundadores lo descartaron y pidieron el anillo del logo al lado. La palabra reserva desde el
+  inicio el ancho de «focus» (una copia invisible en la misma celda), para que el logo no se corra al
+  escribirse. Ciclo de 5 s; cada letra aparece 150 ms después de la anterior. Su estilo va **en línea
+  en `index.html`** (`<style id="splash-css">`, con sus propios colores por tema y sus fuentes) y
+  `styles.css` se carga **en el cuerpo, después del logo**: así el logo se dibuja apenas llega la página
+  y no queda la pantalla en blanco mientras bajan los 115 KB de estilos. Queda al menos **1,8 s desde
+  que empieza la animación** (no desde que se abrió la página): palabra y «by estoico.». Luego se
+  desvanece. Con «reducir movimiento», quieta. Si se cambian colores del tema, revisar también los de
+  `#splash` en `index.html`.
 - Se probó una foto de fondo en la pantalla de inicio del celular y se descartó.
 - Se probó tapar la app con «Pon el celular en vertical» al girar el celular y se descartó: la app gira.
 

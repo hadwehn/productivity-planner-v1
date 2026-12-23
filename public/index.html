@@ -5,11 +5,11 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Focus">
-    <link rel="apple-touch-icon" sizes="180x180" href="icons/focus-papel-180.png?v=2">
-    <link rel="icon" type="image/png" href="icons/focus-papel-192.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/focus-papel-180.png?v=3">
+    <link rel="icon" type="image/png" href="icons/focus-papel-192.png?v=3">
     <link rel="manifest" href="manifest.json">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-    <meta name="theme-color" content="#F4F1EB">
+    <meta name="theme-color" content="#EDEFED">
     <title>Focus</title>
     <script src="theme-init.js"></script>
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,36 +20,32 @@
     <style id="splash-css">
       @font-face { font-family: "Outfit"; font-style: normal; font-weight: 300 600; font-display: swap; src: url("fonts/outfit-latin.woff2") format("woff2"); }
       @font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-latin.woff2") format("woff2"); }
-      html { background: #F4F1EB; }
-      #splash { --s-bg: #F4F1EB; --s-ink: #1E2321; --s-ink2: #4A504C; --s-gold: #F2C94C; }
-      :root[data-accent="piedra"]:not([data-appearance="dark"]), :root[data-accent="piedra"]:not([data-appearance="dark"]) #splash { background: #EDEFED; --s-bg: #EDEFED; --s-ink: #111413; --s-ink2: #3F4642; }
-      :root[data-accent="pino"]:not([data-appearance="dark"]) #splash { --s-gold: #2F5D4E; }
+      html { background: #EDEFED; }
+      #splash { --s-bg: #EDEFED; --s-ink: #111413; --s-ink2: #3F4642; --s-gold: #F2C94C; }
       :root[data-appearance="dark"] { background: #111413; }
       :root[data-appearance="dark"] #splash { --s-bg: #111413; --s-ink: #ECE8E1; --s-ink2: #C3C1B9; --s-gold: #F2C94C; }
-      :root[data-appearance="dark"][data-dark="celeste"] #splash { --s-gold: #8CC4E8; }
       #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--s-bg); transition: opacity .35s cubic-bezier(.2, .8, .2, 1); }
       #splash.gone { opacity: 0; pointer-events: none; }
-      /* «focus.» se recoge en «f.», se vuelve a escribir letra por letra (el punto se corre con cada una),
-         aparece «by estoico.» y el anillo de las celebraciones se cierra alrededor del punto. Ciclo de 5 s
-         que empieza en «f.». Con «reducir movimiento», quieto. */
-      .splash-logo { --size: 54px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-      .splash-word { display: flex; align-items: baseline; font: 300 var(--size)/1 "Outfit", -apple-system, system-ui, sans-serif; letter-spacing: -.01em; color: var(--s-ink); }
+      /* El logo completo (el anillo y «focus», con «by estoico.» debajo, como en la barra lateral). La
+         palabra se recoge en «f» y se vuelve a escribir letra por letra; después aparece «by estoico.».
+         El anillo queda quieto (se probó cerrarlo alrededor del punto y se descartó). Ciclo de 5 s que
+         empieza en «f». La palabra ocupa desde el inicio el ancho de «focus» (una copia invisible en la
+         misma celda): así el logo no se corre al escribirse. Con «reducir movimiento», quieto. */
+      .splash-logo { --size: 54px; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--size) * .16); }
+      .splash-main { display: flex; align-items: center; gap: calc(var(--size) * .26); }
+      .splash-ring { width: calc(var(--size) * .9); height: calc(var(--size) * .9); flex: none; overflow: visible; }
+      .splash-ring path { fill: none; stroke: var(--s-ink); stroke-width: 10; stroke-linecap: round; }
+      .splash-ring circle { fill: var(--s-gold); }
+      .splash-text { display: grid; font: 300 var(--size)/.8 "Outfit", -apple-system, system-ui, sans-serif; letter-spacing: -.01em; color: var(--s-ink); padding-bottom: calc(var(--size) * .1); }
+      .splash-text > * { grid-area: 1 / 1; }
+      .splash-ghost { visibility: hidden; }
+      .splash-word { display: flex; }
       .splash-word .sl { display: inline-block; overflow: hidden; max-width: 0; opacity: 0; animation: splash-l1 5s linear infinite both; }
       .splash-word .sl:nth-child(3) { animation-name: splash-l2; }
       .splash-word .sl:nth-child(4) { animation-name: splash-l3; }
       .splash-word .sl:nth-child(5) { animation-name: splash-l4; }
-      /* El punto, el anillo y los destellos van en un mismo SVG centrado en el punto: no pueden quedar
-         desalineados con ninguna fuente ni teléfono (antes eran piezas separadas y en el iPhone el anillo
-         se veía corrido). El punto tiene el tamaño y el lugar del de Outfit; va un poco separado de la «s»
-         para que el anillo cerrado no la toque. El anillo usa medidas reales (2πr ≈ 138,2), sin
-         pathLength, que Safari no respeta bien. */
-      .splash-dot { --cx: .1475em; --cy: .0875em; position: relative; display: inline-block; width: .295em; height: .2em; margin-left: .15em; color: var(--s-gold); }
-      .splash-mark { position: absolute; left: calc(var(--cx) - .5em); bottom: calc(var(--cy) - .5em); width: 1em; height: 1em; overflow: visible; }
-      .splash-mark .pt { fill: currentColor; }
-      .splash-mark .ring { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 138.3; stroke-dashoffset: 138.3; animation: splash-ring 5s linear infinite both; }
-      .splash-mark .sp { fill: currentColor; opacity: 0; transform-box: view-box; transform-origin: 0 0; animation: splash-spark 5s linear infinite both; }
-      .splash-by { font: 400 calc(var(--size) * .3)/1 "Outfit", -apple-system, system-ui, sans-serif; color: var(--s-ink2); white-space: nowrap; opacity: 0; animation: splash-by 5s linear infinite both; }
-      .splash-by .estoico { font: 500 calc(var(--size) * .4)/1 "Cormorant Garamond", Georgia, serif; color: var(--s-ink2); }
+      .splash-by { font: 400 calc(var(--size) * .34)/1 "Outfit", -apple-system, system-ui, sans-serif; color: var(--s-ink2); padding-left: calc(var(--size) * 1.16); white-space: nowrap; opacity: 0; animation: splash-by 5s linear infinite both; }
+      .splash-by .estoico { font: 500 calc(var(--size) * .46)/1 "Cormorant Garamond", Georgia, serif; color: var(--s-ink2); }
       .splash-by .estoico b { font-weight: 700; color: var(--s-ink); }
       .splash-by .estoico i { font-style: normal; font-weight: 700; color: var(--s-gold); font-size: 1.3em; line-height: 0; }
       /* Cada letra aparece 150 ms después de la anterior; al recogerse, todas a la vez. */
@@ -58,19 +54,16 @@
       @keyframes splash-l3 { 0%, 16% { max-width: 0; opacity: 0; } 19%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
       @keyframes splash-l4 { 0%, 19% { max-width: 0; opacity: 0; } 22%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
       @keyframes splash-by { 0%, 22% { opacity: 0; } 30%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
-      @keyframes splash-ring { 0%, 27.9% { stroke-dashoffset: 138.3; opacity: 0; } 28% { stroke-dashoffset: 138.3; opacity: 1; } 40%, 52% { stroke-dashoffset: 0; opacity: 1; } 60%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-      @keyframes splash-spark { 0%, 39% { opacity: 0; transform: rotate(var(--a)) translateY(-34px) scale(.6); } 43% { opacity: .9; } 54%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(-54px) scale(1); } }
       @media (prefers-reduced-motion: reduce) {
         .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
-        .splash-mark .ring, .splash-mark .sp { display: none; }
       }
       @media (min-width: 1000px) { .splash-logo { --size: 64px; } }
     </style>
 </head>
 <body>
-<!-- Pantalla de carga: el fondo del tema y «focus.» animado al centro (styles.css › «Pantalla de carga»;
+<!-- Pantalla de carga: el fondo del tema y el logo al centro, con «focus» escribiéndose (styles.css › «Pantalla de carga»;
      se quita en app.js con hideSplash). Está en el HTML para verse desde el primer instante. -->
-<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span><span class="splash-dot"><svg class="splash-mark" viewBox="-50 -50 100 100"><circle class="pt" r="8.75"/><circle class="ring" r="22" transform="rotate(-90)"/><circle class="sp" r="2.6" style="--a:22deg"/><circle class="sp" r="2.6" style="--a:67deg"/><circle class="sp" r="2.6" style="--a:112deg"/><circle class="sp" r="2.6" style="--a:157deg"/><circle class="sp" r="2.6" style="--a:202deg"/><circle class="sp" r="2.6" style="--a:247deg"/><circle class="sp" r="2.6" style="--a:292deg"/><circle class="sp" r="2.6" style="--a:337deg"/></svg></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div></div>
+<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-main"><svg class="splash-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><span class="splash-text"><span class="splash-ghost">focus</span><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span></span></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div></div>
 <link rel="stylesheet" href="styles.css">
 <!-- Los textos llevan su versión en inglés en data-en (ver js/i18n.js). -->
 <section id="access" class="access-shell" aria-labelledby="access-title">
@@ -152,17 +145,13 @@
      <button type="button" role="tab" data-a="textsize" data-k="large" data-en="Larger">Más grande</button>
     </div>
    </div>
-   <details class="field fold" data-fold="accent"><summary><span class="fold-name" id="style-name"></span><span class="fold-val" id="fold-accent"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body">
-    <p class="field-hint" id="style-hint"></p>
-    <div class="accent-options" id="style-options" role="radiogroup"></div>
-   </div></details>
    <details class="field fold" data-fold="icon"><summary><span class="fold-name" data-en="App icon">Ícono de la app</span><span class="fold-val" id="fold-icon"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body">
     <p class="field-hint" data-en="Only on this device. To see it on your home screen, remove the app from it and add it again from Safari (Share › Add to Home Screen).">Solo en este dispositivo. Para verlo en la pantalla de inicio, quita la app de ahí y vuelve a agregarla desde Safari (Compartir › Agregar a inicio).</p>
     <div class="icon-options" role="radiogroup" aria-label="Ícono de la app" data-en-label="App icon">
-     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="auto"><span class="icon-pair"><img src="icons/focus-papel-192.png?v=2" width="44" height="44" alt="" loading="lazy"><img src="icons/focus-noche-192.png?v=2" width="44" height="44" alt="" loading="lazy"></span><span class="bn-text"><strong data-en="Automatic">Automático</strong><small data-en="Paper in light mode, night in dark mode.">Papel en modo claro y noche en oscuro.</small></span></button>
-     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="papel"><img src="icons/focus-papel-192.png?v=2" width="44" height="44" alt="" loading="lazy"><span class="bn-text"><strong data-en="Paper">Papel</strong><small data-en="Light background, ink ring.">Fondo claro, anillo en tinta.</small></span></button>
-     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="pino"><img src="icons/focus-pino-192.png?v=2" width="44" height="44" alt="" loading="lazy"><span class="bn-text"><strong data-en="Pine">Pino</strong><small data-en="Green background, light ring.">Fondo verde, anillo claro.</small></span></button>
-     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="noche"><img src="icons/focus-noche-192.png?v=2" width="44" height="44" alt="" loading="lazy"><span class="bn-text"><strong data-en="Night">Noche</strong><small data-en="Black background, yellow dot.">Fondo negro, punto amarillo.</small></span></button>
+     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="auto"><span class="icon-pair"><img src="icons/focus-papel-192.png?v=3" width="44" height="44" alt="" loading="lazy"><img src="icons/focus-noche-192.png?v=3" width="44" height="44" alt="" loading="lazy"></span><span class="bn-text"><strong data-en="Automatic">Automático</strong><small data-en="Paper in light mode, night in dark mode.">Papel en modo claro y noche en oscuro.</small></span></button>
+     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="papel"><img src="icons/focus-papel-192.png?v=3" width="44" height="44" alt="" loading="lazy"><span class="bn-text"><strong data-en="Paper">Papel</strong><small data-en="Light background, ink ring.">Fondo claro, anillo en tinta.</small></span></button>
+     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="pino"><img src="icons/focus-pino-192.png?v=3" width="44" height="44" alt="" loading="lazy"><span class="bn-text"><strong data-en="Pine">Pino</strong><small data-en="Green background, light ring.">Fondo verde, anillo claro.</small></span></button>
+     <button type="button" role="radio" class="icon-opt" data-a="appicon" data-k="noche"><img src="icons/focus-noche-192.png?v=3" width="44" height="44" alt="" loading="lazy"><span class="bn-text"><strong data-en="Night">Noche</strong><small data-en="Black background, yellow dot.">Fondo negro, punto amarillo.</small></span></button>
     </div>
    </div></details>
    <details class="field fold" data-fold="today"><summary><span class="fold-name" data-en="What to show in “Today”">Qué ver en «Hoy»</span><span class="fold-val" id="fold-today"></span><svg class="icon fold-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="fold-body"><div class="settings-group" id="today-prefs"></div></div></details>
