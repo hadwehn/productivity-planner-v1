@@ -137,17 +137,23 @@ function cloudStatus(kind, error) {
 // justo para ver la palabra escribirse y aparecer «by estoico.». Antes se medía desde que se abrió la
 // página y, si los archivos tardaban en llegar, la animación casi no alcanzaba a verse.
 const SPLASH_MIN = 1800;
+// Se resuelve cuando la pantalla de carga empieza a desvanecerse (o enseguida si ya no está): la
+// bienvenida espera esto, porque una ventana modal queda siempre encima y tapaba la carga.
+let splashDone = null;
 function hideSplash() {
   const el = $('#splash');
-  if (!el || el.classList.contains('gone')) return;
+  if (!el || el.classList.contains('gone')) return splashDone || Promise.resolve();
+  if (splashDone) return splashDone;
   const anim = el.querySelector('.sl')?.getAnimations?.()[0];
   const start = typeof anim?.startTime === 'number' ? anim.startTime : performance.now();
   const wait = Math.max(0, start + SPLASH_MIN - performance.now());
-  setTimeout(() => {
+  splashDone = new Promise(done => setTimeout(() => {
     el.classList.add('gone');
     el.addEventListener('transitionend', () => el.remove(), { once: true });
     setTimeout(() => el.remove(), 600);
-  }, wait);
+    done();
+  }, wait));
+  return splashDone;
 }
 
 function setAccessStage(stage) {
@@ -298,7 +304,7 @@ function startPlanner(store, user, generation, fromCloud) {
     if (generation !== authGeneration) return;
     // Si se abrió desde una notificación, se va a lo que pide; si no, la bienvenida (solo la primera vez).
     const link = pendingLink();
-    if (link) openLink(link); else startOnboarding();
+    if (link) openLink(link); else hideSplash().then(() => { if (generation === authGeneration) startOnboarding(); });
     void keepPushAlive();
     const notices = [];
     if (fromSomeday) notices.push(fromSomeday === 1 ? tr('Una tarea de «Algún día» pasó a hoy.', 'A “Someday” task moved to today.')

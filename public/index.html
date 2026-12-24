@@ -57,13 +57,17 @@
       @media (prefers-reduced-motion: reduce) {
         .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
       }
+      /* «Versión beta», abajo al centro: discreta, quieta y en el idioma elegido (theme-init.js pone lang). */
+      .splash-beta { margin: 0; position: absolute; left: 0; right: 0; bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px)); text-align: center; font: 500 12px/1 "Outfit", -apple-system, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--s-ink2); opacity: .75; }
+      .splash-beta [lang="en"], :root[lang="en"] .splash-beta [lang="es"] { display: none; }
+      :root[lang="en"] .splash-beta [lang="en"] { display: inline; }
       @media (min-width: 1000px) { .splash-logo { --size: 64px; } }
     </style>
 </head>
 <body>
 <!-- Pantalla de carga: el fondo del tema y el logo al centro, con «focus» escribiéndose (styles.css › «Pantalla de carga»;
      se quita en app.js con hideSplash). Está en el HTML para verse desde el primer instante. -->
-<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-main"><svg class="splash-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><span class="splash-text"><span class="splash-ghost">focus</span><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span></span></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div></div>
+<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-main"><svg class="splash-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><span class="splash-text"><span class="splash-ghost">focus</span><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span></span></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div><p class="splash-beta"><span lang="es">Versión beta</span><span lang="en">Beta version</span></p></div>
 <link rel="stylesheet" href="styles.css">
 <!-- Los textos llevan su versión en inglés en data-en (ver js/i18n.js). -->
 <section id="access" class="access-shell" aria-labelledby="access-title">

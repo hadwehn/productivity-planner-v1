@@ -556,6 +556,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   que empieza la animación** (no desde que se abrió la página): palabra y «by estoico.». Luego se
   desvanece. Con «reducir movimiento», quieta. Si se cambian colores del tema, revisar también los de
   `#splash` en `index.html`.
+  Abajo al centro, chico y quieto, **«Versión beta»** («Beta version» en inglés; `.splash-beta`), para la
+  prueba con usuarios: quitarlo al salir de la beta. La bienvenida espera a que la pantalla de carga se
+  desvanezca (`hideSplash` devuelve una promesa): como ventana modal quedaba encima y la tapaba.
 - Se probó una foto de fondo en la pantalla de inicio del celular y se descartó.
 - Se probó tapar la app con «Pon el celular en vertical» al girar el celular y se descartó: la app gira.
 
