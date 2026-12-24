@@ -52,21 +52,32 @@ export function rollDay() {
 // Mañana». Si esa noche se eligió «Mañana», la app vuelve a abrir en mañana hasta la medianoche (se
 // recuerda en el dispositivo). Se había quitado por repetir la franja de días y los fundadores la
 // pidieron de vuelta, como opción.
+// En la madrugada (de 0:00 a 4:00) la misma tarjeta ofrece «Ayer | Hoy»: muchas veces se cierra el día
+// que terminó, o se sigue organizando, pasada la medianoche. Si se elige «Ayer», la app vuelve a abrir
+// en ayer hasta las 4:00.
 const PLAN_KEY = 'diario-organizar-manana';
+export const LATE_END = 4;
 /** Hora desde la que aparece la tarjeta (Ajustes; 18:00 si no se eligió otra). */
 export const planHour = () => S.cfg.planHour ?? 18;
 /** ¿Está encendida la tarjeta? Apagada salvo que se encienda en Ajustes. */
 export const tomorrowCard = () => S.cfg.today?.tomorrow === true;
 export const planningTime = () => tomorrowCard() && new Date().getHours() >= planHour();
-export function rememberPlan(tomorrow) {
-  try { if (tomorrow) localStorage.setItem(PLAN_KEY, today()); else localStorage.removeItem(PLAN_KEY); } catch { /* almacenamiento bloqueado */ }
+/** ¿Madrugada con la tarjeta encendida? Ahí ofrece «Ayer | Hoy». */
+export const lateNight = (now = new Date()) => tomorrowCard() && now.getHours() < LATE_END;
+/** El otro día que ofrece la tarjeta ahora: mañana (de noche), ayer (de madrugada) o ninguno. */
+export const planOther = () => (planningTime() ? shiftDate(today(), 1) : lateNight() ? shiftDate(today(), -1) : null);
+/** Anota en el dispositivo el día elegido en la tarjeta ('tomorrow', 'yesterday' o 'today'). */
+export function rememberPlan(pick) {
+  try { if (pick === 'tomorrow' || pick === 'yesterday') localStorage.setItem(PLAN_KEY, `${today()}:${pick}`); else localStorage.removeItem(PLAN_KEY); } catch { /* almacenamiento bloqueado */ }
 }
-/** Al abrir la app de noche: si hoy se eligió organizar mañana, se abre en mañana. */
+/** Al abrir la app: si esta noche se eligió mañana (o esta madrugada, ayer), se abre en ese día. */
 export function openOnPlannedDay() {
-  if (!planningTime() || U.date !== today()) return;
+  if (U.date !== today()) return;
   let chosen = '';
   try { chosen = localStorage.getItem(PLAN_KEY) || ''; } catch { /* almacenamiento bloqueado */ }
-  if (chosen === today()) U.date = shiftDate(today(), 1);
+  const T = today();
+  if (planningTime() && (chosen === T || chosen === `${T}:tomorrow`)) U.date = shiftDate(T, 1); // T solo: forma antigua
+  else if (lateNight() && chosen === `${T}:yesterday`) U.date = shiftDate(T, -1);
 }
 
 // ——— Rituales según la hora ———

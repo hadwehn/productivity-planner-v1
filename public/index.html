@@ -26,37 +26,24 @@
       :root[data-appearance="dark"] #splash { --s-bg: #111413; --s-ink: #ECE8E1; --s-ink2: #C3C1B9; --s-gold: #F2C94C; }
       #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--s-bg); transition: opacity .35s cubic-bezier(.2, .8, .2, 1); }
       #splash.gone { opacity: 0; pointer-events: none; }
-      /* El logo completo (el anillo y «focus», con «by estoico.» debajo, como en la barra lateral). La
-         palabra se recoge en «f» y se vuelve a escribir letra por letra; después aparece «by estoico.».
-         El anillo queda quieto (se probó cerrarlo alrededor del punto y se descartó). Ciclo de 5 s que
-         empieza en «f». La palabra ocupa desde el inicio el ancho de «focus» (una copia invisible en la
-         misma celda): así el logo no se corre al escribirse. Con «reducir movimiento», quieto. */
+      /* El logo completo (el anillo y «focus», con «by estoico.» debajo, como en la barra lateral). Lo
+         único que se mueve: el punto amarillo está desde el inicio y el anillo crece a su alrededor hasta
+         completar su recorrido (el del logo, abierto en el punto). Una vez, sin repetirse. El largo del
+         trazo va en medidas reales (arco de 290° con radio 28 ≈ 141,7), sin pathLength, que Safari no
+         respeta bien. Con «reducir movimiento», quieto. */
       .splash-logo { --size: 54px; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--size) * .16); }
       .splash-main { display: flex; align-items: center; gap: calc(var(--size) * .26); }
       .splash-ring { width: calc(var(--size) * .9); height: calc(var(--size) * .9); flex: none; overflow: visible; }
-      .splash-ring path { fill: none; stroke: var(--s-ink); stroke-width: 10; stroke-linecap: round; }
+      .splash-ring path { fill: none; stroke: var(--s-ink); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 142 142; stroke-dashoffset: 142; animation: splash-ring 1.1s cubic-bezier(.45, .05, .25, 1) .2s both; }
       .splash-ring circle { fill: var(--s-gold); }
-      .splash-text { display: grid; font: 300 var(--size)/.8 "Outfit", -apple-system, system-ui, sans-serif; letter-spacing: -.01em; color: var(--s-ink); padding-bottom: calc(var(--size) * .1); }
-      .splash-text > * { grid-area: 1 / 1; }
-      .splash-ghost { visibility: hidden; }
-      .splash-word { display: flex; }
-      .splash-word .sl { display: inline-block; overflow: hidden; max-width: 0; opacity: 0; animation: splash-l1 5s linear infinite both; }
-      .splash-word .sl:nth-child(3) { animation-name: splash-l2; }
-      .splash-word .sl:nth-child(4) { animation-name: splash-l3; }
-      .splash-word .sl:nth-child(5) { animation-name: splash-l4; }
-      .splash-by { font: 400 calc(var(--size) * .34)/1 "Outfit", -apple-system, system-ui, sans-serif; color: var(--s-ink2); padding-left: calc(var(--size) * 1.16); white-space: nowrap; opacity: 0; animation: splash-by 5s linear infinite both; }
+      .splash-word { font: 300 var(--size)/.8 "Outfit", -apple-system, system-ui, sans-serif; letter-spacing: -.01em; color: var(--s-ink); padding-bottom: calc(var(--size) * .1); }
+      .splash-by { font: 400 calc(var(--size) * .34)/1 "Outfit", -apple-system, system-ui, sans-serif; color: var(--s-ink2); padding-left: calc(var(--size) * 1.16); white-space: nowrap; }
       .splash-by .estoico { font: 500 calc(var(--size) * .46)/1 "Cormorant Garamond", Georgia, serif; color: var(--s-ink2); }
       .splash-by .estoico b { font-weight: 700; color: var(--s-ink); }
       .splash-by .estoico i { font-style: normal; font-weight: 700; color: var(--s-gold); font-size: 1.3em; line-height: 0; }
-      /* Cada letra aparece 150 ms después de la anterior; al recogerse, todas a la vez. */
-      @keyframes splash-l1 { 0%, 10% { max-width: 0; opacity: 0; } 13%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
-      @keyframes splash-l2 { 0%, 13% { max-width: 0; opacity: 0; } 16%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
-      @keyframes splash-l3 { 0%, 16% { max-width: 0; opacity: 0; } 19%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
-      @keyframes splash-l4 { 0%, 19% { max-width: 0; opacity: 0; } 22%, 86% { max-width: .7em; opacity: 1; } 86.5%, 100% { max-width: 0; opacity: 0; } }
-      @keyframes splash-by { 0%, 22% { opacity: 0; } 30%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
-      @media (prefers-reduced-motion: reduce) {
-        .splash-word .sl, .splash-by { animation: none; max-width: none; opacity: 1; }
-      }
+      /* Al comienzo el trazo no se ve (ni el extremo redondeado); luego se alarga hasta cerrar su arco. */
+      @keyframes splash-ring { 0% { stroke-dashoffset: 142; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .splash-ring path { animation: none; stroke-dashoffset: 0; } }
       /* «Versión beta», abajo al centro: discreta, quieta y en el idioma elegido (theme-init.js pone lang). */
       .splash-beta { margin: 0; position: absolute; left: 0; right: 0; bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px)); text-align: center; font: 500 12px/1 "Outfit", -apple-system, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--s-ink2); opacity: .75; }
       .splash-beta [lang="en"], :root[lang="en"] .splash-beta [lang="es"] { display: none; }
@@ -65,9 +52,9 @@
     </style>
 </head>
 <body>
-<!-- Pantalla de carga: el fondo del tema y el logo al centro, con «focus» escribiéndose (styles.css › «Pantalla de carga»;
+<!-- Pantalla de carga: el fondo del tema y el logo al centro, con el anillo creciendo alrededor del punto (styles.css › «Pantalla de carga»;
      se quita en app.js con hideSplash). Está en el HTML para verse desde el primer instante. -->
-<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-main"><svg class="splash-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><span class="splash-text"><span class="splash-ghost">focus</span><span class="splash-word"><span>f</span><span class="sl">o</span><span class="sl">c</span><span class="sl">u</span><span class="sl">s</span></span></span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div><p class="splash-beta"><span lang="es">Versión beta</span><span lang="en">Beta version</span></p></div>
+<div id="splash" aria-hidden="true"><div class="splash-logo"><span class="splash-main"><svg class="splash-ring" viewBox="17 17 66 66"><path d="M77.57 45.14A28 28 0 1 1 54.86 22.43"/><circle cx="69.8" cy="30.2" r="6.5"/></svg><span class="splash-word">focus</span></span><span class="splash-by">by <span class="estoico">estoi<b>co</b><i>.</i></span></span></div><p class="splash-beta"><span lang="es">Versión beta</span><span lang="en">Beta version</span></p></div>
 <link rel="stylesheet" href="styles.css">
 <!-- Los textos llevan su versión en inglés en data-en (ver js/i18n.js). -->
 <section id="access" class="access-shell" aria-labelledby="access-title">

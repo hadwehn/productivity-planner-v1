@@ -2,7 +2,7 @@
 import { S, save, setPath } from './state.js';
 import { celebrate, celebrates } from './celebrate.js';
 import { clearBack, goBack, initBackSwipe, pushBack } from './back.js';
-import { U, applyTextSize, planHour, rememberPlan, setAppearance, setIcon, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo, tomorrowCard } from './ui.js';
+import { U, applyTextSize, planHour, planOther, rememberPlan, setAppearance, setIcon, storedAppearance, storedIcon, runUndo, showToday, toast, toastUndo, tomorrowCard } from './ui.js';
 import {
   addTask, addWeekTask, dayTasks, getTask, renameTask, renameWeekTask, reorderTask, setDone, setWeekDone, toggleWeekDay,
   removeTask, dropTask, snapshot, restore, weekTasks,
@@ -36,7 +36,7 @@ export function drawSettings() {
   const hourRow = () => `<label class="toggle-row sub-row"><span>${tr('Desde las', 'From')}</span><select id="planHour" class="hour-select" aria-label="${tr('Hora desde la que se ofrece organizar mañana', 'Time from which to offer planning tomorrow')}">${hours.map(h => `<option value="${h}"${h === planHour() ? ' selected' : ''}>${h}:00</option>`).join('')}</select></label>`;
   $('#today-prefs').innerHTML = TODAY_PREFS().map(([k, label]) =>
     `<label class="toggle-row"><span>${label}</span><span class="switch"><input type="checkbox" data-a="todaypref" data-k="${k}"${prefOn(k) ? ' checked' : ''}><i></i></span></label>`
-    + (k === 'tomorrow' && tomorrowCard() ? hourRow() : '')).join('');
+    + (k === 'tomorrow' && tomorrowCard() ? hourRow() + `<p class="field-hint sub-row">${tr('Y de madrugada, hasta las 4:00, ofrece «Ayer | Hoy».', 'And after midnight, until 4:00, it offers “Yesterday | Today”.')}</p>` : '')).join('');
   $('#planHour')?.addEventListener('change', e => {
     const h = +e.target.value;
     if (h === 18) delete S.cfg.planHour; else S.cfg.planHour = h;
@@ -389,11 +389,11 @@ const ACTIONS = {
     S.cfg.today = { ...(S.cfg.today || {}), [d.k]: b.checked };
     if (d.k === 'tomorrow') { // al encenderla aparece la hora (ver drawSettings); al apagarla, de vuelta a hoy
       drawSettings();
-      if (!b.checked) { rememberPlan(false); if (U.tab === 'today' && U.date === shiftDate(today(), 1)) U.date = today(); }
+      if (!b.checked) { const other = planOther(); rememberPlan('today'); if (U.tab === 'today' && U.date === other) U.date = today(); }
     }
     save(); render();
   },
-  planday: update(d => { const tomorrow = d.k === 'tomorrow'; U.date = shiftDate(today(), tomorrow ? 1 : 0); rememberPlan(tomorrow); }),
+  planday: update(d => { U.date = shiftDate(today(), d.k === 'tomorrow' ? 1 : d.k === 'yesterday' ? -1 : 0); rememberPlan(d.k); }),
 };
 
 // Registro cerrado (ver isLockedDay en rituals.js): estas acciones no cambian un día de hace más de

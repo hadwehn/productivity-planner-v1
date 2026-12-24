@@ -1,6 +1,6 @@
 // Dibuja la pestaña activa conservando scroll y foco.
 import { drawBackButton } from './back.js';
-import { U, dueRituals, planningTime } from './ui.js';
+import { U, dueRituals, planOther } from './ui.js';
 import { $, $$, iso, monday, shiftDate, today } from './util.js';
 import { icon } from './icons.js';
 import { tr } from './i18n.js';
@@ -245,7 +245,7 @@ function backNow() {
   const T = today(), month = T.slice(0, 7), week = iso(monday(new Date()));
   // De noche, con «¿Qué día quieres organizar?» a la vista, esa tarjeta ya ofrece volver a hoy: la
   // burbuja sobraría (y taparía la opción «Mañana»).
-  if (U.tab === 'today' && U.date === shiftDate(T, 1) && planningTime()) return null;
+  if (U.tab === 'today' && planOther() && U.date === planOther()) return null; // también «Ayer» de madrugada
   if (U.tab === 'today' && U.date !== T) return { a: 'date', k: T, later: U.date > T, label: tr('Hoy', 'Today'), full: tr('Volver a hoy', 'Back to today') };
   if (U.tab === 'week' && U.week !== week) return { a: 'thisweek', later: U.week > week, label: tr('Esta semana', 'This week'), full: tr('Volver a esta semana', 'Back to this week') };
   if (U.tab === 'month' && U.month !== month) return { a: 'thismonth', later: U.month > month, label: tr('Este mes', 'This month'), full: tr('Volver a este mes', 'Back to this month') };

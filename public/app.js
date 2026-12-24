@@ -132,10 +132,9 @@ function cloudStatus(kind, error) {
 
 // ——— Acceso ———
 // ——— Pantalla de carga ———
-// Se ve al abrir, con el logo y «focus» escribiéndose, hasta que se sabe qué mostrar (el diario o el
-// acceso). Queda al menos 1,8 s **desde que empezó la animación** (no desde que se abrió la página): lo
-// justo para ver la palabra escribirse y aparecer «by estoico.». Antes se medía desde que se abrió la
-// página y, si los archivos tardaban en llegar, la animación casi no alcanzaba a verse.
+// Se ve al abrir, con el logo y el anillo creciendo alrededor del punto, hasta que se sabe qué mostrar
+// (el diario o el acceso). Queda al menos 1,8 s **desde que empezó la animación** (no desde que se abrió
+// la página): lo justo para ver el anillo completarse y un respiro con el logo entero.
 const SPLASH_MIN = 1800;
 // Se resuelve cuando la pantalla de carga empieza a desvanecerse (o enseguida si ya no está): la
 // bienvenida espera esto, porque una ventana modal queda siempre encima y tapaba la carga.
@@ -144,7 +143,7 @@ function hideSplash() {
   const el = $('#splash');
   if (!el || el.classList.contains('gone')) return splashDone || Promise.resolve();
   if (splashDone) return splashDone;
-  const anim = el.querySelector('.sl')?.getAnimations?.()[0];
+  const anim = el.querySelector('.splash-ring path')?.getAnimations?.()[0];
   const start = typeof anim?.startTime === 'number' ? anim.startTime : performance.now();
   const wait = Math.max(0, start + SPLASH_MIN - performance.now());
   splashDone = new Promise(done => setTimeout(() => {

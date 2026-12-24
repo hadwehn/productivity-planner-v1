@@ -304,7 +304,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   «Hoy» › «Ofrecer organizar mañana», con «Desde las» 12:00–23:00; 18:00 si no se elige). Encendida, de
   noche aparece sobre la frase del día; si se elige «Mañana», la app vuelve a abrir en mañana hasta la
   medianoche (en el dispositivo). `cfg.today.tomorrow === true`, `cfg.planHour`; `tomorrowCard`,
-  `planningTime`, `openOnPlannedDay` en `ui.js`; `planSwitch` en `views/today.js`. Se había quitado por
+  `planningTime`, `openOnPlannedDay` en `ui.js`; `planSwitch` en `views/today.js`.
+  **De madrugada (0:00 a 4:00) la misma tarjeta ofrece «Ayer | Hoy»** (sin ajuste propio: va con la
+  misma opción): muchas veces se cierra el día que terminó, o se sigue organizando, pasada la
+  medianoche. Elegido «Ayer», la app vuelve a abrir en ayer hasta las 4:00 (`lateNight`, `planOther`,
+  `LATE_END`). Idea de los fundadores; hasta las 4:00 cubre a quien se acuesta tarde sin que a las
+  6:00 la app siga ofreciendo el día anterior. Se había quitado por
   repetir la franja de días y el botón «Hoy»; los fundadores la pidieron de vuelta como opción.
 - Tareas hechas bajan al final de su grupo (también las del foco; se probó subirlas y se descartó),
   como en Microsoft To Do, Google Tasks o TickTick: al marcarla se tacha, **espera ~1 s en su lugar**
@@ -551,16 +556,15 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   política de seguridad de `vercel.json` solo permite fuentes propias.
 - **Pantalla de carga** (`#splash` y su estilo en `index.html`, `hideSplash` en `app.js`): al abrir, el
   fondo del tema y **el logo completo** al centro (el anillo y «focus», con «by estoico.» debajo, como en
-  la barra lateral), según la animación que pasaron los fundadores en video: la palabra se recoge en
-  «f», vuelve a escribirse letra por letra y aparece «by estoico.». El anillo queda quieto. Antes iba
-  «focus.» con su punto y, ya escrita, el anillo de las celebraciones se cerraba alrededor del punto;
-  los fundadores lo descartaron y pidieron el anillo del logo al lado. La palabra reserva desde el
-  inicio el ancho de «focus» (una copia invisible en la misma celda), para que el logo no se corra al
-  escribirse. Ciclo de 5 s; cada letra aparece 150 ms después de la anterior. Su estilo va **en línea
+  la barra lateral), con **una sola animación: el punto amarillo está quieto desde el inicio y el anillo
+  crece a su alrededor hasta completar su recorrido** (≈1,1 s, una vez), como pidieron los fundadores.
+  Antes: «focus» recogiéndose en «f» y volviendo a escribirse letra por letra (descartada), y antes aún
+  el anillo de las celebraciones cerrándose alrededor de «focus.» (descartado). El largo del trazo va en
+  medidas reales (sin `pathLength`, que Safari no respeta bien). Su estilo va **en línea
   en `index.html`** (`<style id="splash-css">`, con sus propios colores por tema y sus fuentes) y
   `styles.css` se carga **en el cuerpo, después del logo**: así el logo se dibuja apenas llega la página
   y no queda la pantalla en blanco mientras bajan los 115 KB de estilos. Queda al menos **1,8 s desde
-  que empieza la animación** (no desde que se abrió la página): palabra y «by estoico.». Luego se
+  que empieza la animación** (no desde que se abrió la página): el anillo completo y un respiro. Luego se
   desvanece. Con «reducir movimiento», quieta. Si se cambian colores del tema, revisar también los de
   `#splash` en `index.html`.
   Abajo al centro, chico y quieto, **«Versión beta»** («Beta version» en inglés; `.splash-beta`), para la

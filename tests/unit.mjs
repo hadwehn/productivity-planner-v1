@@ -12,7 +12,7 @@ import { consistency, isDue, saveHabit, streak, toggle, weekCount, weekHabitRate
 import { firstDay, usedBetween, monthReminder, reviewReminder, finishMonth, hasMonthText, monthDone, reopenMonth, isLockedDay, isLockedWeek } from '../public/js/rituals.js';
 import { weekQuestions } from '../public/js/prefs.js';
 import { QUOTES, QUOTES_EN, quoteFor } from '../public/js/quotes.js';
-import { U, tomorrowCard } from '../public/js/ui.js';
+import { U, tomorrowCard, lateNight } from '../public/js/ui.js';
 import { todayView } from '../public/js/views/today.js';
 import { monthPage, planView } from '../public/js/views/week.js';
 import { habitsView } from '../public/js/views/habits.js';
@@ -700,6 +700,14 @@ test('«Ofrecer organizar mañana»: apagada por defecto y se enciende en Ajuste
   eq(tomorrowCard(), true);
   checkedState(JSON.parse(JSON.stringify(S)));
 });
+test('«Ofrecer organizar mañana»: de madrugada (hasta las 4:00) ofrece «Ayer | Hoy»', () => {
+  load(fixture());
+  const at = h => new Date(2026, 11, 24, h, 30);
+  delete S.cfg.today?.tomorrow;
+  eq(lateNight(at(1)), false, 'apagada: nada');
+  S.cfg.today = { ...(S.cfg.today || {}), tomorrow: true };
+  eq([0, 1, 2, 3, 4, 5, 12, 23].map(h => lateNight(at(h))), [true, true, true, true, false, false, false, false]);
+});
 test('Semana: el foco del mes es el del mes en curso, aunque la semana empiece en el mes anterior', () => {
   load(fixture());
   const T = today(), thisWeek = weekKey(T), ym = T.slice(0, 7), prev = shiftDate(`${ym}-01`, -1).slice(0, 7);
@@ -707,7 +715,7 @@ test('Semana: el foco del mes es el del mes en curso, aunque la semana empiece e
   S.m = { [prev]: { p: { 0: 'Lo del mes pasado' } } };
   let html = planView();
   ok(!html.includes('Lo del mes pasado'), 'no muestra el foco del mes pasado');
-  ok(html.includes('aún no defines'), 'avisa que el mes en curso no tiene foco');
+  ok(html.includes('Aún no lo defines'), 'avisa que el mes en curso no tiene foco');
   S.m[ym] = { p: { 0: 'Lo de este mes' } };
   html = planView();
   ok(html.includes('Lo de este mes') && !html.includes('aún no defines'));
