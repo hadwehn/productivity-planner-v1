@@ -246,11 +246,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   solo para leer (sin «Cerrar el día») y se descartó: debe poder cerrarse.
 - Al pasar a otro día (u otra semana en Plan), las tarjetas que estaban abiertas se pliegan y se
   sale del modo «Editar»: el periodo nuevo se ve como siempre (`U.foldsFor` en `render`).
-- Semana: el foco del mes va arriba, sobre la intención, en **una franja con el borde izquierdo amarillo**
-  (`.month-band`): bandera y «FOCO DE DICIEMBRE» como etiqueta (en tinta en claro, amarillo en oscuro) y
-  debajo los puntos separados por «·», en letra normal. Tocarla abre Mes en el foco. Antes era una línea
-  gris («Foco del mes: …») y se perdía; de tres maquetas (franja, etiquetas en pastillas, tarjeta
-  amarilla) los fundadores eligieron la franja. La franja muestra el foco **del mes en curso** (en la semana actual, el del
+- Semana: el foco del mes va arriba, sobre la intención: la bandera y «FOCO DE DICIEMBRE» como etiqueta
+  (el mismo estilo que «FOCO DE LA SEMANA»: en tinta en claro, amarillo en oscuro) y **cada punto en su
+  pastilla amarilla suave** (`.month-band`): se lee como un nivel más arriba del foco de la semana, sin
+  sumar otra tarjeta. Tocarlo abre Mes en el foco. Antes era una línea gris («Foco del mes: …») y se
+  perdía. Se probaron tres maquetas (franja con borde amarillo, pastillas y tarjeta amarilla); se aplicó
+  primero la franja y los fundadores se quedaron con las pastillas. Muestra el foco **del mes en curso** (en la semana actual, el del
   mes de hoy: el 1 de diciembre ya es el de diciembre aunque la semana empiece en noviembre; en otras
   semanas, el del mes de su jueves, donde caen la mayoría de sus días). Si ese mes aún no tiene foco:
   «Aún no lo defines. Definirlo» (solo en la semana actual y las que

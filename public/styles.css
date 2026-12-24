@@ -859,15 +859,16 @@ dialog.sheet.center-sheet[open] { animation: center-in .26s var(--ease); }
 .plan-switch .seg { flex: none; }
 .plan-switch .seg button { min-height: 34px; padding: 0 14px; }
 .plan-switch + .quote, .quote + .notices, .quote + .section, .notices + .section { margin-top: 20px; }
-/* Foco del mes en Semana: una franja con el borde izquierdo amarillo, sobre la intención de la semana. */
-.month-band { display: block; width: 100%; margin: 14px 0 0; padding: 12px 14px 12px 16px; text-align: left; border-radius: var(--r-md, 14px); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--acc); color: var(--ink); transition: background .15s; }
-.month-band:active { background: var(--sunken); }
+/* Foco del mes en Semana: la etiqueta (como «FOCO DE LA SEMANA») y cada punto en una pastilla amarilla suave. */
+.month-band { display: block; width: 100%; margin: 14px 0 0; padding: 4px; text-align: left; border-radius: var(--r-md, 14px); color: var(--ink); transition: opacity .15s; }
+.month-band:active { opacity: .7; }
 .month-band-label { display: flex; align-items: center; gap: 6px; font-size: calc(12px * var(--ts)); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-fg); }
 .month-band-label .icon { width: 15px; height: 15px; flex: none; }
-.month-band-items { display: block; margin-top: 6px; font-size: calc(14px * var(--ts)); line-height: 1.45; color: var(--ink); }
+.month-band-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.month-band-chips span { padding: 5px 11px; border-radius: 999px; background: var(--acc-soft); color: var(--ink); font-size: calc(13px * var(--ts)); line-height: 1.35; }
+.month-band-items { display: block; margin-top: 6px; font-size: calc(14px * var(--ts)); line-height: 1.45; }
 .month-band-items.empty { color: var(--mute); }
 .month-band-items u { color: var(--ink); text-underline-offset: 3px; }
-@media (hover: hover) { .month-band:hover { background: color-mix(in srgb, var(--sunken) 50%, var(--surface)); } }
 .notices { margin-top: 14px; padding: 2px 14px; border-radius: var(--r-md); background: var(--gold-soft); }
 .notice { display: flex; align-items: center; gap: 12px; padding: 9px 0; }
 .notice + .notice { border-top: 1px solid color-mix(in srgb, var(--gold) 20%, transparent); }
