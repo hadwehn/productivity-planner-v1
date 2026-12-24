@@ -16,7 +16,7 @@
   // oscuro. Misma regla que appIcon en ui.js.
   var pick = 'auto';
   try { pick = localStorage.getItem('focus-icono') || 'auto'; } catch (e) { /* almacenamiento bloqueado */ }
-  if (pick !== 'papel' && pick !== 'pino' && pick !== 'noche') pick = dark ? 'noche' : 'papel';
+  if (pick !== 'papel' && pick !== 'noche') pick = dark ? 'noche' : 'papel';
   var icon = 'icons/focus-' + pick + '-192.png?v=3';
   var links = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
   for (var i = 0; i < links.length; i++) links[i].setAttribute('href', links[i].rel === 'apple-touch-icon' ? icon.replace('-192', '-180') : icon);

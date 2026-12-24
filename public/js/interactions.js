@@ -51,7 +51,7 @@ export function drawSettings() {
   $$('[data-a=appicon]').forEach(b => { const on = b.dataset.k === ic; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
   // Filas plegables: muestran lo elegido sin abrirlas.
   const fold = (id, text) => { const el = $(`#${id}`); if (el) el.textContent = text; };
-  fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), pino: tr('Pino', 'Pine'), noche: tr('Noche', 'Night') }[ic]);
+  fold('fold-icon', { auto: tr('Automático', 'Automatic'), papel: tr('Papel', 'Paper'), noche: tr('Noche', 'Night') }[ic]);
   const shown = TODAY_PREFS().filter(([k]) => prefOn(k)).length;
   fold('fold-today', tr(`${shown} de ${TODAY_PREFS().length}`, `${shown} of ${TODAY_PREFS().length}`));
   const locked = lockEnabled();

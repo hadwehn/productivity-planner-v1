@@ -77,7 +77,7 @@ del logo, y como estilo alternativo del modo claro en Ajustes.
 - Pantalla de acceso y barra lateral del computador: `.brand` (HTML + SVG en `index.html` y
   `renderNav` en `render.js`); todo se escala con `--brand-size` y sigue al tema claro u oscuro.
 - Ícono: por defecto `public/icons/focus-papel-*.png` en modo claro y `focus-noche-*.png` en oscuro;
-  cada dispositivo puede elegir Papel, Pino o Noche en Ajustes › «Ícono de la app» (`storedIcon`)
+  cada dispositivo puede elegir Papel o Noche en Ajustes › «Ícono de la app» (`storedIcon`)
   (`theme-init.js` y `applyTheme` en `ui.js`); el manifiesto usa papel. Notificaciones: ícono papel e
   insignia `focus-insignia-96.png` (silueta blanca).
 

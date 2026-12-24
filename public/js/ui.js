@@ -171,7 +171,8 @@ media?.addEventListener?.('change', () => { if (currentPref === 'auto') applyThe
 // «Automático» (por defecto): papel en modo claro y noche en oscuro. El iPhone guarda el ícono al
 // «Agregar a pantalla de inicio»: para ver otro hay que quitar la app de inicio y volver a agregarla.
 const ICON_KEY = 'focus-icono';
-export const APP_ICONS = ['papel', 'pino', 'noche'];
+// Antes también «pino»: quien lo tenía pasa a «Automático».
+export const APP_ICONS = ['papel', 'noche'];
 export function storedIcon() {
   try { const v = localStorage.getItem(ICON_KEY); return APP_ICONS.includes(v) ? v : 'auto'; } catch { return 'auto'; }
 }

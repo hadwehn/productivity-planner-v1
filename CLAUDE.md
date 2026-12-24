@@ -537,7 +537,7 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   «FOCUS» en mayúsculas con la imagen del logo antiguo (azul). «estoico.» va en Cormorant Garamond con
   **«estoi» suave y «co.» fuerte** (el énfasis en «co.», de *company*); el punto toma el color del
   producto que firma (en Focus, el amarillo, en claro y en oscuro) y va en tinta cuando estoico. va sola. Sin
-  azul. Tres fondos: **papel, pino y noche**. Ícono de la app: por defecto papel en modo claro y noche en oscuro; Ajustes › «Ícono de la app» deja elegir Automático, Papel, Pino o Noche (de cada dispositivo, `localStorage['focus-icono']`; `storedIcon`/`appIcon` en `ui.js`; para verlo en el iPhone hay que volver a agregar la app a inicio)
+  azul. Tres fondos: **papel, pino y noche**. Ícono de la app: por defecto papel en modo claro y noche en oscuro; Ajustes › «Ícono de la app» deja elegir Automático, Papel o Noche (se quitó Pino junto con el estilo pino; quien lo tenía pasa a Automático; de cada dispositivo, `localStorage['focus-icono']`; `storedIcon`/`appIcon` en `ui.js`; para verlo en el iPhone hay que volver a agregar la app a inicio)
   (`theme-init.js`, `applyTheme`). En la app el logo es HTML + SVG (`.brand`, tamaño con
   `--brand-size`), no imagen: sigue al tema solo. En los archivos de marca (`marca/`, íconos de la app) el punto también es
   el amarillo `#F2C94C` en los tres fondos (en pino era un dorado `#E2B567`, que se veía mostaza). Fuentes incluidas en `public/fonts/` porque la
