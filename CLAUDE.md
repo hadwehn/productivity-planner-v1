@@ -334,8 +334,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   inglés y su autor real en Goodreads o Wikiquote (nada de memoria; de Wikiquote nunca las secciones
   «Misattributed»/«Disputed»; de Holiday solo sus palabras, no cuando cita a otros). Algunas son un
   recorte exacto del original. El español es traducción propia, natural, de menos de ~140
-  caracteres. El orden es al azar (fijo): nunca dos del mismo autor en días seguidos (tampoco al
-  volver a empezar la lista) ni Holiday junto a Manson; lo comprueba una prueba. Dos frases de Holiday que propusieron los fundadores («la repetición lleva a la
+  caracteres. El orden es al azar (fijo): un autor no vuelve a aparecer en los 3 días siguientes
+  (tampoco al volver a empezar la lista) y Holiday y Manson nunca van en días seguidos; lo comprueba
+  una prueba. Al sumar frases, mantener esa regla (con 23 de Holiday en 107 queda poco margen). Dos frases de Holiday que propusieron los fundadores («la repetición lleva a la
   confianza…», «cuando obras por miedo… jamás irás primero») no se pudieron verificar y quedaron fuera.
 - Opción «Frase en días futuros» (encendida por defecto).
 - **Registro cerrado a los 7 días** (`isLockedDay`/`isLockedWeek` en `rituals.js`): un día de hace más

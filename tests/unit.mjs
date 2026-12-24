@@ -773,12 +773,13 @@ test('cada frase tiene autor y la del día es estable', () => {
   eq(quoteFor(DAY), quoteFor(DAY));
 });
 
-test('frases: español e inglés alineados y nunca el mismo autor dos días seguidos', () => {
+test('frases: español e inglés alineados y un autor no vuelve en los 3 días siguientes', () => {
   eq(QUOTES_EN.length, QUOTES.length);
-  const holidayManson = (a, b) => a !== b && [a, b].every(x => x === 'Ryan Holiday' || x === 'Mark Manson');
+  const n = QUOTES.length, HM = ['Ryan Holiday', 'Mark Manson'];
   QUOTES.forEach(([, a], i) => {
-    const b = QUOTES[(i + 1) % QUOTES.length][1];
-    ok(a !== b && !holidayManson(a, b), `frases ${i} y ${i + 1}: ${a} y ${b}`);
+    for (let d = 1; d <= 3; d++) ok(QUOTES[(i + d) % n][1] !== a, `${a} se repite en las frases ${i} y ${(i + d) % n}`);
+    const b = QUOTES[(i + 1) % n][1];
+    ok(!(a !== b && HM.includes(a) && HM.includes(b)), `Holiday y Manson seguidos en ${i}`);
   });
 });
 
