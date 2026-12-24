@@ -10,7 +10,7 @@ import {
 import { isDone, isDue, toggle as toggleHabit } from './habits.js';
 import {
   closeSheet, clearNotesNow, habitOrderSheet, saveHabitOrder, notesSheet, confirmDeleteHabit, doDeleteTask, doMoveTask, doToggleFocus, eventEditor, habitDayToggle, habitDetail, habitMenu,
-  habitEditor, overdueDone, overduePick, overdueSheet, shortcutsSheet, taskMenu, taskPick, doTaskToWeek, doRepeatTask,
+  habitEditor, overdueCheck, overdueDone, overdueLater, overdueMore, overduePick, overdueSheet, shortcutsSheet, taskMenu, taskPick, doTaskToWeek, doRepeatTask,
   weekAction, weekMenu,
 } from './sheets.js';
 import { carryDone, carryOverSheet, openSheet, undoDayClose } from './sheets.js';
@@ -201,7 +201,10 @@ const ACTIONS = {
   // «Definirlo» en Semana, cuando el mes aún no tiene foco: abre Mes en ese campo.
   monthfocus: navigate(d => { pushBack(); U.tab = 'month'; U.month = d.k; revealLater('#month-focus', true); }),
   overduepick: (d, el) => overduePick(el),
+  overduecheck: (d, el) => overdueCheck(el),
+  overduemore: (d, el) => overdueMore(el),
   overduedone: () => overdueDone(),
+  overduelater: () => overdueLater(),
 
   // Ánimo
   mood: update(d => { if (!canEditRitual(U.date, 'e') && U.editing !== `e:${U.date}`) return; const day = S.d[U.date] = S.d[U.date] || {}; const n = +d.k; if (day.mood === n) delete day.mood; else day.mood = n; save(); }),

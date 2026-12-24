@@ -356,65 +356,114 @@ function centered(dlg) {
   dlg.classList.add('center-sheet');
   dlg.addEventListener('close', () => dlg.classList.remove('center-sheet'), { once: true });
 }
-// Una sola decisión por tarea, con un selector compacto (Hoy · Esta semana · En su día), y un solo
-// «Listo» al final. Antes había tres botones grandes por tarea y la ventana se veía desordenada.
-// Las tareas van agrupadas por día (la fecha una vez, no en cada tarea). Todas parten en «Hoy» (en fin
-// de semana, en «Lunes»): si no se toca nada, «Listo» equivale al antiguo «Pasar todo a hoy».
-const overdueChoice = new WeakMap(); // fila de la tarea → destino elegido (mientras la ventana está abierta)
-const DEST = () => ({ today: tr('Hoy', 'Today'), tomorrow: tr('Mañana', 'Tomorrow'), monday: tr('Lunes', 'Monday'), week: tr('Esta semana', 'This week'), nextweek: tr('Próxima semana', 'Next week'), drop: tr('En su día', 'On its day') });
-const destOptions = keys => keys.map(k => [k, DEST()[k]]);
-const overdueOptions = weekend => destOptions(weekend ? ['monday', 'today', 'drop'] : ['today', 'week', 'drop']);
-/** Lo elegido para una tarea (si no está entre las opciones de esta ventana, la primera). */
-const choiceFor = (row, options) => { const c = overdueChoice.get(row); return options.some(([k]) => k === c) ? c : options[0][0]; };
-/** Una fila: el nombre y debajo el selector de destino. */
-function pickRow({ date, key, row }, options) {
-  const to = choiceFor(row, options);
-  return `<div class="overdue-row"><span class="caps">${isFocusKey(key) ? icon('star', 'icon star-fill') : ''}${esc(row.t)}</span>
-    <div class="seg overdue-seg" role="radiogroup" aria-label="${tr('¿Qué haces con ella?', 'What do you do with it?')}">${options.map(([k, label]) =>
-      `<button role="radio" aria-checked="${k === to}" class="${k === to ? 'on' : ''}" data-a="overduepick" data-date="${date}" data-k="${key}" data-to="${k}">${label}</button>`).join('')}</div></div>`;
+// Pendientes y cerrar el día comparten el formato: la lista de siempre. Tocar el círculo es «ya la
+// hice» (queda hecha en su día: muchas veces se hizo y no se marcó); ⋯ ofrece dos opciones para una
+// tarea puntual (p. ej., «Pasar a esta semana» · «Ya no la haré»); el resto va con el botón grande,
+// que dice lo que hará («Pasar las 3 a hoy»). «Decidir después» aplica lo marcado y deja el resto
+// pendiente. Antes cada tarea tenía un selector «Hoy · Esta semana · En su día» que no decía qué
+// pasaba, y no había forma de decir que ya se hizo.
+const overdueChoice = new WeakMap(); // fila de la tarea → lo elegido (mientras la ventana está abierta)
+const ACTION = () => ({ today: tr('Pasar a hoy', 'Move to today'), tomorrow: tr('Pasar a mañana', 'Move to tomorrow'), monday: tr('Pasar al lunes', 'Move to Monday'),
+  week: tr('Pasar a esta semana', 'Move to this week'), nextweek: tr('Pasar a la próxima semana', 'Move to next week'), drop: tr('Ya no la haré', 'I won’t do it') });
+const TAG = () => ({ today: tr('→ Hoy', '→ Today'), tomorrow: tr('→ Mañana', '→ Tomorrow'), monday: tr('→ Lunes', '→ Monday'),
+  week: tr('→ Esta semana', '→ This week'), nextweek: tr('→ Próxima semana', '→ Next week'), drop: tr('Ya no la haré', 'Won’t do') });
+const TO = () => ({ today: tr('a hoy', 'to today'), tomorrow: tr('a mañana', 'to tomorrow'), monday: tr('al lunes', 'to Monday') });
+/** Qué ofrece cada ventana: el destino del botón grande y las dos opciones de ⋯. */
+let sheetPlan = { bulk: 'today', more: ['week', 'drop'], later: '' };
+const overduePlanFor = T => isWeekend(T)
+  ? { bulk: 'monday', more: ['today', 'drop'], later: tr('Decidir después', 'Decide later') }   // fin de semana: lo del trabajo, al lunes
+  : { bulk: 'today', more: ['week', 'drop'], later: tr('Decidir después', 'Decide later') };
+/** Una fila: círculo («ya la hice»), el nombre, la etiqueta de lo elegido y ⋯ con sus opciones. */
+function pickRow({ date, key, row }) {
+  const c = overdueChoice.get(row) || '';
+  return `<div class="overdue-row${c === 'done' ? ' done' : ''}${c && c !== 'done' ? ' picked' : ''}" data-date="${date}" data-k="${key}">
+    <button class="check${c === 'done' ? ' on' : ''}" data-a="overduecheck" aria-pressed="${c === 'done'}" aria-label="${tr('Ya la hice', 'I did it')}">${icon('check')}</button>
+    <span class="caps overdue-name">${isFocusKey(key) ? icon('star', 'icon star-fill') : ''}${esc(row.t)}</span>
+    <span class="overdue-tag">${c && c !== 'done' ? TAG()[c] : ''}</span>
+    <button class="task-btn" data-a="overduemore" aria-expanded="false" aria-label="${tr('Más opciones', 'More options')}">${icon('more')}</button>
+    <div class="overdue-more" hidden>${sheetPlan.more.map(k => `<button class="btn small quiet${c === k ? ' on' : ''}" data-a="overduepick" data-to="${k}" aria-pressed="${c === k}">${ACTION()[k]}</button>`).join('')}</div>
+  </div>`;
 }
-export function overdueSheet() {
-  const T = today(), items = overdue(T), weekend = isWeekend(T), options = overdueOptions(weekend);
-  if (!items.length) { closeSheet(); render(); return; }
-  const byDay = new Map();
-  for (const item of items) byDay.set(item.date, [...(byDay.get(item.date) || []), item]);
-  const groups = [...byDay].map(([date, list]) => {
-    const pd = parseDate(date);
-    const rows = list.map(item => pickRow(item, options)).join('');
-    return `<section class="overdue-day"><h3 class="label">${DAYS[weekday(pd)]} ${pd.getDate()}</h3>${rows}</section>`;
-  }).join('');
-  openSheet(tr('Pendientes', 'Left over'), `<p class="muted small overdue-intro">${weekend
-    ? tr('Elige qué haces con cada una y confirma abajo. Lo del trabajo, al lunes. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each and confirm below. Work things, to Monday. “On its day” keeps it saved there, guilt-free.')
-    : tr('Elige qué haces con cada una y confirma abajo. «En su día» la deja guardada ahí, sin culpa.', 'Choose what to do with each and confirm below. “On its day” keeps it saved there, guilt-free.')}</p>${groups}
-    <div class="row-actions overdue-done"><button class="btn" data-a="overduedone"></button></div>`, dlg => { centered(dlg); overdueLabel(dlg); });
-}
-// El botón dice lo que va a hacer, y cambia al elegir: «Pasar las 4 a hoy» o, si hay de todo,
-// «Aplicar: 2 a hoy · 1 a esta semana · 1 en su día». Un «Listo» a secas no decía qué pasaría.
+/** Las tareas de la ventana abierta (filas con su tarea). */
+const sheetRows = dlg => [...(dlg?.querySelectorAll('.overdue-row') || [])].map(el => ({ el, date: el.dataset.date, key: +el.dataset.k, row: getTask(el.dataset.date, +el.dataset.k) })).filter(x => x.row);
+/** Botón grande y «Decidir después»: dicen lo que harán según lo marcado. */
 function overdueLabel(dlg) {
   const btn = dlg?.querySelector('.overdue-done .btn');
   if (!btn) return;
-  const picks = [...dlg.querySelectorAll('.overdue-seg button.on')].map(b => b.dataset.to);
-  const n = picks.length, count = k => picks.filter(x => x === k).length;
-  const to = { today: tr('a hoy', 'to today'), tomorrow: tr('a mañana', 'to tomorrow'), monday: tr('al lunes', 'to Monday'), week: tr('a esta semana', 'to this week'), nextweek: tr('a la próxima semana', 'to next week'), drop: tr('en su día', 'on its day') };
-  const kinds = [...new Set(picks)];
-  if (kinds.length === 1) {
-    const k = kinds[0], verb = k === 'drop' ? tr('Dejar', 'Leave') : tr('Pasar', 'Move');
-    btn.textContent = n === 1 ? `${verb} ${to[k]}` : tr(`${verb} las ${n} ${to[k]}`, `${verb} all ${n} ${to[k]}`);
-    return;
-  }
-  btn.textContent = tr('Aplicar: ', 'Apply: ') + ['tomorrow', 'monday', 'today', 'week', 'nextweek', 'drop'].filter(k => count(k)).map(k => `${count(k)} ${to[k]}`).join(' · ');
+  const rows = sheetRows(dlg), left = rows.filter(x => !overdueChoice.get(x.row)).length, touched = rows.length - left;
+  const to = TO()[sheetPlan.bulk];
+  btn.textContent = !left ? tr('Listo', 'Done')
+    : !touched ? (left === 1 ? tr(`Pasarla ${to}`, `Move it ${to}`) : tr(`Pasar las ${left} ${to}`, `Move all ${left} ${to}`))
+      : left === 1 ? tr(`Pasar la que queda ${to}`, `Move the one left ${to}`) : tr(`Pasar las ${left} que quedan ${to}`, `Move the ${left} left ${to}`);
+  const later = dlg.querySelector('[data-a="overduelater"]');
+  if (later) later.hidden = !left || !sheetPlan.later;
 }
-/** Cambia el destino elegido para una tarea (sin volver a dibujar la ventana: no salta). */
-export function overduePick(btn) {
-  const row = getTask(btn.dataset.date, +btn.dataset.k);
+/** Pinta una fila según lo elegido (sin volver a dibujar la ventana: no salta). */
+function paintRow(el, c) {
+  el.classList.toggle('done', c === 'done');
+  el.classList.toggle('picked', !!c && c !== 'done');
+  const check = el.querySelector('.check');
+  check.classList.toggle('on', c === 'done');
+  check.setAttribute('aria-pressed', c === 'done');
+  el.querySelector('.overdue-tag').textContent = c && c !== 'done' ? TAG()[c] : '';
+  for (const b of el.querySelectorAll('.overdue-more button')) { const on = b.dataset.to === c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+}
+function setChoice(el, c) {
+  const row = getTask(el.dataset.date, +el.dataset.k);
   if (!row) return;
-  overdueChoice.set(row, btn.dataset.to);
-  for (const b of btn.parentElement.children) { const on = b === btn; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }
-  overdueLabel(btn.closest('dialog'));
+  if (c) overdueChoice.set(row, c); else overdueChoice.delete(row);
+  paintRow(el, c);
+  overdueLabel(el.closest('dialog'));
 }
+/** Círculo: «ya la hice» (otra vez, deshace). */
+export function overdueCheck(btn) {
+  const el = btn.closest('.overdue-row'), row = getTask(el.dataset.date, +el.dataset.k);
+  setChoice(el, overdueChoice.get(row) === 'done' ? '' : 'done');
+}
+/** ⋯: muestra u oculta las dos opciones de esa tarea. */
+export function overdueMore(btn) {
+  const el = btn.closest('.overdue-row'), box = el.querySelector('.overdue-more');
+  box.hidden = !box.hidden;
+  btn.setAttribute('aria-expanded', String(!box.hidden));
+}
+/** Una opción de ⋯ (tocarla de nuevo la quita y la tarea vuelve a ir con el botón grande). */
+export function overduePick(btn) {
+  const el = btn.closest('.overdue-row'), row = getTask(el.dataset.date, +el.dataset.k);
+  const c = btn.dataset.to;
+  setChoice(el, overdueChoice.get(row) === c ? '' : c);
+  el.querySelector('.overdue-more').hidden = true;
+  el.querySelector('[data-a="overduemore"]').setAttribute('aria-expanded', 'false');
+}
+/** Grupos por día (la fecha una vez). */
+function overdueGroups(items) {
+  const byDay = new Map();
+  for (const item of items) byDay.set(item.date, [...(byDay.get(item.date) || []), item]);
+  return [...byDay].map(([date, list]) => {
+    const pd = parseDate(date);
+    return `<section class="overdue-day"><h3 class="label">${DAYS[weekday(pd)]} ${pd.getDate()}</h3>${list.map(pickRow).join('')}</section>`;
+  }).join('');
+}
+const overdueFoot = later => `<div class="row-actions overdue-done"><button class="btn" data-a="overduedone"></button>
+    ${later ? `<button type="button" class="link overdue-later" data-a="overduelater">${later}</button>` : ''}</div>`;
+export function overdueSheet() {
+  const T = today(), items = overdue(T);
+  if (!items.length) { closeSheet(); render(); return; }
+  sheetPlan = overduePlanFor(T);
+  openSheet(tr('Pendientes', 'Left over'), `<p class="muted small overdue-intro">${isWeekend(T)
+    ? tr('Si ya la hiciste, márcala. Lo demás, al lunes, o elige en ⋯.', 'If you already did it, check it. The rest goes to Monday, or choose in ⋯.')
+    : tr('Si ya la hiciste, márcala. Lo demás, a hoy, o elige en ⋯.', 'If you already did it, check it. The rest goes to today, or choose in ⋯.')}</p>${overdueGroups(items)}
+    ${overdueFoot(sheetPlan.later)}`, dlg => { centered(dlg); overdueLabel(dlg); });
+}
+/** Botón grande: lo marcado, más el resto al destino de la ventana. */
 export function overdueDone() {
-  const T = today(), options = overdueOptions(isWeekend(T));
-  applyPicks(overdue(T).map(({ date, row }) => ({ date, row, to: choiceFor(row, options) })));
+  const rows = sheetRows(sheet());
+  applyPicks(rows.map(({ date, row }) => ({ date, row, to: overdueChoice.get(row) || sheetPlan.bulk })));
+}
+/** «Decidir después»: solo lo marcado; el resto sigue pendiente. */
+export function overdueLater() {
+  const plan = sheetRows(sheet()).map(({ date, row }) => ({ date, row, to: overdueChoice.get(row) })).filter(x => x.to);
+  if (!plan.length) { closeSheet(); return; }
+  applyPicks(plan);
 }
 /** Aplica lo elegido, cierra la ventana y resume en un aviso con Deshacer. */
 function applyPicks(plan) {
@@ -422,12 +471,13 @@ function applyPicks(plan) {
   closeSheet();
   render();
   const parts = [
+    counts.done && (counts.done === 1 ? tr('1 marcada como hecha', '1 marked done') : tr(`${counts.done} marcadas como hechas`, `${counts.done} marked done`)),
     counts.tomorrow && tr(`${counts.tomorrow} a mañana`, `${counts.tomorrow} to tomorrow`),
     counts.monday && tr(`${counts.monday} al lunes`, `${counts.monday} to Monday`),
     counts.today && tr(`${counts.today} a hoy`, `${counts.today} to today`),
     counts.week && tr(`${counts.week} a esta semana`, `${counts.week} to this week`),
     counts.nextweek && tr(`${counts.nextweek} a la próxima semana`, `${counts.nextweek} to next week`),
-    counts.drop && tr(`${counts.drop} en su día`, `${counts.drop} left on ${counts.drop === 1 ? 'its' : 'their'} day`),
+    counts.drop && (counts.drop === 1 ? tr('1 que ya no harás', '1 you won’t do') : tr(`${counts.drop} que ya no harás`, `${counts.drop} you won’t do`)),
   ].filter(Boolean);
   if (failed) parts.push(tr(`${failed} no ${failed === 1 ? 'cupo' : 'cupieron'} en la semana`, `${failed} didn’t fit in the week`));
   if (parts.length) toastUndo(parts.join(' · '), () => { restore(undo); render(); });
@@ -687,36 +737,33 @@ export function eventEditor(date, index = null) {
 // ——— Al cerrar el día: ¿pasar lo pendiente a mañana? ———
 let undoClose = null;
 /** Se abre al cerrar el día si quedaron tareas sin hacer. `undo` deshace el cierre. */
-// Al cerrar hoy (o ayer) con tareas sin terminar: el mismo selector por tarea que Pendientes, para
-// decidir una por una esa misma noche, y un botón que dice lo que hará. Opciones según el día:
-// de lunes a jueves «Mañana · Esta semana · En su día»; viernes y sábado «Lunes · Mañana · En su día»
-// (lo del trabajo, al lunes); domingo «Mañana · Próxima semana · En su día» (esta semana ya termina);
-// al cerrar ayer, «Hoy · Esta semana · En su día». «En su día» la deja ahí y no vuelve como pendiente.
+// Al cerrar hoy (o ayer) con tareas sin terminar: la misma ventana que Pendientes. El botón grande
+// las pasa a mañana (viernes y sábado, al lunes: lo del trabajo; al cerrar ayer, a hoy); ⋯ ofrece la
+// otra opción natural y «Ya no la haré». «Decidir mañana» deja el resto: mañana aparecen en Pendientes.
 let carryDay = '';
-function carryOptions(date) {
-  if (date < today()) return destOptions(['today', 'week', 'drop']);
-  if (offerMonday(date)) return destOptions(['monday', 'tomorrow', 'drop']);
-  if (isWeekend(date)) return destOptions(['tomorrow', 'nextweek', 'drop']);
-  return destOptions(['tomorrow', 'week', 'drop']);
+function carryPlan(date) {
+  const later = tr('Decidir mañana', 'Decide tomorrow');
+  if (date < today()) return { bulk: 'today', more: ['week', 'drop'], later: tr('Decidir después', 'Decide later') };
+  if (offerMonday(date)) return { bulk: 'monday', more: ['tomorrow', 'drop'], later };
+  if (isWeekend(date)) return { bulk: 'tomorrow', more: ['nextweek', 'drop'], later };   // domingo: esta semana ya termina
+  return { bulk: 'tomorrow', more: ['week', 'drop'], later };
 }
 export function carryOverSheet(date, undo) {
   const { focus, rest } = dayTasks(date), pending = [...focus, ...rest].filter(t => !t.row.c);
   if (!pending.length) return false;
   undoClose = undo;
   carryDay = date;
-  const n = pending.length, options = carryOptions(date);
+  sheetPlan = carryPlan(date);
+  const n = pending.length;
   openSheet(tr('Día cerrado. Bien hecho.', 'Day closed. Well done.'), `<p class="muted small overdue-intro">${n === 1
-    ? tr('Te quedó una tarea sin terminar. Elige qué haces con ella y confirma abajo.', 'One task is left. Choose what to do with it and confirm below.')
-    : tr(`Te quedaron ${n} tareas sin terminar. Elige qué haces con cada una y confirma abajo.`, `${n} tasks are left. Choose what to do with each and confirm below.`)}</p>
-    <div class="overdue-day">${pending.map(t => pickRow({ date, ...t }, options)).join('')}</div>
-    <div class="row-actions overdue-done"><button class="btn" data-a="carrydone"></button></div>
+    ? tr('Te quedó una tarea sin marcar. Si la hiciste, márcala.', 'One task is left unchecked. If you did it, check it.')
+    : tr(`Te quedaron ${n} tareas sin marcar. Si alguna la hiciste, márcala.`, `${n} tasks are left unchecked. If you did any, check it.`)}</p>
+    <div class="overdue-day">${pending.map(t => pickRow({ date, ...t })).join('')}</div>
+    ${overdueFoot(sheetPlan.later)}
     <button type="button" class="link" data-a="closeundo" style="display:block;margin:12px auto 0">${tr('Deshacer el cierre del día', 'Undo closing the day')}</button>`, dlg => { centered(dlg); overdueLabel(dlg); });
   return true;
 }
-export function carryDone() {
-  const date = carryDay, options = carryOptions(date), { focus, rest } = dayTasks(date);
-  applyPicks([...focus, ...rest].filter(t => !t.row.c).map(({ row }) => ({ date, row, to: choiceFor(row, options) })));
-}
+export const carryDone = () => overdueDone();
 export function undoDayClose() {
   closeSheet();
   undoClose?.();

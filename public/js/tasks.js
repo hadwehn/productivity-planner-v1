@@ -240,7 +240,7 @@ export function bringOverdue(date, items = overdue(date)) {
 }
 /**
  * Pendientes y cerrar el día: aplica de una vez lo que se eligió para cada tarea. `plan` es una lista
- * de { date, row, to }, con `to` = 'today' | 'tomorrow' | 'monday' (días, relativos a `T`), 'week' (la
+ * de { date, row, to }, con `to` = 'done' (ya se hizo: queda hecha en su día), 'today' | 'tomorrow' | 'monday' (días, relativos a `T`), 'week' (la
  * semana de la tarea, o esta si ya pasó), 'nextweek' (la semana que viene, sin día) o 'drop' (queda en
  * su día y deja de ser pendiente). Cada tarea se ubica por sí misma
  * (keyOf), así que mover una no invalida a las demás. Lo que no cabe en la semana queda pendiente.
@@ -249,13 +249,14 @@ export function bringOverdue(date, items = overdue(date)) {
 export function settleOverdue(T, plan) {
   const monday = nextMonday(T);
   const undo = snapshot([...new Set([T, shiftDate(T, 1), monday, ...plan.map(x => x.date)])]);
-  const counts = { today: 0, tomorrow: 0, monday: 0, week: 0, nextweek: 0, drop: 0 };
+  const counts = { done: 0, today: 0, tomorrow: 0, monday: 0, week: 0, nextweek: 0, drop: 0 };
   const days = { today: T, tomorrow: shiftDate(T, 1), monday };
   let failed = 0;
   for (const { date, row, to } of plan) {
     const key = keyOf(date, row);
     if (!Number.isFinite(key)) continue;
-    if (to === 'drop') dropTask(date, key);
+    if (to === 'done') setDone(date, key, true);
+    else if (to === 'drop') dropTask(date, key);
     else if (to === 'week' || to === 'nextweek') { if (taskToWeek(date, key, T, to === 'nextweek' ? monday : undefined).error) { failed++; continue; } }
     else if (moveTask(date, key, days[to] || T).error) { failed++; continue; }
     counts[to]++;

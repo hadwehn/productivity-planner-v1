@@ -350,30 +350,26 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   revisión semanal. Antes no había ningún bloqueo («sin limitantes»); los fundadores lo pidieron al
   crecer el uso. Dentro de esos 7 días, los días y semanas pasados se editan igual que los actuales;
   en un día pasado el menú ofrece primero «Pasar a hoy»; en una semana pasada, «Pasar a esta semana».
-- Pendientes: Hoy avisa de los últimos 21 días; una ventana centrada (como «Reordenar hábitos»)
-  con las tareas agrupadas por día (la fecha una vez) y, bajo cada una, un selector compacto
-  «Hoy · Esta semana · En su día» (en sábado y domingo, «Lunes · Hoy · En su día»). Todas parten en la
-  primera opción; un solo botón (siempre a la vista) aplica todo y **dice lo que hará**: «Pasar las 4
-  a hoy» o «Aplicar: 2 a hoy · 1 en su día» (`overdueLabel`; un «Listo» a secas no decía qué
-  pasaría). Al aplicar, un aviso resume
-  («2 a hoy · 1 en su día») y Deshacer (`overdueSheet`, `settleOverdue` en `tasks.js`). Antes había
-  tres botones grandes por tarea más «Pasar todo a hoy» y se veía desordenado; sin tocar nada,
-  el botón dice «Pasar las N a hoy», como el antiguo «Pasar todo». Los verbos antiguos «Traer · A la semana · Soltar» se habían
-  cambiado porque «soltar» no decía qué pasaba. Lo pendiente más antiguo queda
-  solo en su día al abrir la app (con un aviso).
-- Cerrar el día con tareas sin terminar: la misma ventana centrada y **el mismo selector por tarea**
-  que Pendientes, para decidir una por una esa noche, y el botón que dice lo que hará («Pasar las 3 a
-  mañana» / «Aplicar: 2 a mañana · 1 en su día»), más «Deshacer el cierre del día». Opciones: de lunes
-  a jueves «Mañana · Esta semana · En su día»; viernes y sábado «Lunes · Mañana · En su día»;
-  domingo «Mañana · Próxima semana · En su día» (esta semana ya termina); al cerrar ayer, «Hoy · Esta
-  semana · En su día» (`carryOverSheet`, `carryOptions`, `settleOverdue`). «En su día» la deja ahí y
-  no vuelve a aparecer en Pendientes. Antes eran botones para todas juntas («Pasar a mañana» /
-  «Dejarlas en su día», que solo cerraba la ventana y al día siguiente volvían como pendientes).
+- Pendientes y cerrar el día: **la lista de siempre** (ventana centrada, tareas agrupadas por día).
+  **Tocar el círculo es «ya la hice»**: queda hecha en su día (muchas veces se hizo y no se marcó;
+  vale también para días de hace más de 7, porque registrar lo que pasó es el sentido del registro).
+  **⋯ por tarea** abre dos opciones según el caso («Pasar a esta semana» · «Ya no la haré»; fin de
+  semana: «Pasar a hoy» · «Ya no la haré»; al cerrar un viernes o sábado: «Pasar a mañana»; domingo:
+  «Pasar a la próxima semana»), y lo elegido se ve como etiqueta junto al nombre («→ Esta semana»);
+  tocarlo de nuevo lo quita. Lo que no se toca va con **el botón grande, que dice lo que hará**:
+  Pendientes «Pasar las 3 a hoy» (fin de semana, «al lunes»); cerrar el día «Pasar las 2 a mañana»
+  (viernes y sábado, «al lunes»; al cerrar ayer, «a hoy»); con algo ya marcado, «Pasar las 2 que
+  quedan a hoy», y «Listo» si ya se decidió todo. Debajo, **«Decidir después»** (al cerrar el día,
+  «Decidir mañana») aplica solo lo marcado y deja el resto pendiente. Aviso con resumen y Deshacer
+  («1 marcada como hecha · 1 a hoy»). `pickRow`, `overdueSheet`, `carryOverSheet`, `sheetPlan` en
+  `sheets.js`; `settleOverdue` (con `to: 'done'`) en `tasks.js`. Antes había un selector por tarea
+  «Hoy · Esta semana · En su día»: no decía qué pasaba, «En su día» era lenguaje interno y no había
+  forma de decir que ya se hizo. Lo pendiente de más de 21 días queda solo en su día al abrir la app
+  (con un aviso).
 
-- Fin de semana → lunes: al cerrar el día un **viernes o sábado**, cada pendiente parte en «Lunes».
-  En **sábado y domingo**, Pendientes ofrece «Lunes · Hoy · En su día» (en vez de «Esta semana», que
-  ahí es casi solo el domingo), con «Lunes» elegido (`isWeekend`, `nextMonday`,
-  `offerMonday`). Pensado para lo del trabajo que queda del viernes.
+- Fin de semana → lunes: al cerrar el día un **viernes o sábado**, el botón grande pasa lo pendiente
+  al lunes; en **sábado y domingo**, Pendientes también («Pasar las 3 al lunes»), con «Pasar a hoy» en
+  ⋯ (`isWeekend`, `nextMonday`, `offerMonday`). Pensado para lo del trabajo que queda del viernes.
 
 **Horizontes: un día o esta semana**
 - Todo responde a «¿cuándo?»: un día o la semana (sin día). «Objetivo» no es un lugar: es una forma

@@ -170,16 +170,17 @@ test('pendientes de días anteriores: traer, soltar y traer todo', () => {
   const r = bringOverdue(T);
   eq([r.count, texts(T).rest, texts(y1).rest], [1, ['Ayer'], ['Hecha']]);
 });
-test('pendientes: «Listo» aplica a cada tarea lo elegido (hoy, esta semana, en su día) y se deshace', () => {
+test('pendientes: aplica a cada tarea lo elegido (ya la hice, hoy, esta semana, ya no la haré) y se deshace', () => {
   load(fixture());
   const T = today(), y1 = shiftDate(T, -1);
   S.d = {};
-  for (const t of ['A hoy', 'A la semana', 'Se queda']) addTask(y1, t);
-  const to = { 'A hoy': 'today', 'A la semana': 'week', 'Se queda': 'drop' };
+  for (const t of ['A hoy', 'A la semana', 'Se queda', 'Ya hecha']) addTask(y1, t);
+  const to = { 'A hoy': 'today', 'A la semana': 'week', 'Se queda': 'drop', 'Ya hecha': 'done' };
   const before = JSON.stringify({ d: S.d, w: S.w });
   const r = settleOverdue(T, overdue(T).map(x => ({ ...x, to: to[x.row.t] })));
-  eq([r.counts, r.failed], [{ today: 1, tomorrow: 0, monday: 0, week: 1, nextweek: 0, drop: 1 }, 0]);
+  eq([r.counts, r.failed], [{ done: 1, today: 1, tomorrow: 0, monday: 0, week: 1, nextweek: 0, drop: 1 }, 0]);
   eq(texts(T).rest, ['A hoy']);
+  eq(dayTasks(y1).rest.filter(x => x.row.c).map(x => x.row.t), ['Ya hecha'], '«ya la hice»: queda hecha en su día, no se mueve');
   eq(overdue(T).length, 0, 'ya no queda nada pendiente');
   eq(Object.values(S.w[weekForDay(y1, T)]?.b || {}).map(x => x.t), ['A la semana']);
   restore(r.undo);

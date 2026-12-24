@@ -1053,15 +1053,26 @@ kbd { display: inline-block; font: 600 12px/1 var(--sans); padding: 4px 7px; bor
 .overdue-intro { margin: 0 0 4px; }
 .overdue-day { padding-top: 14px; }
 .overdue-day .label { margin: 0 0 2px; }
-.overdue-row { display: grid; gap: 8px; padding: 8px 0 10px; }
-.overdue-row + .overdue-row { border-top: 1px solid var(--line); padding-top: 12px; }
-.overdue-row .caps { overflow-wrap: anywhere; }
+/* Fila de Pendientes y de cerrar el día: la lista de siempre. Círculo («ya la hice»), nombre, lo
+   elegido en ⋯ como etiqueta, y ⋯; las dos opciones de ⋯ se abren debajo. */
+.overdue-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; padding: 4px 0; }
+.overdue-row + .overdue-row { border-top: 1px solid var(--line); }
+.overdue-row .check { margin-top: 0; }
+.overdue-row .caps { overflow-wrap: anywhere; padding: 8px 0; }
+.overdue-row.done .overdue-name { color: var(--mute); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.overdue-row.picked .overdue-name { color: var(--ink-2); }
+.overdue-tag { font-size: calc(12px * var(--ts)); color: var(--mute); white-space: nowrap; }
+.overdue-more { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 8px; }
+.overdue-more[hidden] { display: none; }
+.overdue-more .btn.small { width: auto; flex: none; min-height: 36px; padding: 6px 12px; }
+.overdue-more .btn.on { background: var(--sunken); color: var(--ink); border-color: var(--line-strong); }
+.overdue-done { display: block; }
+.overdue-done .btn { width: 100%; }
+.overdue-later { display: block; margin: 10px auto 0; }
 .overdue-row .star-fill { display: inline-block; vertical-align: -1px; width: 13px; height: 13px; margin: 0 6px -1px 0; color: var(--star-fill); fill: var(--star-fill); }
 /* «Listo» queda siempre a la vista, aunque haya muchas pendientes. */
 .overdue-done .btn { white-space: normal; line-height: 1.25; }
 .overdue-done { position: sticky; bottom: 0; margin: 4px 0 -14px; padding: 10px 0 14px; background: var(--surface); }
-.overdue-seg { padding: 2px; border-radius: 10px; }
-.overdue-seg button { min-height: 32px; border-radius: 8px; font-size: calc(13px * var(--ts)); padding: 0 4px; }
 
 /* ===== Volver deslizando desde el borde (ver back.js) ===== */
 /* La pantalla sigue al dedo (cabecera y contenido por separado: un movimiento en el contenedor
