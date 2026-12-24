@@ -130,11 +130,15 @@ function weekView() {
   const focusMonth = week === thisWeek ? today().slice(0, 7) : shiftDate(week, 3).slice(0, 7);
   const monthFocus = Object.values(S.m[focusMonth]?.p || {}).filter(x => typeof x === 'string' && x.trim());
   const monthName = tr(MONTHS[+focusMonth.slice(5) - 1], new Date(`${focusMonth}-15T12:00`).toLocaleString('en', { month: 'long' }));
+  // Una franja con borde amarillo, sobre la intención de la semana: el mes alimenta la semana (antes era
+  // una línea gris que se perdía). Tocarla abre Mes en el foco, para verlo o editarlo.
+  const monthTitle = tr(`Foco de ${monthName}`, `${monthName[0].toUpperCase() + monthName.slice(1)} focus`);
+  const monthBand = body => `<button type="button" class="month-band" data-a="monthfocus" data-k="${focusMonth}"><span class="month-band-label">${icon('flag')}${monthTitle}</span>${body}</button>`;
   const monthLine = monthFocus.length
-    ? `<p class="muted small month-focus-line">${tr('Foco del mes', 'Month focus')}: <span style="color:var(--ink)">${monthFocus.map(esc).join(' · ')}</span></p>`
+    ? monthBand(`<span class="month-band-items">${monthFocus.map(esc).join(' · ')}</span>`)
     : week >= thisWeek
-      // Sin foco definido para ese mes: se dice, con un enlace para definirlo en Mes.
-      ? `<p class="muted small month-focus-line">${tr(`Foco del mes: aún no defines el de ${monthName}.`, `Month focus: not set for ${monthName} yet.`)} <button class="link" data-a="monthfocus" data-k="${focusMonth}">${tr('Definirlo', 'Set it')}</button></p>`
+      // Sin foco definido para ese mes: se dice, y tocar la franja lleva a definirlo en Mes.
+      ? monthBand(`<span class="month-band-items empty">${tr('Aún no lo defines.', 'Not set yet.')} <u>${tr('Definirlo', 'Set it')}</u></span>`)
       : '';
   // La ayuda «Toca las letras…» va bajo la primera lista que tenga tareas con letras (pendientes y no objetivos).
   const hasLetters = list => weekTasks(week, list).some(({ row }) => !row.goal && !row.c);
