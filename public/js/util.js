@@ -23,6 +23,14 @@ export const monthTitle = ym => { const [y, m] = ym.split('-'); return `${MONTHS
 export const daysInMonth = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).getDate(); };
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Punto final al mostrar lo escrito en los rituales (no cambia lo guardado): cada línea que termina sin
+// puntuación lleva un punto, para que se lea como algo terminado. No se toca si ya termina en un signo
+// (. ! ? … : ; , — - ) » " etc.), en un emoji o en un enlace. Las notas y las tareas no lo usan.
+const ENDED = /[.!?…:;,\-–—)\]}»"'”’*]$|\p{Extended_Pictographic}\uFE0F?$/u;
+export const withPeriod = s => String(s ?? '').split('\n').map(line => {
+  const t = line.replace(/\s+$/, '');
+  return !t.trim() || ENDED.test(t) || /https?:\/\/\S+$/.test(t) ? t : t + '.';
+}).join('\n');
 export const plain = o => o !== null && typeof o === 'object' && !Array.isArray(o);
 export const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 export const range = (from, to) => Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);

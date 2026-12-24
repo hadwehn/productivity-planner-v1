@@ -4,7 +4,7 @@ import { U } from '../ui.js';
 import { MOOD_LEVELS, moodColor, moodName } from '../categories.js';
 import { icon } from '../icons.js';
 import { dayMonth, monthYear, plural, tr } from '../i18n.js';
-import { DAYS, DAY_SHORT, daysInMonth, esc, iso, p2, parseDate, shiftDate, shiftMonth, today, weekday } from '../util.js';
+import { DAYS, DAY_SHORT, daysInMonth, esc, iso, p2, parseDate, shiftDate, shiftMonth, today, weekday, withPeriod } from '../util.js';
 import { emptyState, sectionHead, segmented, settingsButton, stickyHead, tipCard } from './common.js';
 import { dayTasks } from '../tasks.js';
 import { isDone, isDue } from '../habits.js';
@@ -179,7 +179,9 @@ function entry(date, d, q = '', withYear = false) {
   // En una búsqueda se muestran solo los campos donde está lo buscado, con el fragmento que lo contiene.
   const add = (k, label, serif = false) => {
     if (!clean(d[k]) || (needle && !hit(d, k, needle))) return;
-    rows.push([label, needle ? snippet(clean(d[k]), q) : clean(d[k]), serif]);
+    // Lo escrito en los rituales se lee con su punto final, como en Hoy; las notas, tal cual.
+    const text = k === 'n' ? clean(d[k]) : withPeriod(clean(d[k]));
+    rows.push([label, needle ? snippet(text, q) : text, serif]);
   };
   add('i', tr('Intención', 'Intention'), true);
   add('g', tr('Gratitud', 'Gratitude'));

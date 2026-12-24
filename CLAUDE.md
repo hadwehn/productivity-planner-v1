@@ -230,6 +230,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   «Editar» es un botón chico y discreto (borde fino, gris, sin subrayado) en la esquina derecha de la
   línea «✓ Cerraste el día…», que se alinea a la izquierda: se usa poco y no debe invitar a corregir.
   Igual en Hoy, la semana y el mes.
+  **Punto final al leer** (`withPeriod` en `util.js`): lo escrito en Empieza/Cierra tu día, la intención
+  y la revisión de la semana, el foco y lo mejor del mes (también en el Diario) se muestra con punto al
+  final de cada línea que no lo tiene, para que se lea como algo terminado. Solo al mostrarlo: lo
+  guardado no cambia y «Editar» muestra el texto tal cual. No se agrega si la línea ya termina en un
+  signo (. ? ! … : ; , guion, paréntesis, comillas), un emoji o un enlace. Las notas y las tareas no lo
+  llevan (son apuntes y nombres, no frases). Idea de los fundadores.
   Ese texto va justificado (bordes parejos), con guiones automáticos para que en el celular no
   queden espacios muy grandes entre palabras. Antes «Editar» reabría de verdad y, si uno salía sin
   volver a cerrar, el día quedaba abierto y pedía «Cerrar el día» otra vez.

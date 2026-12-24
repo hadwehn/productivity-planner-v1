@@ -8,7 +8,7 @@ import { categoryColor, MOOD_LEVELS, moodColor, moodName } from '../categories.j
 import { quoteFor } from '../quotes.js';
 import { icon } from '../icons.js';
 import { dayMonth, tr } from '../i18n.js';
-import { DAYS, DAY_SHORT, MONTHS, esc, iso, monday, parseDate, shiftDate, today } from '../util.js';
+import { DAYS, DAY_SHORT, MONTHS, esc, iso, monday, parseDate, shiftDate, today, withPeriod } from '../util.js';
 import { checkButton, emptyState, field, foldable, pageHead, sectionHead, settingsButton, stickyHead, tipCard } from './common.js';
 import { eventRow, eventsOn } from '../events.js';
 import { hasContent, isFinished, isLockedDay, monthReminder, reviewReminder, ritualState } from '../rituals.js';
@@ -150,7 +150,7 @@ function habitsSection(date) {
 const ritualField = (editable, path, label, placeholder, cls = '', id = '', hint = '') => {
   if (editable) return `<div class="prompt"><label for="${id}">${label}</label>${field(path, placeholder, cls, ` id="${id}"`)}${hint}</div>`;
   const text = String(get(path)).trim();
-  return text ? `<div class="prompt"><span class="prompt-label">${label}</span><p class="ritual-read ${cls}">${esc(text)}</p></div>` : '';
+  return text ? `<div class="prompt"><span class="prompt-label">${label}</span><p class="ritual-read ${cls}">${esc(withPeriod(text))}</p></div>` : '';
 };
 
 /** Pie del ritual: botón para terminarlo o, ya terminado, la opción de volver a editarlo. */

@@ -17,7 +17,7 @@ import { todayView } from '../public/js/views/today.js';
 import { monthPage, planView } from '../public/js/views/week.js';
 import { habitsView } from '../public/js/views/habits.js';
 import { journalView, snippet } from '../public/js/views/journal.js';
-import { shiftDate, today, weekdayOf } from '../public/js/util.js';
+import { shiftDate, today, weekdayOf, withPeriod } from '../public/js/util.js';
 import { eventsOn, putEvent, shiftEnd } from '../public/js/events.js';
 import { canEditIntent, canEditRitual, finishIntent, finishRitual, hasIntent, intentState, reopenIntent, reopenReview, reopenRitual, reviewState, ritualState } from '../public/js/rituals.js';
 
@@ -818,6 +818,17 @@ test('Hoy: rituales plegados por defecto y texto escapado', () => {
   const html = todayView();
   ok(!html.includes('id="f-intent"') && !html.includes('id="f-refl"'), 'plegados');
   ok(html.includes('&lt;img') && !html.includes('<img'), 'escapado');
+});
+
+test('punto final al leer lo escrito en los rituales, sin cambiar lo guardado', () => {
+  eq(withPeriod('Con calma'), 'Con calma.');
+  eq(withPeriod('Con calma.'), 'Con calma.');
+  eq(withPeriod('Con calma   '), 'Con calma.');
+  for (const t of ['¿Qué aprendí?', '¡Bien!', 'Seguir…', 'Esto:', 'Hola 🙂', 'Leí «Meditaciones»', '(ver luego)', 'https://estoico.cl', 'uno,'])
+    eq(withPeriod(t), t, t);
+  eq(withPeriod('Mi familia\nEl sol\n\nUn buen café!'), 'Mi familia.\nEl sol.\n\nUn buen café!');
+  eq(withPeriod(''), '');
+  eq(withPeriod(undefined), '');
 });
 
 export function run() {

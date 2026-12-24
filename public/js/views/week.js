@@ -7,7 +7,7 @@ import { weekHabitRate } from '../habits.js';
 import { weekQuestions } from '../prefs.js';
 import { icon } from '../icons.js';
 import { monthYear, tr, weekRange } from '../i18n.js';
-import { DAYS, DAY_SHORT, MONTHS, daysInMonth, esc, iso, monday, p2, parseDate, shiftDate, shiftMonth, today, weekday } from '../util.js';
+import { DAYS, DAY_SHORT, MONTHS, daysInMonth, esc, iso, monday, p2, parseDate, shiftDate, shiftMonth, today, weekday, withPeriod } from '../util.js';
 import { eventRow, eventsOn } from '../events.js';
 import { hasMonthText, intentState, isPastWeek, monthDone, reviewState, isLockedDay, isLockedWeek } from '../rituals.js';
 import { checkButton, field, foldable, sectionHead, segmented, settingsButton, stickyHead, tipCard } from './common.js';
@@ -114,7 +114,7 @@ function weekLook(week) {
 function weekIntent(week, thisWeek) {
   const W = `w.${week}.`, text = String(get(W + 'i')).trim(), state = intentState(week), done = state === 'done';
   const body = done && U.editing !== `intent:${week}`
-    ? `<div class="prompt"><span class="prompt-label">${tr('¿Qué quieres que defina esta semana?', 'What do you want this week to be about?')}</span><p class="ritual-read serif">${esc(text)}</p></div>`
+    ? `<div class="prompt"><span class="prompt-label">${tr('¿Qué quieres que defina esta semana?', 'What do you want this week to be about?')}</span><p class="ritual-read serif">${esc(withPeriod(text))}</p></div>`
     : `<div class="prompt"><label for="f-wintent">${tr('¿Qué quieres que defina esta semana?', 'What do you want this week to be about?')}</label>${field(W + 'i', tr('Una palabra o una frase que te guíe…', 'A word or a phrase to guide you…'), '', ' id="f-wintent"')}</div>`;
   const summary = done ? tr('Lista', 'Set') + (text ? ` · “${esc(preview(text, 70))}”` : '')
     : text ? `“${esc(preview(text))}”` : week < thisWeek ? tr('Sin escribir · puedes completarla', 'Not written · you can still fill it in') : tr('Una frase para tu semana', 'A phrase for your week');
@@ -159,7 +159,7 @@ function weekView() {
       body: (state === 'future' ? '' : weekLook(week)) + questions.map((q, i) => {
         if (editable) return `<div class="prompt"><label for="rv${i}">${q}</label>${field(`${W}r.${i}`, '', '', ` id="rv${i}"`)}</div>`;
         const text = String(get(`${W}r.${i}`)).trim();
-        return text ? `<div class="prompt"><span class="prompt-label">${q}</span><p class="ritual-read">${esc(text)}</p></div>` : '';
+        return text ? `<div class="prompt"><span class="prompt-label">${q}</span><p class="ritual-read">${esc(withPeriod(text))}</p></div>` : '';
       }).join('') + reviewFoot(state, week),
     })}</div></div></div>`;
 }
@@ -190,7 +190,7 @@ function monthView() {
   const three = key => {
     const done = monthDone(m, key), editing = U.editing === `month-${key}:${m}`;
     if (done && !editing) {
-      const lines = [0, 1, 2].map(i => String(get(`m.${m}.${key}.${i}`)).trim()).map((t, i) => t ? `<div class="line"><span>${i + 1}</span><p class="ritual-read">${esc(t)}</p></div>` : '').join('');
+      const lines = [0, 1, 2].map(i => String(get(`m.${m}.${key}.${i}`)).trim()).map((t, i) => t ? `<div class="line"><span>${i + 1}</span><p class="ritual-read">${esc(withPeriod(t))}</p></div>` : '').join('');
       const note = key === 'p' ? tr('Definiste el foco del mes.', 'You set the month’s focus.') : tr('Guardaste lo mejor del mes.', 'You saved the best of the month.');
       return `<div class="numbered">${lines}</div><p class="ritual-note">${icon('check')}${note}<button class="link" data-a="monthedit" data-k="${key}">${tr('Editar', 'Edit')}</button></p>`;
     }
