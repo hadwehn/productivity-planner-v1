@@ -115,7 +115,7 @@ function tasksSection(date) {
   const tip = total && !locked ? tipCard('tasks', 'sparkle', touch
     ? tr('Desliza una tarea a la izquierda para pasarla a mañana. Mantenla presionada para cambiarla de lugar. En ⋯, el resto de opciones.', 'Swipe a task left to move it to tomorrow. Press and hold to reorder it. More options in ⋯.')
     : tr('En ⋯ de cada tarea puedes pasarla a mañana, a otro día o a la semana. Arrástrala para cambiarla de lugar.', 'In each task’s ⋯ you can move it to tomorrow, another day or the week. Drag it to reorder.')) : '';
-  return `<section class="section">${sectionHead(tr('Tareas', 'Tasks'), total ? `<span class="muted small">${doneCount} ${tr('de', 'of')} ${total}</span>` : '')}
+  return `<section class="section" data-tour="tasks">${sectionHead(tr('Tareas', 'Tasks'), total ? `<span class="muted small">${doneCount} ${tr('de', 'of')} ${total}</span>` : '')}
     ${card}${tip}</section>`;
 }
 

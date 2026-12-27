@@ -56,7 +56,7 @@ HTML + CSS + JavaScript sin framework ni compilación. Módulos ES en `public/js
 | `public/js/sheets.js` | Hojas inferiores (menús, mover tarea, pendientes, hábitos, eventos, atajos). |
 | `public/js/views/*.js` | Pantallas: `today.js` (Hoy), `week.js` (Plan: semana y mes), `habits.js`, `journal.js` (Diario), `notes.js` (editor de notas). |
 | `public/js/ui.js` | Estado de la interfaz (no se guarda), avisos, tema. |
-| `public/js/onboarding.js` | Bienvenida «Vive tu primer día» (cinco pasos) para cuentas nuevas; las pistas de una sola vez están en `tipCard` (`views/common.js`). |
+| `public/js/onboarding.js` | Recorrido guiado «Cómo funciona Focus» sobre la interfaz real (foco de luz y tarjeta) para cuentas nuevas; las pistas de una sola vez están en `tipCard` (`views/common.js`). |
 | `public/js/back.js` | Volver deslizando desde el borde izquierdo (camino de vuelta y gesto). |
 | `sql/01-schema.sql` | Base en Supabase: tabla `planner_states` (un JSON por usuario) y RPC `save_planner`. |
 | `public/js/push.js` | Recordatorios: Ajustes › Recordatorios, suscripción Web Push y abrir la tarjeta al tocar la notificación. |
@@ -194,27 +194,41 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   (`rememberScroll`/`savedScroll` y `render` en `render.js`).
 - Sin zoom en el celular. Sin barra de desplazamiento visible.
 
-**Bienvenida (onboarding)**
-- **«Vive tu primer día»**, no un manual: cinco pasos breves en los que se entiende la idea de Focus y
-  se deja hecho lo esencial de verdad. 1) «Un día a la vez»: el ciclo Empieza → Enfócate → Cierra,
-  con el anillo de la marca dibujándose. 2) «¿Cómo quieres vivir hoy?»: escribe su intención (con ideas
-  de un toque). 3) «¿Qué es lo más importante hoy?»: hasta tres tareas con ★ (por qué tres: si todo es
-  prioridad, nada lo es). 4) «Hoy es el centro. Lo demás lo alimenta»: Hoy, Semana, Mes, Hábitos y
-  Diario en una línea cada uno. 5) «Esta noche, cierra el día», con «Recordármelo cada día» si el
-  dispositivo permite recordatorios (o cómo activarlos en el iPhone). Al terminar llega a Hoy con su
-  intención y su foco puestos, «Empieza tu día» hecho y el anillo de las celebraciones: aprende usándolo.
-- Con volver atrás y avanzar (lo escrito no se pierde), «Omitir» en cada paso (y Esc). Si se omite a
-  mitad, lo escrito igual se guarda. Pantalla completa en el celular; ventana centrada en el computador.
-  En el celular el teclado no se abre solo (taparía la explicación); en el computador, sí.
+**Recorrido guiado (onboarding)**
+- **Un recorrido por la app real, no una presentación aparte** (`onboarding.js`): la pantalla se atenúa,
+  queda iluminado el elemento del que se habla (foco de luz: `.tour-hole`, con una sombra enorme) y una
+  tarjeta breve flota a su lado con una flecha hacia él, sin taparlo (abajo, arriba o, junto a la barra
+  lateral del computador, a la derecha; se reubica cada cuadro si la página se mueve). Lo iluminado es la
+  interfaz de verdad: se toca, se escribe y se usa (lo escrito queda guardado). Si el paso pide una acción
+  («Toca «Mes»»), un anillo amarillo late alrededor y el recorrido avanza solo al hacerla; si no, con
+  «Siguiente». Pedido de los fundadores: el anterior explicaba qué se podía hacer, pero no enseñaba cómo.
+- Orden (12 pasos contados, más bienvenida y final): **Bienvenida** (propósito; «Empezar el recorrido» o
+  «Ahora no») → **Mes** (tocar la pestaña, el calendario, el foco del mes) → **Semana** (tocar la pestaña,
+  el foco del mes sobre la semana, el foco de la semana) → **Hoy** (tocar la pestaña; tocar «Empieza tu
+  día» y verlo abierto con intención y gratitud; las tareas, cuyo texto cambia según lo que la persona
+  hace: escribir la primera → queda en foco ★ → elegir foco; «Cierra tu día») → **Hábitos y Diario** (las
+  dos pestañas juntas) → **final** («Listo. Tu día empieza ahora.», con «Recordármelo cada día» si el
+  dispositivo permite recordatorios). Del mes al día, como baja el tiempo, para terminar en Hoy.
+- Controles: «Anterior» (vuelve también de sección: si el paso pedía tocar una pestaña, regresa a la
+  anterior), «Siguiente», «Saltar sección» (pasa a la siguiente; omitir una no impide seguir), la ✕ y
+  Esc para cerrarlo en cualquier momento, y «3 de 12» con una barra de avance. Cerrar a mitad avisa
+  «Puedes volver a verlo en Ajustes › «Cómo funciona Focus»».
+- Durante el recorrido, fuera de lo iluminado nada responde (se intercepta en la captura de `window`,
+  antes que la app) y no hay atajos de teclado; la página se puede desplazar. En los pasos de solo mirar
+  (el foco del mes en Semana, «Cierra tu día», Hábitos y Diario) tampoco responde lo iluminado, para no
+  salir del recorrido. Las hojas que se abran desde lo iluminado (un evento, el menú de una tarea)
+  funcionan encima. Si un elemento no está (p. ej., la intención y la gratitud apagadas), el paso se
+  salta. Con el teclado del celular abierto sobre un campo iluminado, la tarjeta se aparta.
+- Se abre sola la primera vez que se entra a una cuenta (después de la pantalla de carga) y se guarda
+  **en la cuenta** (`cfg.welcomed`): no vuelve a aparecer en ningún dispositivo. Ajustes › «Cómo
+  funciona Focus» (bajo «Sincronizar ahora») lo repite. Las cuentas que ya existían tienen `welcomed`.
 - Lo demás se enseña **en su momento, una sola vez** (`tipCard` en `views/common.js`; «Entendido» la
-  quita): los gestos de las tareas (deslizar, mantener presionado, ⋯) bajo la lista de Hoy cuando ya
-  hay tareas; Semana (las letras de los días); Mes (mantener presionado un día para crear un evento);
-  Diario (todo lo escrito queda ahí). Solo para quien pasó por la bienvenida.
-- Se guarda **en la cuenta** (`cfg.welcomed`; pistas vistas en `cfg.tips`, validadas en `checkedState`):
-  no vuelve a aparecer en ningún dispositivo. Ajustes › «Cómo funciona Focus» (bajo «Sincronizar
-  ahora») la vuelve a abrir y vuelve a mostrar las pistas. Las cuentas que ya existían tienen
-  `welcomed` y no la ven sola. Reemplazó a la bienvenida anterior (una hoja con las cuatro secciones y
-  la elección de apariencia; la apariencia queda en «Automática» y se cambia en Ajustes).
+  quita; vistas en `cfg.tips`): los gestos de las tareas (deslizar, mantener presionado, ⋯) bajo la lista
+  de Hoy cuando ya hay tareas, y el Diario. Las pistas de Semana y Mes se dan por vistas al empezar el
+  recorrido (ya las explica) y las pistas se ocultan mientras está abierto.
+- Antes: «Vive tu primer día», cinco pantallas propias a pantalla completa (el ciclo, escribir la
+  intención, tres tareas con ★, el mapa de secciones y el cierre); y antes, una hoja con las cuatro
+  secciones y la elección de apariencia.
 
 **Hoy**
 - Orden en celular: frase del día (siempre visible) → avisos (ayer sin cerrar, pendientes, cerrar
