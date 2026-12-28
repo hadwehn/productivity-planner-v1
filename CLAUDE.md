@@ -282,7 +282,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   foco?», «¿Qué cambias para la próxima semana?»); con una respuesta ya se puede
   cerrar. Las semanas con la 4.ª pregunta antigua escrita se muestran con las cuatro originales.
   Antes de preguntar **muestra la semana**: foco cumplido, días cerrados, % de hábitos y el foco
-  con ✓. Se hizo porque los fundadores nunca la llenaban: pedía mucho y no devolvía nada. No se pregunta
+  con ✓. Se hizo porque los fundadores nunca la llenaban: pedía mucho y no devolvía nada. El foco que muestra **se puede marcar ahí mismo** (tocar la fila; la
+  misma acción que en la lista, y el «3/5» se actualiza): al revisar es cuando uno ve lo que hizo y no
+  marcó, y el círculo vacío invitaba a tocarlo. En una semana cerrada al registro (más de 7 días), solo se lee. No se pregunta
   por lo pendiente: eso ya lo resuelven Pendientes y «Pasar a esta semana».
 - Recordatorios en Hoy (avisos, no notificaciones): cerrar la semana el domingo desde las 18:00
   hasta el lunes a mediodía (si no está cerrada) y «¿Qué fue lo mejor de noviembre?» el último día

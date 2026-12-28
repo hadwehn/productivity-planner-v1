@@ -106,7 +106,13 @@ function weekLook(week) {
     stat(`${closed}/${lived}`, tr('Días cerrados', 'Days closed')),
     habits === null ? '' : stat(`${habits} %`, tr('Hábitos', 'Habits')),
   ].join('');
-  const list = focus.map(({ row }) => `<li class="${row.c ? 'done' : ''}">${row.c ? icon('check') : '<i aria-hidden="true"></i>'}<span>${esc(row.t)}</span></li>`).join('');
+  // El foco se puede marcar aquí mismo (la misma acción que en la lista de la semana): al revisar es
+  // cuando uno se da cuenta de lo que sí hizo y no marcó. En una semana ya cerrada al registro, solo se lee.
+  const locked = isLockedWeek(week);
+  const mark = (i, row) => (row.c ? icon('check') : '<i aria-hidden="true"></i>');
+  const list = focus.map(({ i, row }) => locked
+    ? `<li class="${row.c ? 'done' : ''}">${mark(i, row)}<span>${esc(row.t)}</span></li>`
+    : `<li class="${row.c ? 'done' : ''}"><button type="button" class="look-check" data-a="weekdone" data-list="a" data-i="${i}" aria-pressed="${!!row.c}" aria-label="${esc(row.t)}: ${row.c ? tr('desmarcar', 'mark as not done') : tr('marcar como hecha', 'mark as done')}">${mark(i, row)}<span>${esc(row.t)}</span></button></li>`).join('');
   return `<div class="week-look"><div class="look-stats">${stats}</div>${list ? `<ul class="look-focus" aria-label="${tr('Foco de la semana', 'Weekly focus')}">${list}</ul>` : ''}</div>`;
 }
 
