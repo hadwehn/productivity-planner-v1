@@ -785,45 +785,76 @@ function shiftZone(kind, n, el = $(`[data-swipe="${kind}"] > .strip-track`), aft
   const width = el.firstElementChild.offsetWidth; // ancho de un panel
   el.parentElement.classList.add('swiping');
   let finished = false;
-  const done = () => { if (!finished) { finished = true; go(); } };
+  const done = () => { if (!finished) { finished = true; if (shifting === done) shifting = null; go(); } };
+  shifting = done;
   el.addEventListener('transitionend', done, { once: true });
   setTimeout(done, 350); // por si el navegador no avisa del final de la transición
   place(el, -n * width, true);
 }
 // Con `day` (tocar un día que asoma en el borde de la franja): se pasa a esa semana y se abre justo
 // ese día (el domingo anterior o el lunes siguiente), como un paso continuo de un día.
+// Paso en curso (mientras termina la animación): si se vuelve a deslizar antes, se completa al instante
+// para que el nuevo deslizamiento tome la semana ya cambiada (antes se perdía: arrastraba la franja vieja).
+let shifting = null;
 const shiftWeek = (n, day) => shiftZone('week', n, undefined, day ? () => { U.date = day; } : undefined);
 function swipeZones() {
   let drag = null, swipedAt = 0, wheel = 0, wheelAt = 0;
   document.addEventListener('pointerdown', e => {
-    const zone = zoneOf(e);
+    let zone = zoneOf(e);
     if (!zone || e.button > 0 || !canEdit() || e.target.closest('input, textarea, [contenteditable]') || !zone.querySelector(':scope > .strip-track')) return;
     const kind = zone.dataset.swipe;
-    drag = { kind, x: e.clientX, y: e.clientY, id: e.pointerId, width: zone.offsetWidth, el: zone.querySelector(':scope > .strip-track'), moving: false, last: [[e.clientX, e.timeStamp]] };
+    if (shifting) {
+      // Todavía se está terminando el paso anterior: se completa ya y se toma la zona recién dibujada
+      // (la misma en pantalla: la franja de Hoy, el calendario…), en su lugar.
+      const box = zone.getBoundingClientRect();
+      shifting();
+      zone = [...document.querySelectorAll(`[data-swipe="${kind}"]`)].find(z => Math.abs(z.getBoundingClientRect().top - box.top) < 4) || null;
+      if (!zone?.querySelector(':scope > .strip-track')) return;
+    }
+    drag = { kind, x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId, width: zone.offsetWidth, el: zone.querySelector(':scope > .strip-track'), moving: false, last: [[e.clientX, e.timeStamp]] };
   }, { passive: true });
+  // En el iPhone, si el dedo se desvía un poco hacia arriba o abajo, Safari puede tomar el gesto como
+  // desplazamiento de la página y cortar el deslizamiento (pointercancel): la semana volvía a su lugar.
+  // Cuando el gesto empieza más horizontal que vertical, se le avisa al navegador que no desplace.
+  let touch = null;
+  document.addEventListener('touchstart', e => {
+    touch = e.touches.length === 1 && zoneOf(e) ? { x: e.touches[0].clientX, y: e.touches[0].clientY, lock: null } : null;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!touch || e.touches.length !== 1) return;
+    if (touch.lock === null) {
+      const dx = Math.abs(e.touches[0].clientX - touch.x), dy = Math.abs(e.touches[0].clientY - touch.y);
+      if (dx < 3 && dy < 3) return;
+      touch.lock = dx >= dy;
+    }
+    if (touch.lock && e.cancelable) e.preventDefault();
+  }, { passive: false });
   document.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id || !drag.el?.isConnected) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moving) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-      if (Math.abs(dx) < Math.abs(dy) * 1.2) { drag = null; return; } // es scroll vertical
+      if (Math.abs(dx) < Math.abs(dy)) { drag = null; return; } // es scroll vertical (el mismo criterio que touchmove)
       drag.moving = true;
       drag.el.parentElement.classList.add('swiping'); // los vecinos se ven completos mientras se arrastra
       try { e.target.setPointerCapture?.(e.pointerId); } catch { /* el puntero ya no está activo */ }
     }
     drag.last = [...drag.last.slice(-4), [e.clientX, e.timeStamp]];
+    drag.dx = dx;
     place(drag.el, dx, false);
   }, { passive: true });
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
-    const { kind, el, moving, x, last, width } = drag;
+    const { kind, el, moving, x, last, width, dx: lastDx } = drag;
     drag = null;
     if (!moving) return;
     swipedAt = Date.now();
-    const dx = e.clientX - x;
-    const [x0, t0] = last[0], speed = (e.clientX - x0) / Math.max(1, e.timeStamp - t0); // px por ms
+    // Si el navegador cortó el gesto (pointercancel), vale hasta donde llegó el dedo: si ya pasó el
+    // umbral, igual cambia de semana en vez de volver.
+    const up = e.type === 'pointerup', dx = up ? e.clientX - x : lastDx;
+    const [x0, t0] = last[0], speed = up ? (e.clientX - x0) / Math.max(1, e.timeStamp - t0) : 0; // px por ms
     const flick = Math.abs(speed) > 0.45 && Math.sign(speed) === Math.sign(dx);
-    if (e.type === 'pointerup' && (Math.abs(dx) > width * 0.25 || (flick && Math.abs(dx) > 20))) shiftZone(kind, dx < 0 ? 1 : -1, el);
+    if (Math.abs(dx) > width * 0.25 || (flick && Math.abs(dx) > 20)) shiftZone(kind, dx < 0 ? 1 : -1, el);
     else if (el?.isConnected) { place(el, 0, true); el.parentElement.classList.remove('swiping'); } // no alcanzó: vuelve a su lugar
   };
   document.addEventListener('pointerup', end);

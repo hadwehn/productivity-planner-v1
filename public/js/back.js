@@ -65,13 +65,17 @@ export function initBackSwipe() {
       setTimeout(() => v.classList.remove('back-in'), 300);
     }, 200);
   };
-  // Al empezar en el borde (y si hay a dónde volver), los otros deslizamientos no se activan.
+  // Al empezar en el borde (y si hay a dónde volver), los otros deslizamientos no se activan. Salvo
+  // sobre lo que se desliza para cambiar de periodo (la franja de días, el calendario, la cabecera de
+  // Semana): ahí deslizar a la derecha es «semana anterior», y antes, si se empezaba cerca del borde,
+  // se volvía a la pantalla anterior en vez de cambiar de semana. Para volver queda la flecha ‹.
+  const onPeriod = e => !!e.target?.closest?.('[data-swipe]');
   window.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'touch' && e.clientX <= EDGE && canGoBack() && !document.querySelector('dialog[open]')) e.stopImmediatePropagation();
+    if (e.pointerType === 'touch' && e.clientX <= EDGE && canGoBack() && !onPeriod(e) && !document.querySelector('dialog[open]')) e.stopImmediatePropagation();
   }, true);
   document.addEventListener('touchstart', e => {
     const t = e.touches[0];
-    if (e.touches.length !== 1 || t.clientX > EDGE || !canGoBack() || document.querySelector('dialog[open]')) { g = null; return; }
+    if (e.touches.length !== 1 || t.clientX > EDGE || !canGoBack() || onPeriod(e) || document.querySelector('dialog[open]')) { g = null; return; }
     g = { x: t.clientX, y: t.clientY, t: e.timeStamp, active: false, last: [t.clientX, e.timeStamp] };
   }, { passive: true });
   document.addEventListener('touchmove', e => {

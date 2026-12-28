@@ -130,6 +130,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   a la misma altura en las cinco pantallas** (`min-height` de `.sticky-head`). Sin línea separadora:
   el fondo translúcido se difumina hacia abajo (como Instagram, WhatsApp, Spotify). Cualquier cambio en
   una cabecera debe mantener esa altura (medir con texto normal y «Texto más grande»).
+- Deslizar para cambiar de periodo (`swipeZones` en `interactions.js`): cuando el gesto empieza más
+  horizontal que vertical se le pide al navegador que no desplace la página (en el iPhone, desviar un
+  poco el dedo cortaba el gesto y la semana volvía a su lugar); si igual se corta, vale hasta donde llegó
+  el dedo. Deslizar otra vez antes de que termine la animación completa la anterior al instante.
 - Hoy: franja de días que se desliza; en celular asoman cortados el domingo anterior y el lunes
   siguiente: tocarlos abre **ese mismo día** (el domingo anterior o el lunes siguiente: un paso
   continuo, no de lunes a lunes). Al cambiar de semana deslizando o con las flechas se abre el lunes
@@ -174,6 +178,9 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   otra pantalla (un día desde Plan, Hábitos o el Diario; «Ver todo»; los avisos que llevan a Plan;
   «Cerrarlo» de ayer) se anota dónde estabas, y arrastrar desde el borde te devuelve ahí, en el mismo
   punto de la página. La pantalla sigue al dedo; pasado el 40 % (o con un movimiento rápido) vuelve.
+  **No arranca sobre lo que se desliza para cambiar de periodo** (franja de días, calendario, cabecera
+  de Semana, `[data-swipe]`): ahí deslizar a la derecha es «semana anterior»; antes, empezando cerca del
+  borde, devolvía a la pantalla anterior (lo vieron los fundadores). Para volver desde ahí, la flecha ‹.
   Tocar la barra de secciones borra el camino de vuelta. Mientras haya a dónde volver, a la
   izquierda del título aparece una flecha «‹» en un círculo (como en Spotify) que hace lo mismo y
   sirve también con el mouse (`drawBackButton`); va dentro del título, así la cabecera no crece.
