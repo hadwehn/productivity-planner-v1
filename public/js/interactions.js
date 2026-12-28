@@ -614,7 +614,33 @@ function keepFieldVisible() {
   let timer = 0;
   const soon = wait => { clearTimeout(timer); timer = setTimeout(fix, wait); };
   document.addEventListener('focusin', () => soon(350));
-  vv.addEventListener('resize', () => { room(); soon(80); });
+  vv.addEventListener('resize', () => { room(); soon(80); realign(); });
+  vv.addEventListener('scroll', realign);
+  document.addEventListener('focusout', () => setTimeout(realign, 350));
+  addEventListener('pageshow', realign);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(realign, 100); });
+}
+
+// ——— Al cerrarse el teclado del iPhone, la pantalla vuelve a su lugar ———
+// A veces el iPhone deja la vista corrida hacia abajo después de cerrar el teclado (sobre todo al
+// quitar el espacio extra de --kb-room): la cabecera fija queda fuera de la pantalla y la barra de
+// secciones flota a media altura, hasta que se desplaza la página. Con el teclado cerrado no debería
+// haber desplazamiento de la vista (visualViewport.offsetTop): si lo hay, la página se mueve a lo que se ve,
+// y la vista vuelve a coincidir con ella.
+let realigning = 0;
+function realign() {
+  const vv = window.visualViewport;
+  if (!vv || realigning) return;
+  realigning = requestAnimationFrame(() => {
+    realigning = 0;
+    const typing = document.activeElement?.matches?.('input, textarea, [contenteditable="true"]');
+    const closed = vv.height >= innerHeight - 80; // sin teclado
+    if (typing && !closed) return;
+    if (vv.offsetTop <= 1) return;
+    // Se lleva la página a lo que se está viendo: el contenido queda donde está y la vista se alinea.
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    window.scrollTo(scrollX, Math.min(Math.round(scrollY + vv.offsetTop), max));
+  });
 }
 
 // ——— Deslizar una tarea (celular) ———

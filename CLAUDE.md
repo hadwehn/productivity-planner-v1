@@ -505,6 +505,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   abierto se agrega su alto como espacio al final (`--kb-room`), para que los campos de abajo del todo
   (p. ej., «Lo mejor del mes») también puedan subir (`keepFieldVisible` en `interactions.js`). Las
   ventanas (hojas) tienen su propio ajuste.
+  Al cerrarse el teclado, si el iPhone deja la vista corrida (la cabecera fuera de la pantalla y la barra
+  de secciones a media altura, visto por los fundadores en diciembre de 2026), la página se lleva a lo
+  que se está viendo y la vista vuelve a alinearse (`realign`: `visualViewport.offsetTop` > 0 sin
+  teclado; también al volver a la app).
 - **Enter**: en una tarea (día o semana) termina de escribir y sale del campo. En lo que se escribe en
   los rituales pasa al campo siguiente solo en el celular (la tecla dice «Siguiente»); en el
   computador también solo termina (saltar al elemento siguiente molestaba). Mayús+Enter salta de línea.
