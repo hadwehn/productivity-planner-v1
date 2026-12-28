@@ -202,21 +202,23 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   interfaz de verdad: se toca, se escribe y se usa (lo escrito queda guardado). Si el paso pide una acción
   («Toca «Mes»»), un anillo amarillo late alrededor y el recorrido avanza solo al hacerla; si no, con
   «Siguiente». Pedido de los fundadores: el anterior explicaba qué se podía hacer, pero no enseñaba cómo.
-- Orden (12 pasos contados, más bienvenida y final): **Bienvenida** (propósito; «Empezar el recorrido» o
+- Orden (14 pasos contados, más bienvenida y final): **Bienvenida** (propósito; «Empezar el recorrido» o
   «Ahora no») → **Mes** (tocar la pestaña, el calendario, el foco del mes) → **Semana** (tocar la pestaña,
   el foco del mes sobre la semana, el foco de la semana) → **Hoy** (tocar la pestaña; tocar «Empieza tu
   día» y verlo abierto con intención y gratitud; las tareas, cuyo texto cambia según lo que la persona
-  hace: escribir la primera → queda en foco ★ → elegir foco; «Cierra tu día») → **Hábitos y Diario** (las
-  dos pestañas juntas) → **final** («Listo. Tu día empieza ahora.», con «Recordármelo cada día» si el
+  hace: escribir la primera → queda en foco ★ → elegir foco; «Cierra tu día») → **Hábitos** (tocar la
+  pestaña y **crear el primer hábito de verdad** con «Crear un hábito» y sus ideas de un toque; creado, el
+  texto pasa a «Márcalo cada día» sobre su tarjeta; al repetir el recorrido con hábitos, va directo a
+  eso) → **Diario** (su pestaña, solo para mirar) → **final** («Listo. Tu día empieza ahora.», con «Recordármelo cada día» si el
   dispositivo permite recordatorios). Del mes al día, como baja el tiempo, para terminar en Hoy.
 - Controles: «Anterior» (vuelve también de sección: si el paso pedía tocar una pestaña, regresa a la
   anterior), «Siguiente», «Saltar sección» (pasa a la siguiente; omitir una no impide seguir), la ✕ y
-  Esc para cerrarlo en cualquier momento, y «3 de 12» con una barra de avance. Cerrar a mitad avisa
+  Esc para cerrarlo en cualquier momento, y «3 de 14» con una barra de avance. Cerrar a mitad avisa
   «Puedes volver a verlo en Ajustes › «Cómo funciona Focus»».
 - Durante el recorrido, fuera de lo iluminado nada responde (se intercepta en la captura de `window`,
   antes que la app) y no hay atajos de teclado; la página se puede desplazar. En los pasos de solo mirar
-  (el foco del mes en Semana, «Cierra tu día», Hábitos y Diario) tampoco responde lo iluminado, para no
-  salir del recorrido. Las hojas que se abran desde lo iluminado (un evento, el menú de una tarea)
+  (el foco del mes en Semana, «Cierra tu día», la pestaña del Diario) tampoco responde lo iluminado, para no
+  salir del recorrido. Las hojas que se abran desde lo iluminado (un evento, el menú de una tarea, «Nuevo hábito»)
   funcionan encima. Si un elemento no está (p. ej., la intención y la gratitud apagadas), el paso se
   salta. Con el teclado del celular abierto sobre un campo iluminado, la tarjeta se aparta.
 - Se abre sola la primera vez que se entra a una cuenta (después de la pantalla de carga) y se guarda

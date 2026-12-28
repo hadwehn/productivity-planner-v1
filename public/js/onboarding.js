@@ -5,8 +5,9 @@
 // escribe y se usa como siempre (lo que se escriba queda guardado). Cuando el paso pide una acción
 // («Toca «Mes»»), el recorrido avanza solo al hacerla; si no, con «Siguiente».
 //
-// Orden: Bienvenida → Mes → Semana → Hoy (empezar el día, tareas y foco, cerrar el día) → Hábitos y
-// Diario → final. Del mes al día, como baja el tiempo, para terminar en Hoy, donde se vive el día.
+// Orden: Bienvenida → Mes → Semana → Hoy (empezar el día, tareas y foco, cerrar el día) → Hábitos
+// (crear el primero) → Diario → final. Del mes al día, como baja el tiempo, para terminar en Hoy,
+// donde se vive el día.
 // Controles: «Anterior», «Siguiente», «Saltar sección» (pasa a la siguiente; omitir una no impide
 // seguir), la ✕ (y Esc) para cerrarlo en cualquier momento, y el avance («3 de 12»).
 //
@@ -123,9 +124,24 @@ const STEPS = () => [
     text: tr('Cómo te sentiste y una línea sobre el día. Lo que quede pendiente lo decides en un toque: mañana, esta semana o dejarlo.', 'How you felt and one line about the day. Whatever is left you decide in a tap: tomorrow, this week, or let it go.'),
   },
   {
-    sec: 'more', target: () => [tab('habits'), tab('journal')],
-    title: tr('Y dos lugares más', 'And two more places'),
-    text: tr('En Hábitos, lo que quieres sostener día a día. En el Diario, todo lo que escribes, para releerlo cuando quieras.', 'In Habits, what you want to keep up day by day. In the Journal, everything you write, to read again anytime.'),
+    sec: 'habits', target: tab('habits'), tap: true, from: 'today', done: () => U.tab === 'habits',
+    title: tr('Tus hábitos', 'Your habits'),
+    text: tr('Lo que quieres sostener día a día. Constancia, no perfección.', 'What you want to keep up day by day. Consistency, not perfection.'),
+    act: tr('Toca «Hábitos».', 'Tap “Habits”.'),
+  },
+  {
+    // Sin hábitos, se ilumina «Crear un hábito» y se crea de verdad (con las ideas de un toque); con
+    // hábitos (al repetir el recorrido, o recién creado), el primero, para marcarlo.
+    sec: 'habits', on: 'habits', use: true,
+    target: () => (S.h.length ? '#v .habit-grid .habit' : '#v .empty-state'),
+    live: () => (S.h.length
+      ? { title: tr('Márcalo cada día', 'Check it off every day'), text: tr('Toca el día para marcarlo, aquí o en Hoy. Si un día no pudiste, no pasa nada: la racha se retoma cuando vuelves.', 'Tap the day to check it off, here or in Today. If you miss a day, that’s okay: the streak picks up again when you return.') }
+      : { title: tr('Crea tu primer hábito', 'Create your first habit'), text: tr('Uno solo y pequeño, como leer una página o caminar 10 minutos. Toca «Crear un hábito»: hay ideas para elegir de un toque.', 'Just one small one, like reading a page or walking 10 minutes. Tap “Create a habit”: there are ideas to pick with one tap.') }),
+  },
+  {
+    sec: 'journal', target: tab('journal'),
+    title: tr('Y tu Diario', 'And your Journal'),
+    text: tr('Todo lo que escribes (intenciones, gratitud, reflexiones y notas) queda aquí, para releerlo y buscar cuando quieras.', 'Everything you write (intentions, gratitude, reflections and notes) stays here, to reread and search anytime.'),
   },
   {
     sec: 'end', center: true, on: 'today',
@@ -135,7 +151,7 @@ const STEPS = () => [
   },
 ];
 
-const SECTIONS = () => ({ month: tr('Mes', 'Month'), week: tr('Semana', 'Week'), today: tr('Hoy', 'Today'), more: tr('Hábitos y Diario', 'Habits and Journal') });
+const SECTIONS = () => ({ month: tr('Mes', 'Month'), week: tr('Semana', 'Week'), today: tr('Hoy', 'Today'), habits: tr('Hábitos', 'Habits'), journal: tr('Diario', 'Journal') });
 const counted = () => steps.filter(s => !s.center);
 
 /** Elementos iluminados del paso (puede ser más de uno: se ilumina el rectángulo que los contiene). */
