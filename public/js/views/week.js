@@ -24,6 +24,32 @@ function overview(week, side = false) {
   }).join('')}</div>`;
 }
 
+/**
+ * «Eventos de la semana»: lo que ya está agendado, a la vista apenas se abre la semana (en el celular
+ * los recuadros de «Tu semana día a día» no alcanzan a mostrarlos). Va bajo la intención y antes del
+ * foco: primero se ve qué viene y después se eligen las prioridades. Solo aparece si hay eventos. Un
+ * evento de varios días se anota una vez (el día en que empieza, o el lunes si viene de antes). Lo de
+ * días ya pasados va atenuado. Tocar un evento abre su día.
+ */
+const WEEK_EVENTS_MAX = 5;
+const monthShort = date => tr(MONTHS[date.getMonth()].slice(0, 3).toLowerCase(), ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'][date.getMonth()]);
+function weekEvents(week) {
+  const T = today(), rows = [];
+  for (let i = 0; i < 7; i++) {
+    const d = shiftDate(week, i);
+    for (const x of eventsOn(d)) if (x.start === d || (i === 0 && x.start < week)) rows.push({ ...x, d, i });
+  }
+  if (!rows.length) return '';
+  const short = i => tr(DAY_SHORT[i], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i]);
+  const item = ({ e, d, i }) => {
+    const end = parseDate(e.to || d), until = end.getMonth() === parseDate(d).getMonth() ? end.getDate() : `${end.getDate()} ${monthShort(end)}`, when = e.to && e.to > d ? tr(`hasta el ${until}`, `until the ${until}`) : e.h ? esc(e.h) : '';
+    return `<li><button type="button" class="wev${d < T && !(e.to >= T) ? ' past' : ''}" data-a="openday" data-k="${d}" style="--c:${categoryColor(e.c ?? -1)}"><i aria-hidden="true"></i><span class="wev-day">${short(i)} ${parseDate(d).getDate()}</span><span class="wev-t">${when ? `<time>${when}</time> ` : ''}${esc(e.t)}</span></button></li>`;
+  };
+  // Con más de 5 se muestran los primeros y «+3 más» despliega el resto (hasta cambiar de semana).
+  const all = U.weekEvents === week, more = all ? 0 : rows.length - WEEK_EVENTS_MAX;
+  return `<section class="section week-events">${sectionHead(tr('Eventos de la semana', 'This week’s events'))}<ul class="card wev-list">${(all ? rows : rows.slice(0, WEEK_EVENTS_MAX)).map(item).join('')}${more > 0 ? `<li><button type="button" class="wev-more" data-a="weekevents">${tr(`+${more} más`, `+${more} more`)}</button></li>` : ''}</ul></section>`;
+}
+
 // Las tareas hechas bajan al final de su lista, igual que en Hoy: ~1 s después de marcarlas y con
 // una animación (U.settling y renderMoving en render.js).
 function settledWeek(week, list, items) {
@@ -161,6 +187,7 @@ function weekView() {
   const tip = tipCard('week', 'week', tr('Anota aquí lo que quieres lograr esta semana. Toca las letras bajo una tarea (L M M J V S D) para llevarla a un día: ese día aparecerá en Hoy.', 'Write down what you want to get done this week. Tap the letters under a task (M T W T F S S) to send it to a day: it will show up in Today.'));
   return `<div class="cols"><div class="col">${tip}${monthLine}
     <section class="section">${weekIntent(week, thisWeek)}${progress(week)}</section>
+    ${weekEvents(week)}
     ${weekList(week, 'a', `${icon('star')}${tr('Foco de la semana', 'Weekly focus')}`, tr('Tus prioridades de la semana: hasta cinco tareas, las que más importa sacar adelante esta semana.', 'Your priorities for the week: up to five tasks, the ones that matter most to get done this week.'), lettersIn === 'a')}
     ${weekList(week, 'b', tr('También esta semana', 'Also this week'), tr('Pendientes que conviene resolver, sin que sean el centro.', 'Things worth getting done, without being the center.'), lettersIn === 'b')}
     </div><div class="col">

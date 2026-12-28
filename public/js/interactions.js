@@ -348,6 +348,7 @@ const ACTIONS = {
 
   // Semana y mes
   shiftplan: update(d => { U.week = shiftDate(U.week, 7 * d.n); }),
+  weekevents: update(() => { U.weekEvents = U.week; }),
   thisweek: update(() => { U.week = iso(monday(new Date())); }),
   weekdone: update(d => {
     const row = S.w[U.week]?.[d.list]?.[d.i];

@@ -273,6 +273,13 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   «Aún no lo defines. Definirlo» (solo en la semana actual y las que
   vienen), y «Definirlo» abre Mes en ese campo (`monthfocus`). Antes se tomaba el mes del lunes y en una
   semana entre dos meses seguía mostrando el foco del mes anterior.
+- Semana › **«Eventos de la semana»** (idea de los fundadores): bajo la intención y antes del foco, una
+  línea por evento (punto del color de su área, «Mié 30», hora o «hasta el 2 ene» y nombre); primero se
+  ve qué viene y después se eligen las prioridades. **Solo aparece si la semana tiene eventos.** Un evento
+  de varios días va una vez (el día que empieza, o el lunes si viene de antes); los ya pasados, atenuados.
+  Hasta 5 y «+N más» despliega el resto (`U.weekEvents`). Tocar uno abre su día (`weekEvents` en
+  `views/week.js`). Se hizo porque en el celular los recuadros de «Tu semana día a día» no muestran los
+  eventos; en el computador se repite con ellos y se dejó igual para que la semana sea la misma en ambos.
 - Plan › Semana: «Intención de la semana» y «Revisión semanal» funcionan como «Empieza/Cierra tu
   día»: plegables con el mismo ícono y formato, botón «Listo, empezar la semana» / «Cerrar la
   semana», quedan para leer y «Editar» las reabre (`w.started` y `w.closed`). La revisión se puede

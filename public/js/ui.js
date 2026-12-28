@@ -11,6 +11,7 @@ export const U = {
   evening: false,
   notes: false,
   week: iso(monday(new Date())),
+  weekEvents: '', // semana con «Eventos de la semana» desplegados por completo (ver weekEvents en views/week.js)
   // «Editar» un ritual ya terminado es solo un modo de la pantalla: el día (o la semana) sigue
   // cerrado. Guarda 'm:FECHA', 'e:FECHA', 'intent:LUNES' o 'review:LUNES'; se olvida al cambiar de periodo.
   editing: null,
