@@ -632,16 +632,15 @@ function keepFieldVisible() {
       setTimeout(realign, 60);
     }, 250);
   };
-  let timer = 0;
+  let timer = 0, still = 0;
   const soon = wait => { clearTimeout(timer); timer = setTimeout(fix, wait); };
   document.addEventListener('focusin', () => soon(350));
   vv.addEventListener('resize', () => { room(); soon(80); realign(); });
-  vv.addEventListener('scroll', realign);
+  vv.addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(realign, 180); });
   // Al desplazar, solo cuando la página queda quieta y sin el dedo encima (no en medio del rebote).
-  let still = 0;
   addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(realign, 180); }, { passive: true });
   addEventListener('touchstart', () => { touching = true; }, { passive: true, capture: true });
-  addEventListener('touchend', () => { touching = false; clearTimeout(still); still = setTimeout(realign, 180); }, { passive: true, capture: true });
+  addEventListener('touchend', () => { touching = false; releasedAt = Date.now(); clearTimeout(still); still = setTimeout(realign, 700); }, { passive: true, capture: true });
   addEventListener('touchcancel', () => { touching = false; }, { passive: true, capture: true });
   document.addEventListener('focusout', () => setTimeout(() => { room(); realign(); }, 350));
   addEventListener('pageshow', realign);
@@ -655,7 +654,7 @@ function keepFieldVisible() {
 // lo que se ve y la vista vuelve a coincidir con ella. Si la vista quedó más allá del final de la página
 // (no hay hacia dónde mover la página), se agrega abajo el espacio que falta (--vv-spare) para poder
 // alinearla; ese espacio se quita cuando ya no está a la vista.
-let realigning = 0, spare = 0, touching = false, lastFix = { t: 0, off: 0 };
+let realigning = 0, spare = 0, touching = false, releasedAt = 0, lastFix = { t: 0, off: 0 };
 function realign() {
   const vv = window.visualViewport;
   if (!vv || realigning || touching) return;
@@ -665,6 +664,10 @@ function realign() {
     const typing = document.activeElement?.matches?.('input, textarea, [contenteditable="true"]');
     const closed = vv.height >= innerHeight - 80; // sin teclado
     if (typing && !closed) return;
+    // Nunca en medio del rebote del iPhone al llegar arriba o abajo del todo (ahí la página pasa de sus
+    // límites un momento), ni mientras sigue deslizándose tras soltar el dedo: frenaría el rebote en seco.
+    const limit = Math.max(0, root.scrollHeight - innerHeight);
+    if (scrollY < 0 || scrollY > limit + 1 || Date.now() - releasedAt < 600) return;
     if (vv.offsetTop > 1) {
       // Una corrección por vez: si recién se corrigió este mismo desfase y sigue igual, no se insiste
       // (así la página no crece sin fin si el navegador no lo actualiza).

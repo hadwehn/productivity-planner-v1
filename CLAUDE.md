@@ -542,7 +542,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   espacio del teclado ya quitado) y no había hacia dónde moverla. Por eso: al cerrarse el teclado, primero
   se lleva la página al nuevo final y después se quita `--kb-room`; y si igual queda corrida al final, se
   agrega abajo el espacio que falta (`--vv-spare`, que se quita cuando deja de verse). Una corrección por
-  vez, para que la página no crezca sin fin si el navegador no responde.
+  vez, para que la página no crezca sin fin si el navegador no responde. **Nunca durante el rebote del iPhone** (arriba o abajo
+  del todo) ni mientras la página sigue deslizándose tras soltar el dedo (600 ms): frenaría el rebote en
+  seco (los fundadores notaron el final de la página «de golpe», sin la elasticidad de Spotify). La app no
+  apaga el rebote (`overscroll-behavior` solo en el editor de notas).
 - **Enter**: en una tarea (día o semana) termina de escribir y sale del campo. En lo que se escribe en
   los rituales pasa al campo siguiente solo en el celular (la tecla dice «Siguiente»); en el
   computador también solo termina (saltar al elemento siguiente molestaba). Mayús+Enter salta de línea.
