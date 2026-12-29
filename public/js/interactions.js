@@ -614,39 +614,70 @@ function keepFieldVisible() {
   };
   // Mientras el teclado está abierto se agrega su alto como espacio al final de la página: si el campo
   // está abajo del todo, sin ese espacio no hay hacia dónde subir.
+  // Al cerrarse, ese espacio no se quita de golpe: si la página estaba abajo del todo, el iPhone dejaba
+  // la vista más allá del final (con la cabecera fuera de la pantalla y la barra de secciones a media
+  // altura, como vieron los fundadores). Primero la página se lleva al nuevo final, y recién entonces
+  // se quita el espacio.
+  let roomPx = 0, collapse = 0;
+  const setRoom = px => { roomPx = px; document.documentElement.style.setProperty('--kb-room', `${px}px`); };
   const room = () => {
     const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
-    document.documentElement.style.setProperty('--kb-room', kb > 80 ? `${kb}px` : '0px');
+    clearTimeout(collapse);
+    if (kb > 80) { setRoom(kb); return; }
+    if (!roomPx) return;
+    collapse = setTimeout(() => { // el teclado terminó de bajar
+      const max = Math.max(0, document.documentElement.scrollHeight - roomPx - innerHeight);
+      if (scrollY > max) window.scrollTo(scrollX, max);
+      setRoom(0);
+      setTimeout(realign, 60);
+    }, 250);
   };
   let timer = 0;
   const soon = wait => { clearTimeout(timer); timer = setTimeout(fix, wait); };
   document.addEventListener('focusin', () => soon(350));
   vv.addEventListener('resize', () => { room(); soon(80); realign(); });
   vv.addEventListener('scroll', realign);
-  document.addEventListener('focusout', () => setTimeout(realign, 350));
+  // Al desplazar, solo cuando la página queda quieta y sin el dedo encima (no en medio del rebote).
+  let still = 0;
+  addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(realign, 180); }, { passive: true });
+  addEventListener('touchstart', () => { touching = true; }, { passive: true, capture: true });
+  addEventListener('touchend', () => { touching = false; clearTimeout(still); still = setTimeout(realign, 180); }, { passive: true, capture: true });
+  addEventListener('touchcancel', () => { touching = false; }, { passive: true, capture: true });
+  document.addEventListener('focusout', () => setTimeout(() => { room(); realign(); }, 350));
   addEventListener('pageshow', realign);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(realign, 100); });
 }
 
 // ——— Al cerrarse el teclado del iPhone, la pantalla vuelve a su lugar ———
-// A veces el iPhone deja la vista corrida hacia abajo después de cerrar el teclado (sobre todo al
-// quitar el espacio extra de --kb-room): la cabecera fija queda fuera de la pantalla y la barra de
-// secciones flota a media altura, hasta que se desplaza la página. Con el teclado cerrado no debería
-// haber desplazamiento de la vista (visualViewport.offsetTop): si lo hay, la página se mueve a lo que se ve,
-// y la vista vuelve a coincidir con ella.
-let realigning = 0;
+// A veces el iPhone deja la vista corrida hacia abajo después de cerrar el teclado: la cabecera fija
+// queda fuera de la pantalla y la barra de secciones flota a media altura. Con el teclado cerrado no
+// debería haber desplazamiento de la vista (visualViewport.offsetTop): si lo hay, la página se mueve a
+// lo que se ve y la vista vuelve a coincidir con ella. Si la vista quedó más allá del final de la página
+// (no hay hacia dónde mover la página), se agrega abajo el espacio que falta (--vv-spare) para poder
+// alinearla; ese espacio se quita cuando ya no está a la vista.
+let realigning = 0, spare = 0, touching = false, lastFix = { t: 0, off: 0 };
 function realign() {
   const vv = window.visualViewport;
-  if (!vv || realigning) return;
+  if (!vv || realigning || touching) return;
   realigning = requestAnimationFrame(() => {
     realigning = 0;
+    const root = document.documentElement;
     const typing = document.activeElement?.matches?.('input, textarea, [contenteditable="true"]');
     const closed = vv.height >= innerHeight - 80; // sin teclado
     if (typing && !closed) return;
-    if (vv.offsetTop <= 1) return;
-    // Se lleva la página a lo que se está viendo: el contenido queda donde está y la vista se alinea.
-    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    window.scrollTo(scrollX, Math.min(Math.round(scrollY + vv.offsetTop), max));
+    if (vv.offsetTop > 1) {
+      // Una corrección por vez: si recién se corrigió este mismo desfase y sigue igual, no se insiste
+      // (así la página no crece sin fin si el navegador no lo actualiza).
+      const now = Date.now();
+      if (now - lastFix.t < 1500 && Math.abs(lastFix.off - vv.offsetTop) < 2) return;
+      lastFix = { t: now, off: vv.offsetTop };
+      const want = Math.round(scrollY + vv.offsetTop), max = Math.max(0, root.scrollHeight - innerHeight);
+      if (want > max) { spare += want - max; root.style.setProperty('--vv-spare', `${spare}px`); }
+      window.scrollTo(scrollX, want);
+      return;
+    }
+    // El espacio de reserva ya no se ve (se subió por la página): se quita.
+    if (spare && scrollY + innerHeight < root.scrollHeight - spare - 2) { spare = 0; root.style.setProperty('--vv-spare', '0px'); }
   });
 }
 

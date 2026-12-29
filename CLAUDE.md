@@ -537,7 +537,12 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Al cerrarse el teclado, si el iPhone deja la vista corrida (la cabecera fuera de la pantalla y la barra
   de secciones a media altura, visto por los fundadores en diciembre de 2026), la página se lleva a lo
   que se está viendo y la vista vuelve a alinearse (`realign`: `visualViewport.offsetTop` > 0 sin
-  teclado; también al volver a la app).
+  teclado; también al volver a la app y cuando la página queda quieta tras desplazarla, nunca con el dedo
+  encima). Volvió a pasar estando abajo del todo: la vista quedaba más allá del final de la página (el
+  espacio del teclado ya quitado) y no había hacia dónde moverla. Por eso: al cerrarse el teclado, primero
+  se lleva la página al nuevo final y después se quita `--kb-room`; y si igual queda corrida al final, se
+  agrega abajo el espacio que falta (`--vv-spare`, que se quita cuando deja de verse). Una corrección por
+  vez, para que la página no crezca sin fin si el navegador no responde.
 - **Enter**: en una tarea (día o semana) termina de escribir y sale del campo. En lo que se escribe en
   los rituales pasa al campo siguiente solo en el celular (la tecla dice «Siguiente»); en el
   computador también solo termina (saltar al elemento siguiente molestaba). Mayús+Enter salta de línea.

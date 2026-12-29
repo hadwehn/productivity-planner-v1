@@ -93,7 +93,7 @@
 [hidden] { display: none !important; }
 /* Espacio del teclado del celular al final de la página, para que el campo enfocado pueda subir sobre él
    (keepFieldVisible en interactions.js). */
-body::after { content: ""; display: block; height: var(--kb-room, 0px); }
+body::after { content: ""; display: block; height: calc(var(--kb-room, 0px) + var(--vv-spare, 0px)); } /* teclado abierto y reserva para realinear la vista (interactions.js) */
 /* Sin barra de desplazamiento visible (la página y las hojas se siguen desplazando igual). */
 html, body, dialog.sheet { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, dialog.sheet::-webkit-scrollbar { display: none; width: 0; height: 0; }
