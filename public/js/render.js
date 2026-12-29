@@ -212,8 +212,12 @@ export function focusRitual(key) {
   if (!card || card.querySelector('.ritual-head')?.dataset.k !== key) return;
   focused = key;
   applyRitualFocus(view);
-  const head = $('.sticky-head', view)?.getBoundingClientRect().height || 0;
-  const target = Math.max(0, Math.round(card.getBoundingClientRect().top + scrollY - head - 14));
+  // La tarjeta queda justo bajo la cabecera; si la burbuja «Hoy» cuelga ahí (mirando otro día), bajo ella,
+  // para que no tape la flecha de la tarjeta.
+  const headEl = $('.sticky-head', view), head = headEl?.getBoundingClientRect().height || 0;
+  const bubble = $('#back-now'), hangs = bubble && !bubble.hidden && headEl?.contains(bubble) && bubble.offsetParent;
+  const below = hangs ? Math.max(0, bubble.getBoundingClientRect().bottom - headEl.getBoundingClientRect().bottom) : 0;
+  const target = Math.max(0, Math.round(card.getBoundingClientRect().top + scrollY - head - 14 - below));
   // Si la tarjeta está cerca del final, se agrega espacio abajo para que pueda subir del todo.
   view.style.paddingBottom = '';
   const missing = target + innerHeight - document.documentElement.scrollHeight;

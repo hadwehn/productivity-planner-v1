@@ -318,6 +318,7 @@ const ACTIONS = {
     rememberScroll();
     pushBack();
     U.date = shiftDate(today(), -1); U.tab = 'today'; U.morning = false; U.evening = true;
+    U.foldsFor.today = U.date; // es otro día: sin esto, render plegaba «Cierra tu día» recién abierto
     render(true);
     focusRitual('evening');
   },

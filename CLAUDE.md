@@ -325,7 +325,10 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
 - Rituales en primer plano (Empieza/Cierra tu día, Intención/Revisión de la semana): al abrirlos
   (o «Editar») la página los sube hasta quedar justo bajo la cabecera, el resto se atenúa y los
   otros rituales se pliegan; si están al final, se agrega espacio abajo para que suban. La
-  apertura automática de la mañana o la noche no atenúa nada (`focusRitual`). **Lo atenuado no
+  apertura automática de la mañana o la noche no atenúa nada (`focusRitual`). Si la burbuja «Hoy» cuelga bajo la
+  cabecera (mirando otro día), la tarjeta queda bajo la burbuja para que no le tape la flecha. El aviso
+  «Ayer quedó sin cerrar» › «Cerrarlo» abre ayer con «Cierra tu día» abierto y a la vista (antes el
+  cambio de día lo volvía a plegar y solo se veía el inicio de ayer: `U.foldsFor` en `closeyesterday`). **Lo atenuado no
   responde** (se puede desplazar, pero no marcar un hábito ni abrir nada) y **tocar fuera de la
   tarjeta la cierra**; la cabecera y la barra de secciones siguen funcionando (`ritualOutside` en
   `interactions.js`). Antes se podía marcar un hábito atenuado sin darse cuenta.
