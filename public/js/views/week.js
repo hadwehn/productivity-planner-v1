@@ -99,6 +99,29 @@ function progress(week) {
   return `<div class="progress-line" style="margin:14px 4px 0"><div class="bar"><i style="width:${Math.round(done / all.length * 100)}%"></i></div><span class="muted small">${done} ${tr('de', 'of')} ${all.length}</span></div>`;
 }
 
+/**
+ * Al cerrar la revisión, el paso siguiente (bajo la tarjeta, que se pliega al cerrarla): preparar la semana que viene (revisar → planear → hacer).
+ * Organizar la semana de una vez, dándole un día a cada tarea, resulta mejor que armar cada día por
+ * separado; este es el momento natural, recién respondido «¿Qué cambias para la próxima semana?».
+ * Solo en la revisión de esta semana (→ la próxima) o de la pasada (→ esta). Si esa semana ya tiene
+ * tareas con día, invita solo a verla.
+ */
+const hasDays = week => ['a', 'b'].some(list => weekTasks(week, list).some(t => t.days.length));
+function planNext(week) {
+  const thisWeek = iso(monday(new Date())), target = shiftDate(week, 7);
+  if (target !== shiftDate(thisWeek, 7) && target !== thisWeek) return '';
+  const next = target !== thisWeek, planned = hasDays(target);
+  const title = planned ? (next ? tr('Ver la próxima semana', 'See next week') : tr('Ver esta semana', 'See this week'))
+    : next ? tr('Prepara la próxima semana', 'Plan next week') : tr('Prepara esta semana', 'Plan this week');
+  const sub = `${weekRange(parseDate(target), parseDate(shiftDate(target, 6)))}${planned ? '' : ` · ${tr('anota lo que viene y dale un día a cada tarea', 'write down what’s coming and give each task a day')}`}`;
+  return `<button type="button" class="plan-next" data-a="planweek" data-k="${target}"><span class="plan-next-ic">${icon('arrowRight')}</span><span><b>${title}</b><span>${sub}</span></span></button>`;
+}
+/** En la semana que se abrió desde «Prepara la próxima semana», una ayuda hasta que alguna tarea tenga día. */
+function planHint(week) {
+  if (U.planWeek !== week || hasDays(week)) return '';
+  return `<div class="card plan-hint"><span class="plan-hint-ic">${icon('calendar')}</span><p><b>${tr('Organiza tu semana de una vez', 'Plan your whole week at once')}</b>${tr('Anota el foco y lo demás, y toca las letras de cada tarea para darle su día. Cada mañana la encontrarás en Hoy.', 'Add your focus and the rest, then tap a task’s letters to give it a day. Each morning you’ll find it in Today.')}</p></div>`;
+}
+
 /** Pie de la revisión: desde el domingo se puede dar por terminada; terminada, se puede volver a editar. */
 const preview = (value, max = 90) => { const t = String(value || '').replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1) + '…' : t; };
 // Pies de la intención y la revisión: mismo botón y misma nota que «Empieza/Cierra tu día» en Hoy.
@@ -185,7 +208,7 @@ function weekView() {
       : state === 'future' ? tr('Disponible durante esa semana', 'Available during that week')
         : week < thisWeek ? tr('Sin revisión · puedes completarla', 'No review · you can still fill it in') : reviewDay ? tr('Buen momento para mirar tu semana', 'A good moment to look at your week') : tr('Tres preguntas para cerrar la semana', 'Three questions to close the week');
   const tip = tipCard('week', 'week', tr('Anota aquí lo que quieres lograr esta semana. Toca las letras bajo una tarea (L M M J V S D) para llevarla a un día: ese día aparecerá en Hoy.', 'Write down what you want to get done this week. Tap the letters under a task (M T W T F S S) to send it to a day: it will show up in Today.'));
-  return `<div class="cols"><div class="col">${tip}${monthLine}
+  return `<div class="cols"><div class="col">${planHint(week)}${tip}${monthLine}
     <section class="section">${weekIntent(week, thisWeek)}${progress(week)}</section>
     ${weekEvents(week)}
     ${weekList(week, 'a', `${icon('star')}${tr('Foco de la semana', 'Weekly focus')}`, tr('Tus prioridades de la semana: hasta cinco tareas, las que más importa sacar adelante esta semana.', 'Your priorities for the week: up to five tasks, the ones that matter most to get done this week.'), lettersIn === 'a')}
@@ -199,7 +222,7 @@ function weekView() {
         const text = String(get(`${W}r.${i}`)).trim();
         return text ? `<div class="prompt"><span class="prompt-label">${q}</span><p class="ritual-read">${esc(withPeriod(text))}</p></div>` : '';
       }).join('') + reviewFoot(state, week),
-    })}</div></div></div>`;
+    })}${state === 'done' && U.editing !== `review:${week}` ? planNext(week) : ''}</div></div></div>`;
 }
 
 /** Cuadrícula de un mes. `side`: mes vecino (solo se ve al deslizar), sin foco de teclado. */

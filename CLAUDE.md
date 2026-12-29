@@ -298,7 +298,17 @@ la copia; «Cargar la versión de la nube» (en un conflicto) también. La copia
   Antes de preguntar **muestra la semana**: foco cumplido, días cerrados, % de hábitos y el foco
   con ✓. Se hizo porque los fundadores nunca la llenaban: pedía mucho y no devolvía nada. El foco que muestra **se puede marcar ahí mismo** (tocar la fila; la
   misma acción que en la lista, y el «3/5» se actualiza): al revisar es cuando uno ve lo que hizo y no
-  marcó, y el círculo vacío invitaba a tocarlo. En una semana cerrada al registro (más de 7 días), solo se lee. No se pregunta
+  marcó, y el círculo vacío invitaba a tocarlo. En una semana cerrada al registro (más de 7 días), solo se lee.
+  **Revisar → planear** (idea de los fundadores: repartir la semana de una vez, dándole un día a cada
+  tarea, organiza mejor que armar cada día por separado; se insta sin obligar). Cerrada la revisión, bajo
+  la tarjeta plegada aparece **«Prepara la próxima semana»** (fechas · «anota lo que viene y dale un día
+  a cada tarea»), en amarillo suave; si se cierra la de la semana pasada, «Prepara esta semana». Si esa
+  semana ya tiene tareas con día, dice «Ver la próxima semana». Abre esa semana desde arriba con la ayuda
+  «Organiza tu semana de una vez», que se va sola al darle día a la primera tarea (`planNext`, `planHint`
+  en `views/week.js`; `U.planWeek`; acción `planweek`). Al cerrar, la página sube el botón sobre el aviso.
+  Anotar directo en Hoy sigue igual de fácil. Otras ideas conversadas, aún sin hacer: aviso en Hoy el
+  domingo y el lunes («Organiza tu semana: 4 tareas sin día»), «De tu semana, sin día» bajo las tareas de
+  Hoy para traer una con un toque, y contar en Semana lo que falta repartir. No se pregunta
   por lo pendiente: eso ya lo resuelven Pendientes y «Pasar a esta semana».
 - Recordatorios en Hoy (avisos, no notificaciones): cerrar la semana el domingo desde las 18:00
   hasta el lunes a mediodía (si no está cerrada) y «¿Qué fue lo mejor de noviembre?» el último día

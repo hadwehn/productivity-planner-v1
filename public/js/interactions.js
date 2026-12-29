@@ -216,6 +216,9 @@ const ACTIONS = {
     const undo = finishReview(week);
     U.review = false;
     render();
+    // «Prepara la próxima semana» queda bajo la tarjeta plegada: se sube para que no lo tape el aviso.
+    const next = $('#v .plan-next');
+    if (next) { const gap = next.getBoundingClientRect().bottom - (innerHeight - 180); if (gap > 0) scrollBy({ top: gap, behavior: reduceMotion() ? 'auto' : 'smooth' }); }
     celebrate('.ritual-head[data-k="review"] .ritual-icon');
     toastUndo(tr('Semana cerrada. Bien hecho.', 'Week closed. Well done.'), () => { undo(); U.review = true; render(); });
   },
@@ -347,6 +350,8 @@ const ACTIONS = {
   habitmonth: d => habitDetail(d.id, d.month),
 
   // Semana y mes
+  // «Prepara la próxima semana» (al cerrar la revisión): abre esa semana desde arriba, con su ayuda.
+  planweek: update(d => { U.week = d.k; U.planWeek = d.k; scrollTo(0, 0); }),
   shiftplan: update(d => { U.week = shiftDate(U.week, 7 * d.n); }),
   weekevents: update(() => { U.weekEvents = U.week; }),
   thisweek: update(() => { U.week = iso(monday(new Date())); }),

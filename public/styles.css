@@ -866,6 +866,21 @@ dialog.sheet.center-sheet[open] { animation: center-in .26s var(--ease); }
 .plan-switch .seg button { min-height: 34px; padding: 0 14px; }
 .plan-switch + .quote, .quote + .notices, .quote + .section, .notices + .section { margin-top: 20px; }
 /* Foco del mes en Semana: la etiqueta (como «FOCO DE LA SEMANA») y cada punto en una pastilla amarilla suave. */
+/* Revisión cerrada › «Prepara la próxima semana», y la ayuda arriba de la semana que abre. */
+.plan-next { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--acc) 22%, transparent); text-align: left; color: var(--ink); font: inherit; transition: opacity .15s; }
+.plan-next:active { opacity: .7; }
+.plan-next-ic { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--acc); color: #161616; display: grid; place-items: center; }
+.plan-next-ic .icon { width: 20px; height: 20px; stroke-width: 2; }
+.plan-next b { display: block; font-family: var(--display); font-weight: 500; font-size: calc(16px * var(--ts)); }
+.plan-next b + span { display: block; margin-top: 2px; color: var(--ink-2); font-size: calc(13.5px * var(--ts)); }
+.plan-hint { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 4px; padding: 14px 16px; }
+.plan-hint-ic { flex: none; width: 30px; height: 30px; border-radius: 50%; background: color-mix(in srgb, var(--acc) 30%, transparent); color: var(--ink); display: grid; place-items: center; }
+.plan-hint-ic .icon { width: 17px; height: 17px; }
+.plan-hint p { margin: 0; font-size: calc(14px * var(--ts)); line-height: 1.4; color: var(--ink-2); }
+.plan-hint b { display: block; margin-bottom: 2px; color: var(--ink); font-family: var(--display); font-weight: 500; font-size: calc(15px * var(--ts)); }
+/* En el celular, la burbuja «Esta semana» cuelga bajo la cabecera: la ayuda baja para no quedar debajo.
+   El botón va al final de la página: un espacio abajo deja que suba sobre el aviso «Semana cerrada». */
+@media (max-width: 999px) { .plan-hint { margin-top: 46px; } .plan-next { margin-bottom: 72px; } }
 /* Semana › «Eventos de la semana»: una línea por evento (punto del color de su área, día y nombre). */
 .wev-list { list-style: none; margin: 0; padding: 4px 0; }
 .wev-list li + li { border-top: 1px solid var(--line); }
